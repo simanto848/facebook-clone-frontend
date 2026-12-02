@@ -13,6 +13,7 @@ import GroupRulesModal from "@/components/features/group/GroupRulesModal";
 import InviteFriendsModal from "@/components/features/group/InviteFriendsModal";
 import EditGroupModal, { EditGroupFormData } from "@/components/features/group/EditGroupModal";
 import DeleteGroupModal from "@/components/features/group/DeleteGroupModal";
+import GroupMediaGallery from "@/components/features/group/GroupMediaGallery";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -49,7 +50,6 @@ export default function GroupDetailPage({ params }: PageProps) {
 
   // Tabs, members, and feed filters
   const [activeTab, setActiveTab] = useState<"feed" | "media" | "members" | "about">("feed");
-  const [selectedPreviewMedia, setSelectedPreviewMedia] = useState<string | null>(null);
   const [members, setMembers] = useState<any[]>([]);
   const [isMembersLoading, setIsMembersLoading] = useState(false);
   const [memberSearchQuery, setMemberSearchQuery] = useState("");
@@ -870,61 +870,10 @@ export default function GroupDetailPage({ params }: PageProps) {
                 )}
 
                 {/* Tab: Media Gallery */}
-                {activeTab === "media" && (() => {
-                  const allMediaUrls = groupPosts.flatMap((p) => p.images || []).filter(Boolean);
-                  return (
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-bold text-sm text-white">Group Media Gallery</h3>
-                        <Badge variant="glass">{allMediaUrls.length} items</Badge>
-                      </div>
-
-                      {allMediaUrls.length === 0 ? (
-                        <EmptyState
-                          icon={<ImageIcon size={36} className="text-slate-500" />}
-                          title="No media in this group yet"
-                          description="Photos and media attached to group posts will appear here for all members."
-                        />
-                      ) : (
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                          {allMediaUrls.map((url, idx) => (
-                            <div
-                              key={idx}
-                              onClick={() => setSelectedPreviewMedia(url)}
-                              className="relative aspect-square rounded-xl overflow-hidden bg-slate-900 border border-[#1f2937] hover:border-blue-500 group cursor-pointer transition"
-                            >
-                              <img
-                                src={url}
-                                alt="Group media"
-                                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                              />
-                              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                <span className="text-xs text-white font-semibold">View</span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()}
-
-                {/* Media Preview Dialog */}
-                {selectedPreviewMedia && (
-                  <Dialog
-                    isOpen={Boolean(selectedPreviewMedia)}
-                    onClose={() => setSelectedPreviewMedia(null)}
-                    size="lg"
-                    title="Group Media Preview"
-                  >
-                    <div className="relative h-96 w-full bg-black rounded-xl overflow-hidden flex items-center justify-center">
-                      <img
-                        src={selectedPreviewMedia}
-                        alt="Group media"
-                        className="max-h-full max-w-full object-contain"
-                      />
-                    </div>
-                  </Dialog>
+                {activeTab === "media" && (
+                  <GroupMediaGallery
+                    mediaUrls={groupPosts.flatMap((p) => p.images || []).filter(Boolean)}
+                  />
                 )}
 
                 {/* Tab: About */}
