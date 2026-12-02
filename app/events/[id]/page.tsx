@@ -30,6 +30,7 @@ import LeftSidebar from "@/components/layout/LeftSidebar";
 import RightSidebar from "@/components/layout/RightSidebar";
 import { eventService } from "@/services/eventService";
 import { useChatStore } from "@/store/chatStore";
+import EventEditModal, { EventEditFormData } from "@/components/features/events/EventEditModal";
 import {
   Button,
   Badge,
@@ -63,13 +64,6 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [reminderSet, setReminderSet] = useState(false);
   const [rsvpToast, setRsvpToast] = useState<{ message: string; type: "success" | "info" } | null>(null);
-  const [editForm, setEditForm] = useState({
-    title: "",
-    description: "",
-    location: "",
-    startTime: "",
-    coverUrl: "",
-  });
   const [countdown, setCountdown] = useState<{
     days: number;
     hours: number;
@@ -496,28 +490,20 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
 
   const handleOpenEdit = () => {
     if (!event) return;
-    setEditForm({
-      title: event.title || "",
-      description: event.description || "",
-      location: event.location || "",
-      startTime: event.startTime ? new Date(event.startTime).toISOString().slice(0, 16) : "",
-      coverUrl: event.coverUrl || "",
-    });
     setIsEditModalOpen(true);
   };
 
-  const handleSaveEdit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editForm.title.trim() || savingEdit) return;
+  const handleSaveEdit = async (formData: EventEditFormData) => {
+    if (!formData.title.trim() || savingEdit) return;
     setSavingEdit(true);
 
     try {
       await eventService.updateEvent(event.id, {
-        title: editForm.title.trim(),
-        description: editForm.description.trim(),
-        location: editForm.location.trim(),
-        startTime: editForm.startTime ? new Date(editForm.startTime).toISOString() : undefined,
-        coverUrl: editForm.coverUrl.trim() || undefined,
+        title: formData.title.trim(),
+        description: formData.description.trim(),
+        location: formData.location.trim(),
+        startTime: formData.startTime ? new Date(formData.startTime).toISOString() : undefined,
+        coverUrl: formData.coverUrl.trim() || undefined,
       });
     } catch (err) {
       console.warn("Backend updateEvent failed, updating local state:", err);
@@ -525,11 +511,11 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
 
     setEvent((prev: any) => ({
       ...prev,
-      title: editForm.title.trim(),
-      description: editForm.description.trim(),
-      location: editForm.location.trim(),
-      startTime: editForm.startTime ? new Date(editForm.startTime).toISOString() : prev.startTime,
-      coverUrl: editForm.coverUrl.trim() || prev.coverUrl,
+      title: formData.title.trim(),
+      description: formData.description.trim(),
+      location: formData.location.trim(),
+      startTime: formData.startTime ? new Date(formData.startTime).toISOString() : prev.startTime,
+      coverUrl: formData.coverUrl.trim() || prev.coverUrl,
     }));
 
     setSavingEdit(false);
@@ -1133,84 +1119,19 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
             )}
 
             {/* Edit Event Modal */}
-            <Dialog
+            <EventEditModal
               isOpen={isEditModalOpen}
               onClose={() => setIsEditModalOpen(false)}
-              title="Edit Event Details"
-            >
-              <form onSubmit={handleSaveEdit} className="space-y-4 pt-2">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Event Title</label>
-                  <input
-                    type="text"
-                    required
-                    value={editForm.title}
-                    onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-[#0f172a] border border-[#1f2937] text-white focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Location / Venue</label>
-                  <input
-                    type="text"
-                    value={editForm.location}
-                    onChange={(e) => setEditForm({ ...editForm, location: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-[#0f172a] border border-[#1f2937] text-white focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Date & Time</label>
-                  <input
-                    type="datetime-local"
-                    value={editForm.startTime}
-                    onChange={(e) => setEditForm({ ...editForm, startTime: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-[#0f172a] border border-[#1f2937] text-white focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Cover Image URL</label>
-                  <input
-                    type="url"
-                    value={editForm.coverUrl}
-                    onChange={(e) => setEditForm({ ...editForm, coverUrl: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-[#0f172a] border border-[#1f2937] text-white focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Description</label>
-                  <textarea
-                    rows={4}
-                    value={editForm.description}
-                    onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-[#0f172a] border border-[#1f2937] text-white focus:outline-none focus:border-blue-500 resize-none"
-                  />
-                </div>
-
-                <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#1f2937]">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setIsEditModalOpen(false)}
-                    disabled={savingEdit}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="sm"
-                    disabled={!editForm.title.trim() || savingEdit}
-                  >
-                    {savingEdit ? "Saving..." : "Save Changes"}
-                  </Button>
-                </div>
-              </form>
-            </Dialog>
+              initialData={{
+                title: event?.title || "",
+                description: event?.description || "",
+                location: event?.location || "",
+                startTime: event?.startTime ? new Date(event.startTime).toISOString().slice(0, 16) : "",
+                coverUrl: event?.coverUrl || "",
+              }}
+              onSave={handleSaveEdit}
+              saving={savingEdit}
+            />
 
             {/* Delete Event Confirmation Modal */}
             <Dialog
