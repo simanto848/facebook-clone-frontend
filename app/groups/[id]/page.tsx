@@ -14,6 +14,7 @@ import InviteFriendsModal from "@/components/features/group/InviteFriendsModal";
 import EditGroupModal, { EditGroupFormData } from "@/components/features/group/EditGroupModal";
 import DeleteGroupModal from "@/components/features/group/DeleteGroupModal";
 import GroupMediaGallery from "@/components/features/group/GroupMediaGallery";
+import CreateGroupPostModal from "@/components/features/group/CreateGroupPostModal";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -69,7 +70,6 @@ export default function GroupDetailPage({ params }: PageProps) {
   const [friendsToInvite, setFriendsToInvite] = useState<any[]>([]);
   const [invitedIds, setInvitedIds] = useState<string[]>([]);
   const [loadingFriends, setLoadingFriends] = useState(false);
-  const [postContent, setPostContent] = useState("");
   const [isPosting, setIsPosting] = useState(false);
   const [postError, setPostError] = useState<string | null>(null);
   const [isEditGroupOpen, setIsEditGroupOpen] = useState(false);
@@ -199,14 +199,13 @@ export default function GroupDetailPage({ params }: PageProps) {
     }
   };
 
-  const handleCreatePost = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!postContent.trim()) return;
+  const handleCreatePost = async (content: string) => {
+    if (!content.trim()) return;
 
     setIsPosting(true);
     setPostError(null);
     try {
-      const res = await groupService.createGroupPost(id, postContent);
+      const res = await groupService.createGroupPost(id, content);
       const created = res.data || res;
       const newPost: PostType = created?.id
         ? mapBackendPostToPostType(created)
@@ -217,7 +216,7 @@ export default function GroupDetailPage({ params }: PageProps) {
               username: authUser?.username || "you",
               avatar: authUser?.avatar || "https://images.unsplash.com/photo-1779040622687-42bb00790c67?w=500",
             },
-            content: postContent,
+            content,
             createdAt: "Just now",
             visibility: "public",
             type: "text",
@@ -226,7 +225,6 @@ export default function GroupDetailPage({ params }: PageProps) {
           };
 
       setGroupPosts((prev) => [newPost, ...prev]);
-      setPostContent("");
       setIsCreateOpen(false);
     } catch (err: any) {
       console.error("Create group post error:", err);
@@ -908,52 +906,14 @@ export default function GroupDetailPage({ params }: PageProps) {
                 )}
 
                 {/* Create Group Post Modal */}
-                <Dialog
+                <CreateGroupPostModal
                   isOpen={isCreateOpen}
                   onClose={() => setIsCreateOpen(false)}
-                  title={`Post to ${group.name}`}
-                  description="Share an update or question with the members of this group."
-                  size="md"
-                >
-                  <form onSubmit={handleCreatePost} className="space-y-4 pt-2">
-                    {postError && (
-                      <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-xl text-xs">
-                        {postError}
-                      </div>
-                    )}
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-slate-300">Your Message</label>
-                      <textarea
-                        rows={4}
-                        placeholder="What would you like to discuss with this group?"
-                        value={postContent}
-                        onChange={(e) => setPostContent(e.target.value)}
-                        className="w-full bg-[#1e293b] border border-[#334155] rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition resize-none"
-                        required
-                      />
-                    </div>
-
-                    <div className="flex justify-end gap-2 pt-2 border-t border-[#1f2937]">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setIsCreateOpen(false)}
-                      >
-                        Cancel
-                      </Button>
-                      <Button
-                        type="submit"
-                        size="sm"
-                        disabled={isPosting}
-                        className="bg-blue-600 hover:bg-blue-700"
-                      >
-                        {isPosting ? "Publishing..." : "Post to Group"}
-                      </Button>
-                    </div>
-                  </form>
-                </Dialog>
+                  groupName={group?.name}
+                  onSubmit={handleCreatePost}
+                  isPosting={isPosting}
+                  error={postError}
+                />
 
                 {/* Leave Group Confirmation Dialog */}
                 <Dialog
