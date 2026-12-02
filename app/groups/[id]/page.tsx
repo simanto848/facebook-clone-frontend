@@ -11,6 +11,7 @@ import PostCard from "@/components/features/post/PostCard";
 import ReportModal from "@/components/features/post/ReportModal";
 import GroupRulesModal from "@/components/features/group/GroupRulesModal";
 import InviteFriendsModal from "@/components/features/group/InviteFriendsModal";
+import EditGroupModal, { EditGroupFormData } from "@/components/features/group/EditGroupModal";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -72,10 +73,6 @@ export default function GroupDetailPage({ params }: PageProps) {
   const [postError, setPostError] = useState<string | null>(null);
   const [isEditGroupOpen, setIsEditGroupOpen] = useState(false);
   const [isDeleteGroupOpen, setIsDeleteGroupOpen] = useState(false);
-  const [editGroupName, setEditGroupName] = useState("");
-  const [editGroupDescription, setEditGroupDescription] = useState("");
-  const [editGroupPrivacy, setEditGroupPrivacy] = useState<"PUBLIC" | "PRIVATE">("PUBLIC");
-  const [editGroupCoverUrl, setEditGroupCoverUrl] = useState("");
   const [updatingGroup, setUpdatingGroup] = useState(false);
   const [deletingGroup, setDeletingGroup] = useState(false);
 
@@ -131,10 +128,6 @@ export default function GroupDetailPage({ params }: PageProps) {
         setGroup(data);
         setIsJoined(Boolean(data.isMember));
         setMemberCount(data._count?.members || data.membersCount || 1);
-        setEditGroupName(data.name || "");
-        setEditGroupDescription(data.description || "");
-        setEditGroupPrivacy(data.privacy === "PRIVATE" ? "PRIVATE" : "PUBLIC");
-        setEditGroupCoverUrl(data.coverUrl || data.coverImage || data.cover || "");
       }
 
       // Fetch dynamic group posts
@@ -176,23 +169,14 @@ export default function GroupDetailPage({ params }: PageProps) {
     fetchMembers();
   }, [id]);
 
-  const handleUpdateGroup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editGroupName.trim() || updatingGroup) return;
+  const handleUpdateGroup = async (formData: EditGroupFormData) => {
+    if (!formData.name.trim() || updatingGroup) return;
     setUpdatingGroup(true);
     try {
-      await groupService.updateGroup(id, {
-        name: editGroupName.trim(),
-        description: editGroupDescription.trim(),
-        privacy: editGroupPrivacy,
-        coverUrl: editGroupCoverUrl.trim(),
-      });
+      await groupService.updateGroup(id, formData);
       setGroup((prev: any) => ({
         ...prev,
-        name: editGroupName.trim(),
-        description: editGroupDescription.trim(),
-        privacy: editGroupPrivacy,
-        coverUrl: editGroupCoverUrl.trim(),
+        ...formData,
       }));
       setIsEditGroupOpen(false);
     } catch (err) {
@@ -1075,69 +1059,18 @@ export default function GroupDetailPage({ params }: PageProps) {
                 />
 
                 {/* Edit Group Modal */}
-                <Dialog
+                <EditGroupModal
                   isOpen={isEditGroupOpen}
                   onClose={() => setIsEditGroupOpen(false)}
-                  title="Edit Group Settings"
-                  description="Update community group details and privacy."
-                >
-                  <form onSubmit={handleUpdateGroup} className="space-y-4 mt-2">
-                    <div>
-                      <label className="text-xs font-medium text-slate-300 block mb-1">Group Name</label>
-                      <Input
-                        value={editGroupName}
-                        onChange={(e) => setEditGroupName(e.target.value)}
-                        placeholder="Group Name"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-medium text-slate-300 block mb-1">Privacy Setting</label>
-                      <select
-                        value={editGroupPrivacy}
-                        onChange={(e) => setEditGroupPrivacy(e.target.value as "PUBLIC" | "PRIVATE")}
-                        className="w-full rounded-xl bg-[#0f172a] border border-[#1f2937] px-3 py-2 text-xs text-white focus:outline-hidden focus:border-blue-500"
-                      >
-                        <option value="PUBLIC">Public - Anyone can see who is in the group and what they post</option>
-                        <option value="PRIVATE">Private - Only members can see who is in the group and what they post</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-xs font-medium text-slate-300 block mb-1">Cover Image URL</label>
-                      <Input
-                        value={editGroupCoverUrl}
-                        onChange={(e) => setEditGroupCoverUrl(e.target.value)}
-                        placeholder="https://example.com/cover.jpg"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-medium text-slate-300 block mb-1">Description</label>
-                      <textarea
-                        value={editGroupDescription}
-                        onChange={(e) => setEditGroupDescription(e.target.value)}
-                        placeholder="What is this group about?"
-                        rows={3}
-                        className="w-full rounded-xl bg-[#0f172a] border border-[#1f2937] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-blue-500"
-                      />
-                    </div>
-                    <div className="flex justify-end gap-2 pt-2 border-t border-[#1f2937]">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => setIsEditGroupOpen(false)}
-                      >
-                        Cancel
-                      </Button>
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        loading={updatingGroup}
-                      >
-                        Save Changes
-                      </Button>
-                    </div>
-                  </form>
-                </Dialog>
+                  initialData={{
+                    name: group?.name || "",
+                    description: group?.description || "",
+                    privacy: group?.privacy === "PRIVATE" ? "PRIVATE" : "PUBLIC",
+                    coverUrl: group?.coverUrl || group?.coverImage || group?.cover || "",
+                  }}
+                  onSave={handleUpdateGroup}
+                  isSaving={updatingGroup}
+                />
 
                 {/* Delete Group Modal */}
                 <Dialog
