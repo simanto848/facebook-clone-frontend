@@ -12,6 +12,7 @@ import ReportModal from "@/components/features/post/ReportModal";
 import GroupRulesModal from "@/components/features/group/GroupRulesModal";
 import InviteFriendsModal from "@/components/features/group/InviteFriendsModal";
 import EditGroupModal, { EditGroupFormData } from "@/components/features/group/EditGroupModal";
+import DeleteGroupModal from "@/components/features/group/DeleteGroupModal";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -1073,35 +1074,13 @@ export default function GroupDetailPage({ params }: PageProps) {
                 />
 
                 {/* Delete Group Modal */}
-                <Dialog
+                <DeleteGroupModal
                   isOpen={isDeleteGroupOpen}
                   onClose={() => setIsDeleteGroupOpen(false)}
-                  title="Delete Group"
-                  description="Are you sure you want to permanently delete this group? All members and posts will be removed."
-                >
-                  <div className="pt-2">
-                    <p className="text-xs text-slate-400">
-                      Deleting <strong className="text-white">{group?.name}</strong> is irreversible and will remove all discussions, media, and member connections.
-                    </p>
-                    <div className="flex justify-end gap-2 mt-6">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => setIsDeleteGroupOpen(false)}
-                      >
-                        Cancel
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="danger"
-                        loading={deletingGroup}
-                        onClick={handleDeleteGroup}
-                      >
-                        Delete Group
-                      </Button>
-                    </div>
-                  </div>
-                </Dialog>
+                  groupName={group?.name}
+                  onConfirm={handleDeleteGroup}
+                  isDeleting={deletingGroup}
+                />
               </div>
             ) : (
               <div className="py-20 text-center space-y-3">
