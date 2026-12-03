@@ -8,6 +8,7 @@ import PostCard from "@/components/features/post/PostCard";
 import ExploreHashtagsTab from "@/components/features/explore/ExploreHashtagsTab";
 import ExplorePostsFilterBar from "@/components/features/explore/ExplorePostsFilterBar";
 import ExploreGroupsTab from "@/components/features/explore/ExploreGroupsTab";
+import ExploreQuickMatches from "@/components/features/explore/ExploreQuickMatches";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
 import { Search, Hash, Compass, User, Users, UserPlus, MessageSquare, Loader2, ArrowRight, History, Check, X, Filter, ArrowUpDown, LayoutGrid, List, Clock, Flame } from "lucide-react";
@@ -696,73 +697,13 @@ export default function ExplorePage() {
                 </div>
               ) : (
                 <div className="space-y-6">
-                  {searchQuery.trim() && matchedUsers.length > 0 && (
-                    <div className="p-4 rounded-xl bg-[#1e293b]/50 border border-[#334155]/40 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                          <User size={14} className="text-blue-400" />
-                          People matching "{searchQuery}" ({matchedUsers.length})
-                        </span>
-                        <button
-                          onClick={() => setActiveCategory("people")}
-                          className="text-xs text-blue-400 hover:text-blue-300 font-medium"
-                        >
-                          View all people &rarr;
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {matchedUsers.slice(0, 2).map((u) => {
-                          const name = `${u.firstName || ""} ${u.lastName || ""}`.trim() || u.username || "Member";
-                          const avatar = u.profilePicture || u.avatarUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100";
-                          return (
-                            <Link
-                              key={u.id}
-                              href={`/profile/${u.username || u.id}`}
-                              className="p-2 rounded-lg bg-[#0f172a]/60 hover:bg-[#0f172a] border border-[#1f2937] flex items-center gap-2.5 transition"
-                            >
-                              <Avatar src={avatar} name={name} size="sm" />
-                              <div className="min-w-0">
-                                <p className="text-xs font-bold text-white truncate">{name}</p>
-                                <p className="text-[10px] text-slate-400 truncate">@{u.username || "user"}</p>
-                              </div>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {searchQuery.trim() && matchedGroups.length > 0 && (
-                    <div className="p-4 rounded-xl bg-[#1e293b]/50 border border-[#334155]/40 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                          <Users size={14} className="text-emerald-400" />
-                          Groups matching "{searchQuery}" ({matchedGroups.length})
-                        </span>
-                        <button
-                          onClick={() => setActiveCategory("groups")}
-                          className="text-xs text-emerald-400 hover:text-emerald-300 font-medium"
-                        >
-                          View all groups &rarr;
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {matchedGroups.slice(0, 2).map((g) => (
-                          <Link
-                            key={g.id}
-                            href={`/groups/${g.id}`}
-                            className="p-2 rounded-lg bg-[#0f172a]/60 hover:bg-[#0f172a] border border-[#1f2937] flex items-center gap-2.5 transition"
-                          >
-                            <Avatar src={g.coverImage || g.avatar} name={g.name} size="sm" />
-                            <div className="min-w-0">
-                              <p className="text-xs font-bold text-white truncate">{g.name}</p>
-                              <p className="text-[10px] text-slate-400 truncate">{g.category || "Community"}</p>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <ExploreQuickMatches
+                    searchQuery={searchQuery}
+                    matchedUsers={matchedUsers}
+                    matchedGroups={matchedGroups}
+                    onViewAllPeople={() => setActiveCategory("people")}
+                    onViewAllGroups={() => setActiveCategory("groups")}
+                  />
 
                   {filteredPosts.length === 0 ? (
                     <EmptyState
