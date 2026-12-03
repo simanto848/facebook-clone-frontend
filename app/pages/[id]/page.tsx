@@ -9,6 +9,7 @@ import RightSidebar from "@/components/layout/RightSidebar";
 import PostCard from "@/components/features/post/PostCard";
 import ReportModal from "@/components/features/post/ReportModal";
 import EditPageModal, { EditPageFormData } from "@/components/features/page/EditPageModal";
+import DeletePageModal from "@/components/features/page/DeletePageModal";
 import { pageService } from "@/services/pageService";
 import { mapBackendPostToPostType, PostType, usePostStore } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
@@ -962,35 +963,13 @@ export default function BrandPageDetailPage({ params }: PageProps) {
             />
 
             {/* Delete Page Confirmation Modal */}
-            <Dialog
+            <DeletePageModal
               isOpen={isDeleteModalOpen}
               onClose={() => setIsDeleteModalOpen(false)}
-              title="Delete Page"
-              description="Are you sure you want to permanently delete this page? This action cannot be undone."
-            >
-              <div className="pt-2">
-                <p className="text-xs text-slate-400">
-                  Deleting <strong className="text-white">{page?.name}</strong> will remove all published page posts, follower connections, and analytics.
-                </p>
-                <div className="flex justify-end gap-2 mt-6">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    onClick={() => setIsDeleteModalOpen(false)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="danger"
-                    loading={deletingPage}
-                    onClick={handleDeletePage}
-                  >
-                    Delete Page
-                  </Button>
-                </div>
-              </div>
-            </Dialog>
+              pageName={page?.name}
+              onConfirm={handleDeletePage}
+              isDeleting={deletingPage}
+            />
           </div>
         </main>
 
