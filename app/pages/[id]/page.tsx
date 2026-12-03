@@ -8,6 +8,7 @@ import LeftSidebar from "@/components/layout/LeftSidebar";
 import RightSidebar from "@/components/layout/RightSidebar";
 import PostCard from "@/components/features/post/PostCard";
 import ReportModal from "@/components/features/post/ReportModal";
+import EditPageModal, { EditPageFormData } from "@/components/features/page/EditPageModal";
 import { pageService } from "@/services/pageService";
 import { mapBackendPostToPostType, PostType, usePostStore } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
@@ -52,10 +53,6 @@ export default function BrandPageDetailPage({ params }: PageProps) {
   const [isReportOpen, setIsReportOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [editName, setEditName] = useState("");
-  const [editCategory, setEditCategory] = useState("");
-  const [editDescription, setEditDescription] = useState("");
-  const [editWebsite, setEditWebsite] = useState("");
   const [updatingPage, setUpdatingPage] = useState(false);
   const [deletingPage, setDeletingPage] = useState(false);
 
@@ -122,10 +119,6 @@ export default function BrandPageDetailPage({ params }: PageProps) {
           setPage(data);
           setIsLiked(Boolean(data.isLiked));
           setLikesCount(data._count?.likes || data.likes || 0);
-          setEditName(data.name || "");
-          setEditCategory(data.category || "");
-          setEditDescription(data.description || "");
-          setEditWebsite(data.website || "");
         }
 
         const postsRes = await pageService.getPagePosts(id);
@@ -179,23 +172,14 @@ export default function BrandPageDetailPage({ params }: PageProps) {
     }
   };
 
-  const handleUpdatePage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editName.trim() || updatingPage) return;
+  const handleUpdatePage = async (formData: EditPageFormData) => {
+    if (!formData.name.trim() || updatingPage) return;
     setUpdatingPage(true);
     try {
-      await pageService.updatePage(id, {
-        name: editName.trim(),
-        category: editCategory.trim(),
-        description: editDescription.trim(),
-        website: editWebsite.trim(),
-      });
+      await pageService.updatePage(id, formData);
       setPage((prev: any) => ({
         ...prev,
-        name: editName.trim(),
-        category: editCategory.trim(),
-        description: editDescription.trim(),
-        website: editWebsite.trim(),
+        ...formData,
       }));
       setIsEditModalOpen(false);
     } catch (err) {
@@ -964,67 +948,18 @@ export default function BrandPageDetailPage({ params }: PageProps) {
             />
 
             {/* Edit Page Modal */}
-            <Dialog
+            <EditPageModal
               isOpen={isEditModalOpen}
               onClose={() => setIsEditModalOpen(false)}
-              title="Edit Page Information"
-              description="Update your brand page profile details and links."
-            >
-              <form onSubmit={handleUpdatePage} className="space-y-4 mt-2">
-                <div>
-                  <label className="text-xs font-medium text-slate-300 block mb-1">Page Name</label>
-                  <Input
-                    value={editName}
-                    onChange={(e) => setEditName(e.target.value)}
-                    placeholder="Page Name"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-slate-300 block mb-1">Category</label>
-                  <Input
-                    value={editCategory}
-                    onChange={(e) => setEditCategory(e.target.value)}
-                    placeholder="e.g. Technology, Community, Media"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-slate-300 block mb-1">Description</label>
-                  <textarea
-                    value={editDescription}
-                    onChange={(e) => setEditDescription(e.target.value)}
-                    placeholder="About this page..."
-                    rows={3}
-                    className="w-full rounded-xl bg-[#0f172a] border border-[#1f2937] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-slate-300 block mb-1">Website URL</label>
-                  <Input
-                    value={editWebsite}
-                    onChange={(e) => setEditWebsite(e.target.value)}
-                    placeholder="https://example.com"
-                  />
-                </div>
-                <div className="flex justify-end gap-2 pt-2 border-t border-[#1f2937]">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    onClick={() => setIsEditModalOpen(false)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    loading={updatingPage}
-                  >
-                    Save Changes
-                  </Button>
-                </div>
-              </form>
-            </Dialog>
+              initialData={{
+                name: page?.name || "",
+                category: page?.category || "",
+                description: page?.description || "",
+                website: page?.website || "",
+              }}
+              onSave={handleUpdatePage}
+              isSaving={updatingPage}
+            />
 
             {/* Delete Page Confirmation Modal */}
             <Dialog
