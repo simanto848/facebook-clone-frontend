@@ -28,6 +28,7 @@ import RightSidebar from "@/components/layout/RightSidebar";
 import ReelShortcutsModal from "@/components/features/reels/ReelShortcutsModal";
 import ReelCommentsDrawer from "@/components/features/reels/ReelCommentsDrawer";
 import ReelActionSidebar from "@/components/features/reels/ReelActionSidebar";
+import ReelCaptionOverlay from "@/components/features/reels/ReelCaptionOverlay";
 import { postService } from "@/services/postService";
 import { feedService } from "@/services/feedService";
 import { reactionService } from "@/services/reactionService";
@@ -740,37 +741,14 @@ export default function ReelsPage() {
             />
 
             {/* Bottom Caption Overlay */}
-            <div className="absolute bottom-4 left-4 right-16 z-20 space-y-2">
-              <div className="flex items-center gap-2.5">
-                <div className="relative h-9 w-9 overflow-hidden rounded-full border border-white/30">
-                  <img src={currentReel.author.avatar} alt="" className="h-full w-full object-cover" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-white leading-tight">{currentReel.author.name}</p>
-                  <p className="text-[10px] text-slate-300">@{currentReel.author.handle}</p>
-                </div>
-                {currentReel.authorId && (
-                  <button
-                    type="button"
-                    onClick={() => handleFollowAuthor(currentReel.authorId)}
-                    className={`ml-2 px-3 py-1 rounded-full text-[10px] font-bold transition cursor-pointer ${
-                      followedAuthors[currentReel.authorId]
-                        ? "bg-slate-700 text-slate-300 hover:bg-slate-600"
-                        : "bg-blue-600 text-white hover:bg-blue-500"
-                    }`}
-                  >
-                    {followedAuthors[currentReel.authorId] ? "Following" : "Follow"}
-                  </button>
-                )}
-              </div>
-
-              <p className="text-xs text-white leading-snug line-clamp-2 drop-shadow-md">{currentReel.caption}</p>
-
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-300">
-                <Music size={12} className="animate-bounce" />
-                <span className="truncate">{currentReel.musicTitle}</span>
-              </div>
-            </div>
+            <ReelCaptionOverlay
+              author={currentReel.author}
+              authorId={currentReel.authorId}
+              caption={currentReel.caption}
+              musicTitle={currentReel.musicTitle}
+              isFollowing={Boolean(currentReel.authorId && followedAuthors[currentReel.authorId])}
+              onFollowAuthor={handleFollowAuthor}
+            />
 
             {/* Reel Comments Drawer */}
             <ReelCommentsDrawer
