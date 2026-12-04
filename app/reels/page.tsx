@@ -27,6 +27,7 @@ import LeftSidebar from "@/components/layout/LeftSidebar";
 import RightSidebar from "@/components/layout/RightSidebar";
 import ReelShortcutsModal from "@/components/features/reels/ReelShortcutsModal";
 import ReelCommentsDrawer from "@/components/features/reels/ReelCommentsDrawer";
+import ReelActionSidebar from "@/components/features/reels/ReelActionSidebar";
 import { postService } from "@/services/postService";
 import { feedService } from "@/services/feedService";
 import { reactionService } from "@/services/reactionService";
@@ -722,108 +723,21 @@ export default function ReelsPage() {
             )}
 
             {/* Right Action Icons Sidebar */}
-            <div className="absolute right-4 bottom-16 z-20 flex flex-col items-center gap-5">
-              {/* Like / Reaction Button */}
-              <div className="relative flex flex-col items-center gap-1">
-                {showReactionPicker && (
-                  <div className="absolute right-0 bottom-full mb-3 flex items-center gap-1.5 p-2 rounded-full bg-black/85 backdrop-blur-md border border-white/20 shadow-2xl z-30 animate-in fade-in zoom-in-95">
-                    {[
-                      { type: "LIKE" as const, emoji: "👍" },
-                      { type: "LOVE" as const, emoji: "❤️" },
-                      { type: "HAHA" as const, emoji: "😂" },
-                      { type: "WOW" as const, emoji: "🔥" },
-                    ].map((r) => (
-                      <button
-                        key={r.type}
-                        type="button"
-                        onClick={() => selectReaction(currentReel.id, r.type)}
-                        className="text-lg hover:scale-130 transition-transform cursor-pointer p-1"
-                      >
-                        {r.emoji}
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                <button
-                  onClick={() => toggleLike(currentReel.id)}
-                  onContextMenu={(e) => {
-                    e.preventDefault();
-                    setShowReactionPicker(!showReactionPicker);
-                  }}
-                  className={`flex h-12 w-12 items-center justify-center rounded-full transition cursor-pointer shadow-lg ${
-                    currentReel.hasLiked
-                      ? "bg-red-600/30 text-red-500 border border-red-500/50 scale-110"
-                      : "bg-black/50 text-white hover:bg-black/70"
-                  }`}
-                  title="Like or long-press for reactions"
-                >
-                  {currentReel.userReaction === "LOVE" ? (
-                    <span className="text-xl">❤️</span>
-                  ) : currentReel.userReaction === "HAHA" ? (
-                    <span className="text-xl">😂</span>
-                  ) : currentReel.userReaction === "WOW" ? (
-                    <span className="text-xl">🔥</span>
-                  ) : (
-                    <Heart size={22} className={currentReel.hasLiked ? "fill-current" : ""} />
-                  )}
-                </button>
-                <span className="text-[11px] font-bold drop-shadow-md">{currentReel.likes}</span>
-              </div>
-
-              {/* Comments Button */}
-              <div className="flex flex-col items-center gap-1">
-                <button
-                  type="button"
-                  onClick={handleOpenComments}
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition cursor-pointer shadow-lg"
-                  title="View and add comments"
-                >
-                  <MessageCircle size={22} />
-                </button>
-                <span className="text-[11px] font-bold drop-shadow-md">{currentReel.comments}</span>
-              </div>
-
-              {/* Share Button */}
-              <div className="flex flex-col items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => handleShare(currentReel.id)}
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition cursor-pointer shadow-lg"
-                  title="Share reel"
-                >
-                  <Share2 size={22} />
-                </button>
-                <span className="text-[11px] font-bold drop-shadow-md">{currentReel.shares}</span>
-              </div>
-
-              {/* Bookmark / Save Button */}
-              <div className="flex flex-col items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => handleToggleSaveReel(currentReel.id)}
-                  className={`flex h-12 w-12 items-center justify-center rounded-full transition cursor-pointer shadow-lg ${
-                    savedReelIds[currentReel.id]
-                      ? "bg-amber-500 text-slate-900 border border-amber-400 scale-105"
-                      : "bg-black/50 text-white hover:bg-black/70"
-                  }`}
-                  title={savedReelIds[currentReel.id] ? "Saved to bookmarks" : "Save reel"}
-                >
-                  <Bookmark
-                    size={22}
-                    className={savedReelIds[currentReel.id] ? "fill-current" : ""}
-                  />
-                </button>
-                <span className="text-[10px] font-bold drop-shadow-md">
-                  {savedReelIds[currentReel.id] ? "Saved" : "Save"}
-                </span>
-              </div>
-
-              {/* Audio Spinner */}
-              <div className="h-10 w-10 rounded-full border-2 border-white/60 overflow-hidden animate-spin [animation-duration:6s] shadow-lg">
-                <img src={currentReel.author.avatar} alt="" className="h-full w-full object-cover" />
-              </div>
-            </div>
+            <ReelActionSidebar
+              reelId={currentReel.id}
+              likes={currentReel.likes}
+              comments={currentReel.comments}
+              shares={currentReel.shares}
+              hasLiked={currentReel.hasLiked}
+              userReaction={currentReel.userReaction}
+              isSaved={Boolean(savedReelIds[currentReel.id])}
+              authorAvatar={currentReel.author.avatar}
+              onToggleLike={toggleLike}
+              onSelectReaction={selectReaction}
+              onOpenComments={handleOpenComments}
+              onShare={handleShare}
+              onToggleSave={handleToggleSaveReel}
+            />
 
             {/* Bottom Caption Overlay */}
             <div className="absolute bottom-4 left-4 right-16 z-20 space-y-2">
