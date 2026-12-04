@@ -9,6 +9,7 @@ import Image from "next/image";
 import { eventService } from "@/services/eventService";
 import CreateEventModal, { CreateEventFormData } from "@/components/features/events/CreateEventModal";
 import EventListCard from "@/components/features/events/EventListCard";
+import EventTimeframeTabs from "@/components/features/events/EventTimeframeTabs";
 import {
   PageHeader,
   Tabs,
@@ -472,58 +473,13 @@ export default function EventsPage() {
             </div>
 
             {/* Timeframe Filter Tabs (All / Upcoming / Past) */}
-            <div className="flex items-center justify-between gap-3 flex-wrap">
-              <div className="flex items-center gap-1.5 p-1 bg-[#111827] rounded-xl border border-[#1f2937]">
-                <button
-                  onClick={() => setTimeframe("all")}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    timeframe === "all"
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <Calendar size={13} />
-                  <span>All Events</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/20 text-slate-300">
-                    {events.length}
-                  </span>
-                </button>
-                <button
-                  onClick={() => setTimeframe("upcoming")}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    timeframe === "upcoming"
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <Sparkles size={13} className="text-amber-400" />
-                  <span>Upcoming</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/20 text-slate-300">
-                    {events.filter((e) => !isEventPast(e.date)).length}
-                  </span>
-                </button>
-                <button
-                  onClick={() => setTimeframe("past")}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    timeframe === "past"
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <History size={13} />
-                  <span>Past Events</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/20 text-slate-300">
-                    {events.filter((e) => isEventPast(e.date)).length}
-                  </span>
-                </button>
-              </div>
-
-              <div className="text-[11px] text-slate-400 hidden sm:block">
-                {timeframe === "upcoming" && "Showing future tech conferences & hackathons"}
-                {timeframe === "past" && "Showing concluded events & historical meetups"}
-                {timeframe === "all" && "All scheduled events across the tech community"}
-              </div>
-            </div>
+            <EventTimeframeTabs
+              timeframe={timeframe}
+              onChange={setTimeframe}
+              totalCount={events.length}
+              upcomingCount={events.filter((e) => !isEventPast(e.date)).length}
+              pastCount={events.filter((e) => isEventPast(e.date)).length}
+            />
 
             {/* Category Filter Pills */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
