@@ -7,6 +7,7 @@ import { Flag, Plus, ThumbsUp, ExternalLink, Share2, Check, Globe, Search, X, Ar
 import Image from "next/image";
 import Link from "next/link";
 import { pageService } from "@/services/pageService";
+import BrandPageCard from "@/components/features/page/BrandPageCard";
 import {
   PageHeader,
   Card,
@@ -366,88 +367,16 @@ export default function PagesHubPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {sortedPages.map((p) => {
-                  const isLiked = likedMap[p.id] ?? p.isLiked;
-                  return (
-                    <Card key={p.id} hover className="flex flex-col justify-between group overflow-hidden">
-                      <Link href={`/pages/${p.id}`} className="relative h-28 w-full overflow-hidden block">
-                        <Image
-                          src={p.cover}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          alt="cover"
-                        />
-                        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
-                        {p.isOwner && (
-                          <div className="absolute top-2 right-2">
-                            <Badge variant="success" size="sm">Admin</Badge>
-                          </div>
-                        )}
-                      </Link>
-
-                      <CardContent className="p-4 flex-1 flex flex-col justify-between space-y-3">
-                        <div className="flex gap-3 items-start">
-                          <Link href={`/pages/${p.id}`} className="-mt-8 z-10 block cursor-pointer">
-                            <Avatar src={p.avatar} name={p.name} size="lg" className="border-2 border-[#111827] shadow-md" />
-                          </Link>
-                          <div className="flex-1 min-w-0">
-                            <Link href={`/pages/${p.id}`} className="hover:text-blue-400 transition cursor-pointer">
-                              <h3 className="text-sm font-bold text-white truncate hover:underline">{p.name}</h3>
-                            </Link>
-                            <p className="text-[11px] text-slate-400 font-mono truncate">
-                              @{p.handle || p.name.toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 20)}
-                            </p>
-                            <div className="flex items-center gap-1.5 mt-1">
-                              <Badge variant="primary" size="sm">{p.category}</Badge>
-                              {p.website && (
-                                <a
-                                  href={p.website}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-slate-400 hover:text-white transition"
-                                  title={p.website}
-                                >
-                                  <Globe size={12} />
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                        <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">{p.description}</p>
-
-                        <div className="flex items-center justify-between pt-2 border-t border-[#1f2937]/60">
-                          <span className="text-xs text-slate-400 font-semibold">{p.likes.toLocaleString()} likes</span>
-                          <div className="flex gap-1.5">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => handleSharePage(p)}
-                              className="text-slate-400 hover:text-white px-2"
-                              title="Share Page Link"
-                            >
-                              {copiedPageId === p.id ? <Check size={13} className="text-emerald-400" /> : <Share2 size={13} />}
-                            </Button>
-                            <Link
-                              href={`/pages/${p.id}`}
-                              className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border border-[#1f2937] bg-[#0f172a] hover:bg-[#1f2937] text-slate-300 transition"
-                            >
-                              <ExternalLink size={12} /> View
-                            </Link>
-                            <Button
-                              variant={isLiked ? "primary" : "secondary"}
-                              size="sm"
-                              leftIcon={<ThumbsUp size={13} />}
-                              onClick={() => handleToggleLike(p.id)}
-                            >
-                              {isLiked ? "Liked" : "Like Page"}
-                            </Button>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
+                {sortedPages.map((p) => (
+                  <BrandPageCard
+                    key={p.id}
+                    page={p}
+                    isLiked={likedMap[p.id] ?? Boolean(p.isLiked)}
+                    isCopied={copiedPageId === p.id}
+                    onToggleLike={handleToggleLike}
+                    onShare={handleSharePage}
+                  />
+                ))}
               </div>
             )}
           </div>
