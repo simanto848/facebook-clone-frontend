@@ -10,6 +10,7 @@ import { Plus, Users, Compass, ArrowLeft, Search, X, Filter, Share2, Check, Copy
 import Image from "next/image";
 import { groupService } from "@/services/groupService";
 import CreateGuildModal, { CreateGuildFormData } from "@/components/features/group/CreateGuildModal";
+import GuildCard from "@/components/features/group/GuildCard";
 import {
   PageHeader,
   Card,
@@ -427,64 +428,16 @@ export default function GroupsPage() {
                       ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           {filteredAndSortedGuilds.map((guild) => (
-                            <Card key={guild.id} hover className="flex flex-col justify-between">
-                        <CardContent className="space-y-3">
-                          <div className="flex items-start gap-3">
-                            <Link href={`/groups/${guild.id}`}>
-                              <Avatar src={guild.avatar} name={guild.name} size="lg" className="hover:opacity-85 transition" />
-                            </Link>
-                            <div className="flex-1 min-w-0">
-                              <Link href={`/groups/${guild.id}`}>
-                                <h4 className="font-bold text-white text-sm leading-tight truncate hover:text-blue-400 hover:underline transition">
-                                  {guild.name}
-                                </h4>
-                              </Link>
-                              <div className="flex items-center gap-2 mt-1">
-                                <Badge variant="secondary" size="sm">{guild.category}</Badge>
-                                <span className="text-xs text-slate-400">{guild.members} members</span>
-                                {ownedGuildIds[guild.id] && (
-                                  <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
-                                    Admin
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                          <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">{guild.description}</p>
-                        </CardContent>
-
-                        <div className="px-5 py-3 border-t border-[#1f2937]/60 flex items-center gap-2">
-                          <Button
-                            variant={joinedGuilds[guild.id] ? "secondary" : "primary"}
-                            fullWidth
-                            size="sm"
-                            onClick={() => toggleJoin(guild.id)}
-                          >
-                            {joinedGuilds[guild.id] ? "Joined" : "Join Guild"}
-                          </Button>
-                          <button
-                            type="button"
-                            onClick={(e) => handleCopyInviteLink(guild.id, e)}
-                            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer border border-slate-700/50 shrink-0"
-                            title={copiedGuildId === guild.id ? "Invite link copied!" : "Copy group invite link"}
-                          >
-                            {copiedGuildId === guild.id ? (
-                              <Check size={14} className="text-emerald-400" />
-                            ) : (
-                              <Share2 size={14} />
-                            )}
-                          </button>
-                          <Link href={`/groups/${guild.id}`}>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                            >
-                              Visit
-                            </Button>
-                          </Link>
-                        </div>
-                      </Card>
-                    ))}
+                            <GuildCard
+                              key={guild.id}
+                              guild={guild}
+                              isJoined={Boolean(joinedGuilds[guild.id])}
+                              isOwner={Boolean(ownedGuildIds[guild.id])}
+                              isCopied={copiedGuildId === guild.id}
+                              onToggleJoin={toggleJoin}
+                              onCopyInviteLink={handleCopyInviteLink}
+                            />
+                          ))}
                   </div>
                 )}
               </div>
