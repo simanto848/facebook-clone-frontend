@@ -36,6 +36,7 @@ import {
 import SupportTicketCard from "@/components/features/support/SupportTicketCard";
 import SupportResourcesGrid from "@/components/features/support/SupportResourcesGrid";
 import SupportFaqCard from "@/components/features/support/SupportFaqCard";
+import SupportTicketForm, { SupportTicketFormData } from "@/components/features/support/SupportTicketForm";
 
 interface SupportTicket {
   id: string;
@@ -76,15 +77,8 @@ export default function HelpSupportPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [activeSupportTab, setActiveSupportTab] = useState<"knowledgebase" | "tickets">("knowledgebase");
   const [openFaqIds, setOpenFaqIds] = useState<Record<string, boolean>>({ f1: true });
-  const [ticketSubmitted, setTicketSubmitted] = useState(false);
   const [tickets, setTickets] = useState<SupportTicket[]>(initialTickets);
   const [ticketStatusFilter, setTicketStatusFilter] = useState<"all" | "open" | "in_review" | "resolved">("all");
-  const [ticketData, setTicketData] = useState({
-    category: "general",
-    priority: "medium" as "low" | "medium" | "high" | "urgent",
-    subject: "",
-    message: "",
-  });
   const [faqFeedback, setFaqFeedback] = useState<Record<string, "yes" | "no">>({});
 
   React.useEffect(() => {
@@ -207,17 +201,16 @@ export default function HelpSupportPage() {
     }
   };
 
-  const handleSubmitTicket = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!ticketData.subject || !ticketData.message) return;
+  const handleSubmitTicket = (data: SupportTicketFormData) => {
+    if (!data.subject || !data.message) return;
 
     const newTicket: SupportTicket = {
       id: "t_" + Date.now(),
       ticketNumber: `TK-${Math.floor(1000 + Math.random() * 9000)}`,
-      category: ticketData.category,
-      subject: ticketData.subject.trim(),
-      message: ticketData.message.trim(),
-      priority: ticketData.priority,
+      category: data.category,
+      subject: data.subject.trim(),
+      message: data.message.trim(),
+      priority: data.priority,
       status: "open",
       createdAt: new Date().toISOString(),
     };
@@ -231,12 +224,6 @@ export default function HelpSupportPage() {
       }
       return updated;
     });
-
-    setTicketSubmitted(true);
-    setTimeout(() => {
-      setTicketSubmitted(false);
-      setTicketData({ category: "general", priority: "medium", subject: "", message: "" });
-    }, 3000);
   };
 
   const handleToggleTicketStatus = (ticketId: string) => {
@@ -408,88 +395,11 @@ export default function HelpSupportPage() {
 
           {/* Contact Support Ticket Form */}
           <div className="col-span-12 md:col-span-5">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <MessageSquare size={18} className="text-purple-400" />
-                  Submit a Request
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmitTicket} className="space-y-4">
-                  <Select
-                    label="Category"
-                    value={ticketData.category}
-                    onChange={(e) => setTicketData({ ...ticketData, category: e.target.value })}
-                    options={[
-                      { label: "General Inquiry", value: "general" },
-                      { label: "Account Issues", value: "account" },
-                      { label: "Billing & Purchases", value: "billing" },
-                      { label: "Report a Bug", value: "bug" },
-                    ]}
-                  />
-
-                  <Select
-                    label="Priority Level"
-                    value={ticketData.priority}
-                    onChange={(e) => setTicketData({ ...ticketData, priority: e.target.value as any })}
-                    options={[
-                      { label: "Low Priority", value: "low" },
-                      { label: "Medium Priority", value: "medium" },
-                      { label: "High Priority", value: "high" },
-                      { label: "Urgent Priority", value: "urgent" },
-                    ]}
-                  />
-
-                  <Input
-                    label="Subject"
-                    placeholder="Brief summary of the issue"
-                    value={ticketData.subject}
-                    onChange={(e) => setTicketData({ ...ticketData, subject: e.target.value })}
-                    required
-                  />
-
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-slate-300 block">Description</label>
-                    <textarea
-                      rows={4}
-                      value={ticketData.message}
-                      onChange={(e) => setTicketData({ ...ticketData, message: e.target.value })}
-                      placeholder="Provide details about your question or issue..."
-                      className="w-full bg-[#111827] border border-[#374151] rounded-xl p-3 text-xs text-white outline-none resize-none focus:border-blue-500 transition"
-                      required
-                    />
-                  </div>
-
-                  {ticketSubmitted && (
-                    <div className="flex flex-col gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-                      <div className="flex items-center gap-2">
-                        <Check size={16} />
-                        <span>Your ticket has been sent and queued!</span>
-                      </div>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => setActiveSupportTab("tickets")}
-                        className="text-[11px] self-start"
-                      >
-                        View in Live Ticket Tracker ({tickets.length})
-                      </Button>
-                    </div>
-                  )}
-
-                  <Button
-                    variant="primary"
-                    fullWidth
-                    type="submit"
-                    leftIcon={<Send size={14} />}
-                  >
-                    Submit Ticket
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+            <SupportTicketForm
+              ticketsCount={tickets.length}
+              onSubmitTicket={handleSubmitTicket}
+              onViewTickets={() => setActiveSupportTab("tickets")}
+            />
           </div>
         </div>
           </>
