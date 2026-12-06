@@ -9,6 +9,7 @@ import { usePostStore, PostType } from "@/store/postStore";
 import { Plus, Users, Compass, ArrowLeft, Search, X, Filter, Share2, Check, Copy } from "lucide-react";
 import Image from "next/image";
 import { groupService } from "@/services/groupService";
+import CreateGuildModal, { CreateGuildFormData } from "@/components/features/group/CreateGuildModal";
 import {
   PageHeader,
   Card,
@@ -79,13 +80,6 @@ export default function GroupsPage() {
     setTimeout(() => setCopiedGuildId(null), 2500);
   };
 
-  // New Guild Form
-  const [name, setName] = useState("");
-  const [category, setCategory] = useState("Design");
-  const [description, setDescription] = useState("");
-  const [avatar, setAvatar] = useState("");
-  const [cover, setCover] = useState("");
-  const [privacy, setPrivacy] = useState<"PUBLIC" | "PRIVATE">("PUBLIC");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
 
@@ -152,42 +146,32 @@ export default function GroupsPage() {
     fetchBackendGroups();
   }, []);
 
-  const handleCreateGuild = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) {
-      setCreateError("Guild name is required");
-      return;
-    }
-
+  const handleCreateGuild = async (data: CreateGuildFormData) => {
     setIsSubmitting(true);
     setCreateError(null);
     try {
       const res = await groupService.createGroup({
-        name,
-        description,
-        category,
-        avatar: avatar || undefined,
-        coverUrl: cover || undefined,
-        privacy,
+        name: data.name,
+        description: data.description,
+        category: data.category,
+        avatar: data.avatar || undefined,
+        coverUrl: data.cover || undefined,
+        privacy: data.privacy,
       });
       const created = res.data || res;
       const newGuild: Guild = {
         id: created.id || `g_${Date.now()}`,
-        name: created.name || name,
-        avatar: avatar || "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=100",
-        cover: cover || "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500",
+        name: created.name || data.name,
+        avatar: data.avatar || "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=100",
+        cover: data.cover || "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500",
         members: "1",
-        category,
-        description,
+        category: data.category,
+        description: data.description,
       };
 
       setGuilds((prev) => [newGuild, ...prev]);
       setJoinedGuilds((prev) => ({ ...prev, [newGuild.id]: true }));
       setOwnedGuildIds((prev) => ({ ...prev, [newGuild.id]: true }));
-      setName("");
-      setDescription("");
-      setAvatar("");
-      setCover("");
       setShowCreateModal(false);
     } catch (err: any) {
       console.error("Create group error:", err);
@@ -518,91 +502,13 @@ export default function GroupsPage() {
       </div>
 
       {/* CREATE GUILD MODAL DIALOG */}
-      <Dialog
+      <CreateGuildModal
         isOpen={showCreateModal}
         onClose={() => setShowCreateModal(false)}
-        title="Create New Guild"
-      >
-        <form onSubmit={handleCreateGuild} className="space-y-4">
-          {createError && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-xl text-xs">
-              {createError}
-            </div>
-          )}
-
-          <Input
-            label="Guild Name *"
-            placeholder="e.g. Rust & WASM Developers"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
-
-          <div className="grid grid-cols-2 gap-3">
-            <Select
-              label="Category"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              options={[
-                { label: "Design", value: "Design" },
-                { label: "Systems", value: "Systems" },
-                { label: "Photography", value: "Photography" },
-                { label: "Gaming", value: "Gaming" },
-                { label: "Development", value: "Development" },
-              ]}
-            />
-
-            <Select
-              label="Privacy"
-              value={privacy}
-              onChange={(e) => setPrivacy(e.target.value as any)}
-              options={[
-                { label: "Public (Anyone can see)", value: "PUBLIC" },
-                { label: "Private (Members only)", value: "PRIVATE" },
-              ]}
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <Input
-              label="Avatar URL"
-              placeholder="https://images.unsplash.com/..."
-              value={avatar}
-              onChange={(e) => setAvatar(e.target.value)}
-            />
-            <Input
-              label="Cover URL"
-              placeholder="https://images.unsplash.com/..."
-              value={cover}
-              onChange={(e) => setCover(e.target.value)}
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-300 block">Description</label>
-            <textarea
-              placeholder="What is this guild about?"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="w-full h-24 rounded-xl border border-[#374151] bg-[#1f2937] p-3 text-xs text-white outline-none resize-none focus:border-blue-500 transition"
-              required
-            />
-          </div>
-
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#1f2937]">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => setShowCreateModal(false)}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" variant="primary" loading={isSubmitting}>
-              Start Guild
-            </Button>
-          </div>
-        </form>
-      </Dialog>
+        onSubmit={handleCreateGuild}
+        isSubmitting={isSubmitting}
+        serverError={createError}
+      />
     </div>
   );
 }
