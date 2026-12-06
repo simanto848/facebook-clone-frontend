@@ -7,6 +7,7 @@ import LeftSidebar from "@/components/layout/LeftSidebar";
 import RightSidebar from "@/components/layout/RightSidebar";
 import PostCard from "@/components/features/post/PostCard";
 import HashtagPostGridCard from "@/components/features/hashtag/HashtagPostGridCard";
+import HashtagPostPreviewModal from "@/components/features/hashtag/HashtagPostPreviewModal";
 import Image from "next/image";
 import { Hash, Flame, Bell, Loader2, Sparkles, TrendingUp, Check, Send, Plus, Clock, Image as ImageIcon, FileText, Filter, Share2, Search, X, LayoutGrid, List, MessageCircle, Heart } from "lucide-react";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
@@ -578,18 +579,10 @@ export default function HashtagPage() {
         </main>
 
         {/* Media Grid Post Preview Modal */}
-        <Dialog
-          isOpen={!!previewPost}
+        <HashtagPostPreviewModal
+          post={previewPost}
           onClose={() => setPreviewPost(null)}
-          size="lg"
-          showHeader={false}
-        >
-          {previewPost && (
-            <div className="p-2">
-              <PostCard post={previewPost} />
-            </div>
-          )}
-        </Dialog>
+        />
 
         {/* RIGHT SIDEBAR */}
         <aside className="hidden xl:block w-80 shrink-0">
