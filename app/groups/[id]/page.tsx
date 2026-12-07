@@ -16,6 +16,7 @@ import DeleteGroupModal from "@/components/features/group/DeleteGroupModal";
 import GroupMediaGallery from "@/components/features/group/GroupMediaGallery";
 import CreateGroupPostModal from "@/components/features/group/CreateGroupPostModal";
 import { GroupMembersTab } from "@/components/features/group/GroupMembersTab";
+import { GroupAboutTab } from "@/components/features/group/GroupAboutTab";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -722,33 +723,12 @@ export default function GroupDetailPage({ params }: PageProps) {
 
                 {/* Tab: About */}
                 {activeTab === "about" && (
-                  <Card>
-                    <CardContent className="space-y-4 p-6">
-                      <div>
-                        <h3 className="font-bold text-sm text-white flex items-center gap-2 mb-2">
-                          <Shield size={16} className="text-blue-400" />
-                          About this Group
-                        </h3>
-                        <p className="text-xs text-slate-300 leading-relaxed">
-                          {group.description || "Welcome to our group community! Share code snippets, designs, and developer discussions."}
-                        </p>
-                      </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-[#1f2937]/80 text-xs">
-                        <div>
-                          <p className="text-slate-400 text-[11px]">Privacy</p>
-                          <p className="text-white font-medium capitalize">{group.privacy?.toLowerCase() || "Public"}</p>
-                        </div>
-                        <div>
-                          <p className="text-slate-400 text-[11px]">Category</p>
-                          <p className="text-white font-medium">{group.category || "Community"}</p>
-                        </div>
-                        <div>
-                          <p className="text-slate-400 text-[11px]">Total Members</p>
-                          <p className="text-white font-medium">{memberCount}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <GroupAboutTab
+                    description={group.description}
+                    privacy={group.privacy}
+                    category={group.category}
+                    memberCount={memberCount}
+                  />
                 )}
 
                 {/* Create Group Post Modal */}
