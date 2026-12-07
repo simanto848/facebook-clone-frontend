@@ -15,7 +15,8 @@ import {
   Volume2,
   VolumeX
 } from "lucide-react";
-import { Avatar, Badge, Button, EmptyState, Tabs, Dialog } from "@/components/ui";
+import { Avatar, Badge, Button, EmptyState, Tabs } from "@/components/ui";
+import { ClearNotificationsModal } from "@/components/features/notification/ClearNotificationsModal";
 import { notificationService } from "@/services/notificationService";
 import { friendshipService } from "@/services/friendshipService";
 
@@ -536,42 +537,25 @@ export default function NotificationsPage() {
       </div>
 
       {/* Clear All Confirmation Dialog */}
-      <Dialog
+      <ClearNotificationsModal
         isOpen={showClearConfirm}
         onClose={() => setShowClearConfirm(false)}
-        title="Clear All Notifications"
-      >
-        <div className="space-y-4 pt-2">
-          <p className="text-xs text-slate-300 leading-relaxed">
-            Are you sure you want to permanently clear all <strong>{notifications.length}</strong> notifications from your inbox? This action cannot be reversed.
-          </p>
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#1f2937]">
-            <Button variant="ghost" size="sm" onClick={() => setShowClearConfirm(false)}>
-              Cancel
-            </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              onClick={async () => {
-                const toDelete = [...notifications];
-                setNotifications([]);
-                setShowClearConfirm(false);
-                setReadBanner("All notifications have been cleared.");
-                setTimeout(() => setReadBanner(null), 3000);
-                try {
-                  await Promise.allSettled(
-                    toDelete.map((n) => notificationService.deleteNotification(n.id))
-                  );
-                } catch (err) {
-                  console.warn("Backend clear all notifications error:", err);
-                }
-              }}
-            >
-              Clear All Notifications
-            </Button>
-          </div>
-        </div>
-      </Dialog>
+        totalCount={notifications.length}
+        onConfirm={async () => {
+          const toDelete = [...notifications];
+          setNotifications([]);
+          setShowClearConfirm(false);
+          setReadBanner("All notifications have been cleared.");
+          setTimeout(() => setReadBanner(null), 3000);
+          try {
+            await Promise.allSettled(
+              toDelete.map((n) => notificationService.deleteNotification(n.id))
+            );
+          } catch (err) {
+            console.warn("Backend clear all notifications error:", err);
+          }
+        }}
+      />
     </div>
   );
 }
