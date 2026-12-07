@@ -18,6 +18,7 @@ import CreateGroupPostModal from "@/components/features/group/CreateGroupPostMod
 import { GroupMembersTab } from "@/components/features/group/GroupMembersTab";
 import { GroupAboutTab } from "@/components/features/group/GroupAboutTab";
 import { GroupPinnedAnnouncement } from "@/components/features/group/GroupPinnedAnnouncement";
+import { GroupFeedToolbar } from "@/components/features/group/GroupFeedToolbar";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -537,55 +538,12 @@ export default function GroupDetailPage({ params }: PageProps) {
                     />
 
                     {/* Feed Search & Sort Bar */}
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-[#111827] p-3 rounded-2xl border border-[#1f2937]">
-                      <div className="relative flex-1">
-                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                        <input
-                          type="text"
-                          placeholder="Search posts in this guild..."
-                          value={feedSearchQuery}
-                          onChange={(e) => setFeedSearchQuery(e.target.value)}
-                          className="w-full bg-[#1e293b]/60 border border-[#334155] rounded-xl pl-8 pr-8 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition"
-                        />
-                        {feedSearchQuery && (
-                          <button
-                            type="button"
-                            onClick={() => setFeedSearchQuery("")}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                          >
-                            <X size={13} />
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-1.5 self-end sm:self-auto">
-                        <span className="text-[11px] text-slate-400 font-medium mr-1">Sort:</span>
-                        <button
-                          type="button"
-                          onClick={() => setFeedSort("latest")}
-                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
-                            feedSort === "latest"
-                              ? "bg-blue-600 text-white shadow-sm"
-                              : "bg-[#1e293b] text-slate-300 hover:text-white"
-                          }`}
-                        >
-                          <Clock size={12} />
-                          Latest
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setFeedSort("popular")}
-                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
-                            feedSort === "popular"
-                              ? "bg-blue-600 text-white shadow-sm"
-                              : "bg-[#1e293b] text-slate-300 hover:text-white"
-                          }`}
-                        >
-                          <Flame size={12} />
-                          Popular
-                        </button>
-                      </div>
-                    </div>
+                    <GroupFeedToolbar
+                      searchQuery={feedSearchQuery}
+                      onSearchChange={setFeedSearchQuery}
+                      sortBy={feedSort}
+                      onSortChange={setFeedSort}
+                    />
 
                     {(() => {
                       let displayed = [...groupPosts];
