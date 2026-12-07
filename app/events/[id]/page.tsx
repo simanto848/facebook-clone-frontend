@@ -34,6 +34,7 @@ import EventEditModal, { EventEditFormData } from "@/components/features/events/
 import EventDeleteModal from "@/components/features/events/EventDeleteModal";
 import EventDiscussionsCard from "@/components/features/events/EventDiscussionsCard";
 import EventAttendeesCard from "@/components/features/events/EventAttendeesCard";
+import { EventOrganizerCard } from "@/components/features/events/EventOrganizerCard";
 import {
   Button,
   Badge,
@@ -872,53 +873,10 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
 
                 {/* Host & Organizer Card */}
                 {event.creator && (
-                  <Card className="border-[#1f2937] bg-[#111827]/80">
-                    <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div className="flex items-center gap-4">
-                        <Avatar
-                          src={event.creator.avatar || event.creator.avatarUrl}
-                          name={event.creator.name || "Organizer"}
-                          size="lg"
-                        />
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-white text-base">
-                              {event.creator.name || event.creator.username || "Event Organizer"}
-                            </h3>
-                            <Badge variant="primary" size="sm" className="text-[10px]">
-                              Host
-                            </Badge>
-                          </div>
-                          <p className="text-xs text-slate-400 mt-0.5">
-                            {event.creator.bio || "Event host and community coordinator"}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2.5">
-                        {event.creator.id && (
-                          <Link href={`/profile/${event.creator.id}`}>
-                            <Button variant="ghost" size="sm" className="border border-[#1f2937] text-xs">
-                              View Profile
-                            </Button>
-                          </Link>
-                        )}
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          leftIcon={<MessageSquare size={14} />}
-                          onClick={() => openChat({
-                            id: event.creator.id || "organizer",
-                            name: event.creator.name || "Organizer",
-                            avatar: event.creator.avatar || "",
-                          })}
-                          className="text-xs text-blue-400 hover:text-white"
-                        >
-                          Message Host
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <EventOrganizerCard
+                    creator={event.creator}
+                    onMessageHost={openChat}
+                  />
                 )}
 
                 {/* Attendees Section */}
