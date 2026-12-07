@@ -35,6 +35,7 @@ import EventDeleteModal from "@/components/features/events/EventDeleteModal";
 import EventDiscussionsCard from "@/components/features/events/EventDiscussionsCard";
 import EventAttendeesCard from "@/components/features/events/EventAttendeesCard";
 import { EventOrganizerCard } from "@/components/features/events/EventOrganizerCard";
+import { EventCountdownBanner } from "@/components/features/events/EventCountdownBanner";
 import {
   Button,
   Badge,
@@ -755,37 +756,7 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
                     </div>
 
                     {/* Live Event Countdown */}
-                    {countdown && (
-                      <div className="p-4 rounded-2xl bg-[#0f172a] border border-[#1f2937] flex flex-col sm:flex-row items-center justify-between gap-3 shadow-inner">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-                          <Clock size={16} className="text-blue-400" />
-                          <span>{countdown.ended ? "Event Concluded / Live Now" : "Event Starts In:"}</span>
-                        </div>
-                        {!countdown.ended && (
-                          <div className="flex items-center gap-2 text-center">
-                            <div className="bg-[#1e293b] border border-[#334155]/50 px-2.5 py-1.5 rounded-xl min-w-12">
-                              <span className="text-sm font-bold text-white block">{countdown.days}</span>
-                              <span className="text-[10px] text-slate-400 uppercase tracking-wider">Days</span>
-                            </div>
-                            <span className="text-slate-500 font-bold">:</span>
-                            <div className="bg-[#1e293b] border border-[#334155]/50 px-2.5 py-1.5 rounded-xl min-w-12">
-                              <span className="text-sm font-bold text-white block">{countdown.hours}</span>
-                              <span className="text-[10px] text-slate-400 uppercase tracking-wider">Hours</span>
-                            </div>
-                            <span className="text-slate-500 font-bold">:</span>
-                            <div className="bg-[#1e293b] border border-[#334155]/50 px-2.5 py-1.5 rounded-xl min-w-12">
-                              <span className="text-sm font-bold text-white block">{countdown.minutes}</span>
-                              <span className="text-[10px] text-slate-400 uppercase tracking-wider">Mins</span>
-                            </div>
-                            <span className="text-slate-500 font-bold">:</span>
-                            <div className="bg-[#1e293b] border border-[#334155]/50 px-2.5 py-1.5 rounded-xl min-w-12">
-                              <span className="text-sm font-bold text-blue-400 block font-mono">{countdown.seconds}</span>
-                              <span className="text-[10px] text-slate-400 uppercase tracking-wider">Secs</span>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    )}
+                    {countdown && <EventCountdownBanner countdown={countdown} />}
 
                     {/* RSVP Buttons */}
                     <div className="flex flex-wrap items-center gap-3 pt-2">
