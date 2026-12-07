@@ -3,18 +3,13 @@
 import React, { useState, useEffect } from "react";
 import { 
   Bell, 
-  CheckCheck, 
-  Trash2, 
-  Heart, 
-  MessageSquare, 
-  UserPlus, 
-  Filter, 
   CheckCircle2
 } from "lucide-react";
-import { Avatar, Badge, Button, EmptyState } from "@/components/ui";
+import { EmptyState } from "@/components/ui";
 import { ClearNotificationsModal } from "@/components/features/notification/ClearNotificationsModal";
 import { NotificationsHeader } from "@/components/features/notification/NotificationsHeader";
 import { NotificationsFilterBar } from "@/components/features/notification/NotificationsFilterBar";
+import { NotificationRowItem } from "@/components/features/notification/NotificationRowItem";
 import { notificationService } from "@/services/notificationService";
 import { friendshipService } from "@/services/friendshipService";
 
@@ -295,24 +290,6 @@ export default function NotificationsPage() {
     return true;
   });
 
-  const getIcon = (type?: string) => {
-    switch (type) {
-      case "like":
-        return <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />;
-      case "comment":
-        return <MessageSquare className="w-3.5 h-3.5 text-blue-500 fill-blue-500" />;
-      case "follow":
-      case "friend_request":
-        return <UserPlus className="w-3.5 h-3.5 text-emerald-500" />;
-      case "mention":
-        return <Bell className="w-3.5 h-3.5 text-purple-500 fill-purple-500" />;
-      case "system":
-        return <Bell className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />;
-      default:
-        return <Bell className="w-3.5 h-3.5 text-primary fill-primary" />;
-    }
-  };
-
   return (
     <div className="max-w-4xl mx-auto py-6 px-4 md:px-6 space-y-6">
       {/* Header */}
@@ -365,85 +342,15 @@ export default function NotificationsPage() {
           </div>
         ) : (
           filteredNotifications.map((item) => (
-            <div
+            <NotificationRowItem
               key={item.id}
-              className={`flex items-start justify-between gap-4 p-4 transition-colors hover:bg-muted/40 cursor-pointer ${
-                item.unread ? "bg-primary/5" : ""
-              }`}
-            >
-              <div className="flex items-start gap-3.5 flex-1 min-w-0">
-                <div className="relative flex-shrink-0">
-                  <Avatar
-                    src={item.avatar}
-                    alt={item.sender}
-                    className="w-10 h-10 ring-2 ring-background rounded-full"
-                  />
-                  <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-card shadow-sm border border-border/40 flex items-center justify-center">
-                    {getIcon(item.type)}
-                  </div>
-                </div>
-
-                <div className="flex-1 min-w-0 pr-2">
-                  <p className="text-sm text-foreground leading-snug">
-                    <span className="font-semibold hover:underline mr-1">{item.sender}</span>
-                    <span className="text-muted-foreground">{item.text}</span>
-                  </p>
-                  <span className="text-xs text-muted-foreground/80 mt-1 block">
-                    {item.time}
-                  </span>
-
-                  {/* Inline Friend Request Actions */}
-                  {item.type === "friend_request" && (
-                    <div className="mt-2.5 flex items-center gap-2">
-                      {requestStatus[item.id] === "accepted" ? (
-                        <span className="flex items-center gap-1 text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-2.5 py-1 rounded-lg">
-                          <CheckCircle2 size={13} />
-                          Friends
-                        </span>
-                      ) : requestStatus[item.id] === "declined" ? (
-                        <span className="text-xs text-slate-400 italic">Request removed</span>
-                      ) : (
-                        <>
-                          <button
-                            type="button"
-                            onClick={(e) => handleAcceptRequest(item, e)}
-                            className="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold transition shadow-xs cursor-pointer"
-                          >
-                            Confirm
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => handleDeclineRequest(item, e)}
-                            className="px-3 py-1 bg-[#242526] hover:bg-[#3a3b3c] text-slate-300 rounded-lg text-xs font-medium transition cursor-pointer"
-                          >
-                            Delete
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1.5 flex-shrink-0 pt-1">
-                {item.unread && (
-                  <button
-                    onClick={(e) => handleMarkSingleAsRead(item.id, e)}
-                    title="Mark as read"
-                    className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
-                  >
-                    <CheckCircle2 className="w-4 h-4" />
-                  </button>
-                )}
-                <button
-                  onClick={(e) => handleDeleteNotification(item.id, e)}
-                  title="Delete notification"
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+              item={item}
+              requestStatus={requestStatus[item.id]}
+              onAcceptRequest={handleAcceptRequest}
+              onDeclineRequest={handleDeclineRequest}
+              onMarkSingleAsRead={handleMarkSingleAsRead}
+              onDeleteNotification={handleDeleteNotification}
+            />
           ))
         )}
       </div>
