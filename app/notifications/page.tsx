@@ -10,13 +10,11 @@ import {
   UserPlus, 
   Filter, 
   Search, 
-  CheckCircle2, 
-  RefreshCw,
-  Volume2,
-  VolumeX
+  CheckCircle2
 } from "lucide-react";
 import { Avatar, Badge, Button, EmptyState, Tabs } from "@/components/ui";
 import { ClearNotificationsModal } from "@/components/features/notification/ClearNotificationsModal";
+import { NotificationsHeader } from "@/components/features/notification/NotificationsHeader";
 import { notificationService } from "@/services/notificationService";
 import { friendshipService } from "@/services/friendshipService";
 
@@ -318,71 +316,17 @@ export default function NotificationsPage() {
   return (
     <div className="max-w-4xl mx-auto py-6 px-4 md:px-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card border border-border/40 p-6 rounded-2xl shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-            <Bell className="w-6 h-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight">Notifications</h1>
-              {unreadCount > 0 && (
-                <Badge variant="default" className="bg-primary text-primary-foreground font-semibold px-2 py-0.5 text-xs rounded-full">
-                  {unreadCount} New
-                </Badge>
-              )}
-            </div>
-            <p className="text-sm text-muted-foreground">Stay updated on your interactions, mentions, and updates</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleToggleSound}
-            className={`flex items-center gap-1.5 rounded-xl text-xs transition ${
-              soundEnabled ? "text-primary border-primary/40 bg-primary/5" : "text-muted-foreground border-border/40"
-            }`}
-            title={soundEnabled ? "Mute notification sounds" : "Enable notification sounds"}
-          >
-            {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-primary" /> : <VolumeX className="w-3.5 h-3.5" />}
-            <span>{soundEnabled ? "Sound On" : "Muted"}</span>
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => fetchNotifications()}
-            disabled={loading}
-            className="flex items-center gap-2 rounded-xl text-xs"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-            Refresh
-          </Button>
-          {notifications.length > 0 && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowClearConfirm(true)}
-              className="flex items-center gap-1.5 rounded-xl text-xs text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 border-border/40"
-              title="Clear all notifications"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              Clear All
-            </Button>
-          )}
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={handleMarkAllAsRead}
-            disabled={markingAll || unreadCount === 0}
-            className="flex items-center gap-2 rounded-xl text-xs font-medium"
-          >
-            <CheckCheck className="w-4 h-4 text-primary" />
-            {markingAll ? "Marking..." : "Mark all as read"}
-          </Button>
-        </div>
-      </div>
+      <NotificationsHeader
+        unreadCount={unreadCount}
+        totalCount={notifications.length}
+        soundEnabled={soundEnabled}
+        loading={loading}
+        markingAll={markingAll}
+        onToggleSound={handleToggleSound}
+        onRefresh={() => fetchNotifications()}
+        onClearAllClick={() => setShowClearConfirm(true)}
+        onMarkAllAsRead={handleMarkAllAsRead}
+      />
 
       {readBanner && (
         <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-xl text-xs flex items-center gap-2 animate-in fade-in duration-200">
