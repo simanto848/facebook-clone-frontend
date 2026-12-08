@@ -39,6 +39,7 @@ import { EventCountdownBanner } from "@/components/features/events/EventCountdow
 import { EventTopActionBar } from "@/components/features/events/EventTopActionBar";
 import { EventMetaHighlights } from "@/components/features/events/EventMetaHighlights";
 import { EventRsvpActionBar } from "@/components/features/events/EventRsvpActionBar";
+import { EventAboutCard } from "@/components/features/events/EventAboutCard";
 import {
   Button,
   Badge,
@@ -680,17 +681,7 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
                 </Card>
 
                 {/* About & Details */}
-                <Card className="border-[#1f2937] bg-[#111827]/80">
-                  <CardContent className="p-6 space-y-4">
-                    <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                      <Sparkles size={18} className="text-blue-400" />
-                      About This Event
-                    </h2>
-                    <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
-                      {event.description || "No specific description has been provided for this event yet."}
-                    </p>
-                  </CardContent>
-                </Card>
+                <EventAboutCard description={event.description} />
 
                 {/* Host & Organizer Card */}
                 {event.creator && (
