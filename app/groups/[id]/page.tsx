@@ -22,6 +22,7 @@ import { GroupFeedToolbar } from "@/components/features/group/GroupFeedToolbar";
 import { GroupCoverBanner } from "@/components/features/group/GroupCoverBanner";
 import { GroupNavigationTabs } from "@/components/features/group/GroupNavigationTabs";
 import { GroupFeedList } from "@/components/features/group/GroupFeedList";
+import { LeaveGroupModal } from "@/components/features/group/LeaveGroupModal";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -481,30 +482,13 @@ export default function GroupDetailPage({ params }: PageProps) {
                 />
 
                 {/* Leave Group Confirmation Dialog */}
-                <Dialog
+                <LeaveGroupModal
                   isOpen={isLeaveDialogOpen}
                   onClose={() => setIsLeaveDialogOpen(false)}
-                  title="Leave Group"
-                  description={`Are you sure you want to leave ${group.name}? You will lose access to member updates and community posts.`}
-                >
-                  <div className="flex justify-end gap-3 pt-4">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setIsLeaveDialogOpen(false)}
-                    >
-                      Cancel
-                    </Button>
-                    <Button
-                      variant="danger"
-                      size="sm"
-                      disabled={isJoinLoading}
-                      onClick={handleLeaveGroup}
-                    >
-                      {isJoinLoading ? "Leaving..." : "Leave Group"}
-                    </Button>
-                  </div>
-                </Dialog>
+                  groupName={group.name}
+                  isLeaving={isJoinLoading}
+                  onConfirm={handleLeaveGroup}
+                />
 
                 {/* Report Group Modal */}
                 <ReportModal
