@@ -36,6 +36,7 @@ import EventDiscussionsCard from "@/components/features/events/EventDiscussionsC
 import EventAttendeesCard from "@/components/features/events/EventAttendeesCard";
 import { EventOrganizerCard } from "@/components/features/events/EventOrganizerCard";
 import { EventCountdownBanner } from "@/components/features/events/EventCountdownBanner";
+import { EventTopActionBar } from "@/components/features/events/EventTopActionBar";
 import {
   Button,
   Badge,
@@ -561,77 +562,18 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
         <main className="flex-1 flex justify-center pb-12">
           <div className="w-full max-w-3xl px-6 py-6 space-y-6">
             {/* Top Navigation */}
-            <div className="flex items-center justify-between">
-              <Button
-                variant="ghost"
-                size="sm"
-                leftIcon={<ArrowLeft size={16} />}
-                onClick={() => router.push("/events")}
-                className="text-slate-400 hover:text-white"
-              >
-                Back to Events
-              </Button>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={<Pencil size={14} />}
-                  onClick={handleOpenEdit}
-                  disabled={!event}
-                  className="border border-[#1f2937] text-slate-300 hover:text-white"
-                >
-                  Edit Event
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={<Trash2 size={14} />}
-                  onClick={() => setIsDeleteModalOpen(true)}
-                  disabled={!event}
-                  className="border border-[#1f2937] text-slate-300 hover:text-rose-400 hover:border-rose-500/40"
-                >
-                  Delete Event
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={<Download size={14} />}
-                  onClick={handleExportCalendar}
-                  disabled={!event}
-                  className="border border-[#1f2937] text-slate-300 hover:text-white"
-                >
-                  Export .ics
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={<ExternalLink size={14} />}
-                  onClick={handleAddToGoogleCalendar}
-                  disabled={!event}
-                  className="border border-[#1f2937] text-slate-300 hover:text-white"
-                >
-                  Google Calendar
-                </Button>
-                <Button
-                  variant={reminderSet ? "success" : "secondary"}
-                  size="sm"
-                  leftIcon={reminderSet ? <BellRing size={14} className="text-emerald-400 animate-pulse" /> : <Bell size={14} />}
-                  onClick={handleToggleReminder}
-                  disabled={!event}
-                  className={reminderSet ? "border border-emerald-500/50 bg-emerald-950/30 text-emerald-300" : "border border-[#1f2937] text-slate-300 hover:text-white"}
-                >
-                  {reminderSet ? "Reminder Set" : "Remind Me"}
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={copied ? <Check size={14} className="text-emerald-400" /> : <Share2 size={14} />}
-                  onClick={handleShare}
-                >
-                  {copied ? "Link Copied!" : "Share Event"}
-                </Button>
-              </div>
-            </div>
+            <EventTopActionBar
+              hasEvent={Boolean(event)}
+              reminderSet={reminderSet}
+              copied={copied}
+              onBack={() => router.push("/events")}
+              onEdit={handleOpenEdit}
+              onDelete={() => setIsDeleteModalOpen(true)}
+              onExportIcs={handleExportCalendar}
+              onAddToGoogleCalendar={handleAddToGoogleCalendar}
+              onToggleReminder={handleToggleReminder}
+              onShare={handleShare}
+            />
 
             {loading ? (
               <div className="py-24 text-center">
