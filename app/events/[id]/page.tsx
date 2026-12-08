@@ -38,6 +38,7 @@ import { EventOrganizerCard } from "@/components/features/events/EventOrganizerC
 import { EventCountdownBanner } from "@/components/features/events/EventCountdownBanner";
 import { EventTopActionBar } from "@/components/features/events/EventTopActionBar";
 import { EventMetaHighlights } from "@/components/features/events/EventMetaHighlights";
+import { EventRsvpActionBar } from "@/components/features/events/EventRsvpActionBar";
 import {
   Button,
   Badge,
@@ -665,73 +666,16 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
                     {countdown && <EventCountdownBanner countdown={countdown} />}
 
                     {/* RSVP Buttons */}
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
-                      <Button
-                        variant={rsvpStatus === "going" ? "success" : "primary"}
-                        size="md"
-                        leftIcon={rsvpStatus === "going" ? <Check size={16} /> : <Check size={16} />}
-                        onClick={() => handleRsvp("going")}
-                        className="flex-1 sm:flex-none"
-                      >
-                        {rsvpStatus === "going" ? "Going" : "RSVP Going"}
-                      </Button>
-                      <Button
-                        variant={rsvpStatus === "interested" ? "secondary" : "ghost"}
-                        size="md"
-                        leftIcon={<Star size={16} />}
-                        onClick={() => handleRsvp("interested")}
-                        className="flex-1 sm:flex-none"
-                      >
-                        {rsvpStatus === "interested" ? "Interested" : "Mark Interested"}
-                      </Button>
-                      <Button
-                        variant={rsvpStatus === "declined" ? "danger" : "ghost"}
-                        size="md"
-                        onClick={() => handleRsvp("declined")}
-                        className="flex-1 sm:flex-none text-slate-400"
-                      >
-                        Can&apos;t Go
-                      </Button>
-                      <Button
-                        variant={reminderSet ? "secondary" : "ghost"}
-                        size="md"
-                        leftIcon={reminderSet ? <BellRing size={16} className="text-amber-400" /> : <Bell size={16} />}
-                        onClick={handleToggleReminder}
-                        className="flex-1 sm:flex-none border border-slate-700/60 text-slate-300 hover:text-white"
-                      >
-                        {reminderSet ? "Reminder On" : "Remind Me"}
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        size="md"
-                        leftIcon={<Calendar size={16} className="text-blue-400" />}
-                        onClick={handleAddToGoogleCalendar}
-                        className="flex-1 sm:flex-none border border-slate-700/60 text-slate-300 hover:text-white"
-                        title="Add event to Google Calendar"
-                      >
-                        Add to Google Cal
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        size="md"
-                        leftIcon={<Download size={16} className="text-purple-400" />}
-                        onClick={handleExportIcs}
-                        className="flex-1 sm:flex-none border border-slate-700/60 text-slate-300 hover:text-white"
-                        title="Download iCalendar file (.ics)"
-                      >
-                        Download .ICS
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        size="md"
-                        leftIcon={copied ? <Check size={16} className="text-emerald-400" /> : <Share2 size={16} className="text-slate-300" />}
-                        onClick={handleShare}
-                        className="flex-1 sm:flex-none border border-slate-700/60 text-slate-300 hover:text-white"
-                        title="Copy event link"
-                      >
-                        {copied ? "Link Copied!" : "Share Link"}
-                      </Button>
-                    </div>
+                    <EventRsvpActionBar
+                      rsvpStatus={rsvpStatus}
+                      reminderSet={reminderSet}
+                      copied={copied}
+                      onRsvp={handleRsvp}
+                      onToggleReminder={handleToggleReminder}
+                      onAddToGoogleCalendar={handleAddToGoogleCalendar}
+                      onExportIcs={handleExportIcs}
+                      onShare={handleShare}
+                    />
                   </CardContent>
                 </Card>
 
