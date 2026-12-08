@@ -37,6 +37,7 @@ import EventAttendeesCard from "@/components/features/events/EventAttendeesCard"
 import { EventOrganizerCard } from "@/components/features/events/EventOrganizerCard";
 import { EventCountdownBanner } from "@/components/features/events/EventCountdownBanner";
 import { EventTopActionBar } from "@/components/features/events/EventTopActionBar";
+import { EventMetaHighlights } from "@/components/features/events/EventMetaHighlights";
 import {
   Button,
   Badge,
@@ -653,49 +654,12 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
                     </div>
 
                     {/* Meta Highlights */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 border-y border-[#1f2937]">
-                      <div className="flex items-start gap-3 text-xs text-slate-300">
-                        <div className="p-2 rounded-xl bg-blue-600/10 text-blue-400 shrink-0">
-                          <Calendar size={18} />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-white">{startDateFormatted}</p>
-                          {startTimeFormatted && (
-                            <p className="text-slate-400 mt-0.5">{startTimeFormatted} onwards</p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3 text-xs text-slate-300">
-                        <div className="p-2 rounded-xl bg-purple-600/10 text-purple-400 shrink-0">
-                          <MapPin size={18} />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-white">{event.location || "Online Event"}</p>
-                          <p className="text-slate-400 mt-0.5">Physical & Virtual Access</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3 text-xs text-slate-300">
-                        <div className="p-2 rounded-xl bg-emerald-600/10 text-emerald-400 shrink-0">
-                          <Users size={18} />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-white">{attendeesCount.toLocaleString()} Attending</p>
-                          <p className="text-slate-400 mt-0.5">Developers, Creators & Speakers</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3 text-xs text-slate-300">
-                        <div className="p-2 rounded-xl bg-amber-600/10 text-amber-400 shrink-0">
-                          <Clock size={18} />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-white">Status</p>
-                          <p className="text-slate-400 mt-0.5">Registration Active</p>
-                        </div>
-                      </div>
-                    </div>
+                    <EventMetaHighlights
+                      startDateFormatted={startDateFormatted}
+                      startTimeFormatted={startTimeFormatted}
+                      location={event.location}
+                      attendeesCount={attendeesCount}
+                    />
 
                     {/* Live Event Countdown */}
                     {countdown && <EventCountdownBanner countdown={countdown} />}
