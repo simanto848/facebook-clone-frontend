@@ -21,6 +21,7 @@ import { GroupPinnedAnnouncement } from "@/components/features/group/GroupPinned
 import { GroupFeedToolbar } from "@/components/features/group/GroupFeedToolbar";
 import { GroupCoverBanner } from "@/components/features/group/GroupCoverBanner";
 import { GroupNavigationTabs } from "@/components/features/group/GroupNavigationTabs";
+import { GroupFeedList } from "@/components/features/group/GroupFeedList";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -430,60 +431,13 @@ export default function GroupDetailPage({ params }: PageProps) {
                       onSortChange={setFeedSort}
                     />
 
-                    {(() => {
-                      let displayed = [...groupPosts];
-                      if (feedSearchQuery.trim()) {
-                        const q = feedSearchQuery.toLowerCase();
-                        displayed = displayed.filter(
-                          (p) =>
-                            p.content.toLowerCase().includes(q) ||
-                            p.author.name.toLowerCase().includes(q) ||
-                            p.author.username.toLowerCase().includes(q)
-                        );
-                      }
-                      if (feedSort === "latest") {
-                        displayed.sort(
-                          (a, b) =>
-                            new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
-                        );
-                      } else if (feedSort === "popular") {
-                        const getScore = (p: PostType) => {
-                          const rxSum = Object.values(p.reactions || {}).reduce(
-                            (acc, v) => acc + (typeof v === "number" ? v : 0),
-                            0
-                          );
-                          return rxSum + (p.comments?.length || 0);
-                        };
-                        displayed.sort((a, b) => getScore(b) - getScore(a));
-                      }
-
-                      if (displayed.length === 0) {
-                        return (
-                          <EmptyState
-                            icon={<Users size={36} className="text-slate-500" />}
-                            title={feedSearchQuery ? "No matching posts found" : "No posts in this group yet"}
-                            description={
-                              feedSearchQuery
-                                ? `No group posts match "${feedSearchQuery}". Try clearing search filter.`
-                                : "Be the first to share an update, question, or design in this community."
-                            }
-                            action={
-                              feedSearchQuery ? (
-                                <Button size="sm" variant="secondary" onClick={() => setFeedSearchQuery("")}>
-                                  Clear Search
-                                </Button>
-                              ) : (
-                                <Button size="sm" onClick={() => setIsCreateOpen(true)}>
-                                  Create First Post
-                                </Button>
-                              )
-                            }
-                          />
-                        );
-                      }
-
-                      return displayed.map((post) => <PostCard key={post.id} post={post} />);
-                    })()}
+                    <GroupFeedList
+                      posts={groupPosts}
+                      searchQuery={feedSearchQuery}
+                      sortBy={feedSort}
+                      onClearSearch={() => setFeedSearchQuery("")}
+                      onCreatePost={() => setIsCreateOpen(true)}
+                    />
                   </div>
                 )}
 
