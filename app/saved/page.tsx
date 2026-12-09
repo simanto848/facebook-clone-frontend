@@ -14,6 +14,7 @@ import ClearBookmarksBanner from "@/components/features/saved/ClearBookmarksBann
 import BatchSelectionBar from "@/components/features/saved/BatchSelectionBar";
 import SavedPostsFilterBar from "@/components/features/saved/SavedPostsFilterBar";
 import { SavedGridCard } from "@/components/features/saved/SavedGridCard";
+import { SavedListCard } from "@/components/features/saved/SavedListCard";
 
 export default function SavedPostsPage() {
   const [savedPosts, setSavedPosts] = useState<(PostType & { bookmarkId?: string; category?: string })[]>([]);
@@ -519,54 +520,16 @@ export default function SavedPostsPage() {
             ) : (
               <div className="space-y-6">
                 {sortedPosts.map((post) => (
-                  <div key={post.id} className="relative group">
-                    {isBatchMode && (
-                      <div
-                        onClick={() => toggleSelectPost(post.id)}
-                        className="absolute top-4 left-4 z-20 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 shadow-md backdrop-blur-xs cursor-pointer hover:border-blue-500 transition"
-                      >
-                        {selectedIds.has(post.id) ? (
-                          <CheckSquare size={16} className="text-blue-400" />
-                        ) : (
-                          <Square size={16} className="text-slate-400" />
-                        )}
-                        <span className="text-xs font-medium text-slate-200">
-                          {selectedIds.has(post.id) ? "Selected" : "Select"}
-                        </span>
-                      </div>
-                    )}
-                    <div className="absolute top-4 right-14 z-10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2">
-                      <div className="relative flex items-center">
-                        <Tag size={12} className="absolute left-2 text-slate-400 pointer-events-none" />
-                        <select
-                          value={post.category || "discussions"}
-                          onChange={(e) => handleAssignCategory(post.id, e.target.value)}
-                          className="bg-slate-800/90 text-slate-200 text-[11px] font-medium rounded-lg pl-6 pr-2 py-1 border border-slate-700 outline-none hover:border-slate-500 transition cursor-pointer shadow-md"
-                          title="Assign category tag"
-                        >
-                          <option value="discussions">Discussions</option>
-                          <option value="media">Media</option>
-                          <option value="articles">Articles</option>
-                          {customCollections.map((c) => (
-                            <option key={c.id} value={c.id}>
-                              📁 {c.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => handleUnbookmark(post.bookmarkId || "", post.id)}
-                        className="px-2.5 py-1 text-[11px] font-medium bg-rose-600/90 hover:bg-rose-600 text-white rounded-lg shadow-md backdrop-blur-xs flex items-center gap-1 transition cursor-pointer"
-                        title="Remove from saved bookmarks"
-                      >
-                        <BookmarkX size={13} />
-                        Remove
-                      </button>
-                    </div>
-                    <PostCard post={post} />
-                  </div>
+                  <SavedListCard
+                    key={post.id}
+                    post={post}
+                    isBatchMode={isBatchMode}
+                    isSelected={selectedIds.has(post.id)}
+                    customCollections={customCollections}
+                    onToggleSelect={toggleSelectPost}
+                    onAssignCategory={handleAssignCategory}
+                    onUnbookmark={handleUnbookmark}
+                  />
                 ))}
               </div>
             )}
