@@ -11,6 +11,7 @@ import ExploreGroupsTab from "@/components/features/explore/ExploreGroupsTab";
 import ExploreQuickMatches from "@/components/features/explore/ExploreQuickMatches";
 import { ExplorePeopleTab } from "@/components/features/explore/ExplorePeopleTab";
 import { ExplorePagesTab } from "@/components/features/explore/ExplorePagesTab";
+import { ExplorePostsGrid } from "@/components/features/explore/ExplorePostsGrid";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
 import { Search, Hash, Compass, User, Users, UserPlus, MessageSquare, Loader2, ArrowRight, History, Check, X, Filter, ArrowUpDown, LayoutGrid, List, Clock, Flame } from "lucide-react";
@@ -537,19 +538,17 @@ export default function ExplorePage() {
                     onLayoutChange={setPostLayout}
                   />
 
-                  {filteredPosts.length === 0 ? (
-                    <EmptyState
-                      icon={<MessageSquare size={36} className="text-slate-400" />}
-                      title="No posts found"
-                      description={searchQuery ? `No posts matched your search for "${searchQuery}".` : "No posts found in this topic."}
-                    />
-                  ) : (
-                    <div className={postLayout === "grid" ? "grid grid-cols-1 md:grid-cols-2 gap-4 items-start" : "space-y-6"}>
-                      {filteredPosts.map((post) => (
-                        <PostCard key={post.id} post={post} />
-                      ))}
-                    </div>
-                  )}
+                  <ExplorePostsGrid
+                    posts={filteredPosts}
+                    postLayout={postLayout}
+                    emptyIcon={<MessageSquare size={36} className="text-slate-400" />}
+                    emptyTitle="No posts found"
+                    emptyDescription={
+                      searchQuery
+                        ? `No posts matched your search for "${searchQuery}".`
+                        : "No posts found in this topic."
+                    }
+                  />
                 </div>
               ) : (
                 <div className="space-y-6">
@@ -561,19 +560,13 @@ export default function ExplorePage() {
                     onViewAllGroups={() => setActiveCategory("groups")}
                   />
 
-                  {filteredPosts.length === 0 ? (
-                    <EmptyState
-                      icon={<Search size={36} className="text-slate-400" />}
-                      title="No matches found"
-                      description="Try selecting a different topic tag or adjusting your search phrase."
-                    />
-                  ) : (
-                    <div className={postLayout === "grid" ? "grid grid-cols-1 md:grid-cols-2 gap-4 items-start" : "space-y-6"}>
-                      {filteredPosts.map((post) => (
-                        <PostCard key={post.id} post={post} />
-                      ))}
-                    </div>
-                  )}
+                  <ExplorePostsGrid
+                    posts={filteredPosts}
+                    postLayout={postLayout}
+                    emptyIcon={<Search size={36} className="text-slate-400" />}
+                    emptyTitle="No matches found"
+                    emptyDescription="Try selecting a different topic tag or adjusting your search phrase."
+                  />
                 </div>
               )}
             </div>
