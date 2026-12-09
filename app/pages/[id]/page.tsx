@@ -16,6 +16,7 @@ import { PagePhotosTab } from "@/components/features/page/PagePhotosTab";
 import { PageNavigationTabs } from "@/components/features/page/PageNavigationTabs";
 import { PageCoverBanner } from "@/components/features/page/PageCoverBanner";
 import { PagePostComposer } from "@/components/features/page/PagePostComposer";
+import { PageTimelineSection } from "@/components/features/page/PageTimelineSection";
 import { pageService } from "@/services/pageService";
 import { mapBackendPostToPostType, PostType, usePostStore } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
@@ -341,20 +342,7 @@ export default function BrandPageDetailPage({ params }: PageProps) {
                     />
 
                     {/* Page Timeline Posts */}
-                    <div className="space-y-4">
-                      <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400">
-                        Page Timeline
-                      </h3>
-                      {pagePosts.length === 0 ? (
-                        <EmptyState
-                          icon={<MessageSquare size={36} className="text-slate-500" />}
-                          title="No posts yet"
-                          description="Be the first to publish an official update to this page timeline."
-                        />
-                      ) : (
-                        pagePosts.map((post) => <PostCard key={post.id} post={post} />)
-                      )}
-                    </div>
+                    <PageTimelineSection posts={pagePosts} />
                   </>
                 )}
 
