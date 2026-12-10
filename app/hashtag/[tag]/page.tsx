@@ -9,6 +9,7 @@ import PostCard from "@/components/features/post/PostCard";
 import HashtagPostGridCard from "@/components/features/hashtag/HashtagPostGridCard";
 import HashtagPostPreviewModal from "@/components/features/hashtag/HashtagPostPreviewModal";
 import { HashtagControlsBar } from "@/components/features/hashtag/HashtagControlsBar";
+import { HashtagHeaderActions } from "@/components/features/hashtag/HashtagHeaderActions";
 import Image from "next/image";
 import { Hash, Flame, Bell, Loader2, Sparkles, TrendingUp, Check, Send, Plus, Clock, Image as ImageIcon, FileText, Filter, Share2, Search, X, LayoutGrid, List, MessageCircle, Heart } from "lucide-react";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
@@ -284,24 +285,12 @@ export default function HashtagPage() {
                 </div>
               }
               actions={
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    leftIcon={copiedLink ? <Check size={14} className="text-emerald-400" /> : <Share2 size={14} />}
-                    onClick={handleShareTag}
-                  >
-                    {copiedLink ? "Copied Link" : "Share Topic"}
-                  </Button>
-                  <Button
-                    variant={following ? "secondary" : "primary"}
-                    size="sm"
-                    leftIcon={following ? <Check size={14} className="text-emerald-400" /> : <Bell size={14} />}
-                    onClick={handleToggleFollow}
-                  >
-                    {following ? "Following Topic" : "Follow Topic"}
-                  </Button>
-                </div>
+                <HashtagHeaderActions
+                  copiedLink={copiedLink}
+                  following={following}
+                  onShare={handleShareTag}
+                  onToggleFollow={handleToggleFollow}
+                />
               }
             />
 
