@@ -26,6 +26,7 @@ import MemorySlideshowModal from "@/components/features/memories/MemorySlideshow
 import MemoryPreferencesModal from "@/components/features/memories/MemoryPreferencesModal";
 import { MemoryHeaderActions } from "@/components/features/memories/MemoryHeaderActions";
 import { MemoriesHeroBanner } from "@/components/features/memories/MemoriesHeroBanner";
+import { MemoriesFilterToolbar } from "@/components/features/memories/MemoriesFilterToolbar";
 
 interface MemoryItem {
   id: string;
@@ -419,45 +420,13 @@ export default function MemoriesPage() {
             <MemoriesHeroBanner />
 
             {/* Search & Year Filters */}
-            <div className="flex flex-col sm:flex-row gap-3 items-center">
-              <div className="flex-1 w-full">
-                <Input
-                  placeholder="Search memories by keyword, friend, or year..."
-                  leftIcon={<Search size={16} />}
-                  clearable
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-[#111827] border-[#1f2937] text-xs py-2.5"
-                />
-              </div>
-              <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
-                <button
-                  type="button"
-                  onClick={() => setSelectedYear("all")}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
-                    selectedYear === "all"
-                      ? "bg-purple-600 text-white shadow-xs"
-                      : "bg-[#111827] border border-[#1f2937] text-slate-400 hover:text-white"
-                  }`}
-                >
-                  All Years
-                </button>
-                {availableYears.map((yr) => (
-                  <button
-                    key={yr}
-                    type="button"
-                    onClick={() => setSelectedYear(selectedYear === String(yr) ? "all" : String(yr))}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
-                      selectedYear === String(yr)
-                        ? "bg-purple-600 text-white shadow-xs"
-                        : "bg-[#111827] border border-[#1f2937] text-slate-400 hover:text-white"
-                    }`}
-                  >
-                    {yr}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <MemoriesFilterToolbar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              selectedYear={selectedYear}
+              onSelectYear={setSelectedYear}
+              availableYears={availableYears}
+            />
 
             <Tabs
               tabs={memoryTabs}
