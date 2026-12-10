@@ -27,6 +27,7 @@ import {
   QrCode,
 } from "lucide-react";
 import LeftSidebar from "@/components/layout/LeftSidebar";
+import { PublicProfileTabs } from "@/components/features/profile/PublicProfileTabs";
 import RightSidebar from "@/components/layout/RightSidebar";
 import PostCard from "@/components/features/post/PostCard";
 import MediaGrid from "@/components/features/profile/MediaGrid";
@@ -368,52 +369,12 @@ export default function UserProfileDetailPage({ params }: ProfilePageProps) {
             )}
 
             {/* Navigation Tabs */}
-            <div className="flex gap-4 border-b border-[#1f2937] pb-2">
-              <button
-                onClick={() => setActiveTab("posts")}
-                className={`flex items-center gap-1.5 pb-2 text-xs font-bold transition cursor-pointer ${
-                  activeTab === "posts"
-                    ? "border-b-2 border-blue-500 text-blue-400"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <Grid size={14} />
-                Posts ({userPosts.length})
-              </button>
-              <button
-                onClick={() => setActiveTab("media")}
-                className={`flex items-center gap-1.5 pb-2 text-xs font-bold transition cursor-pointer ${
-                  activeTab === "media"
-                    ? "border-b-2 border-blue-500 text-blue-400"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <ImageIcon size={14} />
-                Media ({mediaPosts.length})
-              </button>
-              <button
-                onClick={() => setActiveTab("connections")}
-                className={`flex items-center gap-1.5 pb-2 text-xs font-bold transition cursor-pointer ${
-                  activeTab === "connections"
-                    ? "border-b-2 border-blue-500 text-blue-400"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <Users size={14} />
-                Connections
-              </button>
-              <button
-                onClick={() => setActiveTab("about")}
-                className={`flex items-center gap-1.5 pb-2 text-xs font-bold transition cursor-pointer ${
-                  activeTab === "about"
-                    ? "border-b-2 border-blue-500 text-blue-400"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <Info size={14} />
-                About & Details
-              </button>
-            </div>
+            <PublicProfileTabs
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+              postsCount={userPosts.length}
+              mediaCount={mediaPosts.length}
+            />
 
             {/* Tab Contents */}
             {activeTab === "posts" && (
