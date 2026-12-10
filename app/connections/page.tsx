@@ -17,6 +17,7 @@ import ConnectionFilterBar from "@/components/features/connections/ConnectionFil
 import { ConnectionsHeaderActions } from "@/components/features/connections/ConnectionsHeaderActions";
 import { ConnectionsRequestsTab } from "@/components/features/connections/ConnectionsRequestsTab";
 import { ConnectionsSuggestionsTab } from "@/components/features/connections/ConnectionsSuggestionsTab";
+import { ConnectionsListTab } from "@/components/features/connections/ConnectionsListTab";
 import {
   PageHeader,
   Tabs,
@@ -431,32 +432,14 @@ export default function ConnectionsPage() {
               )}
 
               {!loading && activeTab === "connections" && (
-                <div>
-                  {filteredConnections.length === 0 ? (
-                    <EmptyState
-                      icon={<Users size={32} className="text-slate-400" />}
-                      title={searchQuery ? "No matching connections found" : "No connections yet"}
-                      description={
-                        searchQuery
-                          ? `No connections match "${searchQuery}". Try a different name.`
-                          : "Start connecting with other developers to build your network."
-                      }
-                    />
-                  ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {filteredConnections.map((user) => (
-                        <ConnectedUserCard
-                          key={user.id}
-                          user={user}
-                          isProcessing={processingId === user.id}
-                          onMessage={(u) => openChat({ id: u.id, name: u.name, avatar: u.avatar })}
-                          onUnfriend={(u) => setConfirmUnfriendUser(u)}
-                          onViewMutual={handleViewMutual}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <ConnectionsListTab
+                  connections={filteredConnections}
+                  searchQuery={searchQuery}
+                  processingId={processingId}
+                  onMessage={(u) => openChat({ id: u.id, name: u.name, avatar: u.avatar })}
+                  onUnfriend={(u) => setConfirmUnfriendUser(u)}
+                  onViewMutual={handleViewMutual}
+                />
               )}
 
               {!loading && activeTab === "sent" && (
