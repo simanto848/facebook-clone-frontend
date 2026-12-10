@@ -10,6 +10,7 @@ import HashtagPostGridCard from "@/components/features/hashtag/HashtagPostGridCa
 import HashtagPostPreviewModal from "@/components/features/hashtag/HashtagPostPreviewModal";
 import { HashtagControlsBar } from "@/components/features/hashtag/HashtagControlsBar";
 import { HashtagHeaderActions } from "@/components/features/hashtag/HashtagHeaderActions";
+import { TrendingTopicsBar } from "@/components/features/hashtag/TrendingTopicsBar";
 import Image from "next/image";
 import { Hash, Flame, Bell, Loader2, Sparkles, TrendingUp, Check, Send, Plus, Clock, Image as ImageIcon, FileText, Filter, Share2, Search, X, LayoutGrid, List, MessageCircle, Heart } from "lucide-react";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
@@ -302,43 +303,7 @@ export default function HashtagPage() {
             )}
 
             {/* Trending Topics Pill Bar */}
-            {trendingTopics.length > 0 && (
-              <div className="space-y-2 p-3.5 rounded-2xl border border-[#1f2937] bg-[#111827]/50 backdrop-blur-sm">
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-                  <Flame size={14} className="text-amber-400" />
-                  <span>Trending Topics</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {trendingTopics.map((topic: any) => {
-                    const topicName = (topic.name || topic.tag || topic).replace(/^#/, "");
-                    const isCurrent = topicName.toLowerCase() === tag.toLowerCase();
-                    return (
-                      <Link
-                        key={topicName}
-                        href={`/hashtag/${encodeURIComponent(topicName)}`}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                          isCurrent
-                            ? "bg-blue-600 border-blue-500 text-white shadow-md shadow-blue-500/20"
-                            : "bg-[#0f172a] border-[#1f2937] text-slate-300 hover:border-slate-600 hover:text-white"
-                        }`}
-                      >
-                        <Hash size={12} className={isCurrent ? "text-white" : "text-blue-400"} />
-                        <span>{topicName}</span>
-                        {topic.count && (
-                          <span
-                            className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                              isCurrent ? "bg-white/20 text-white" : "bg-[#1f2937] text-slate-400"
-                            }`}
-                          >
-                            {topic.count}
-                          </span>
-                        )}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+            <TrendingTopicsBar currentTag={tag} topics={trendingTopics} />
 
             {/* Quick Post Publisher for Tag */}
             <div className="rounded-2xl border border-[#1f2937] bg-[#111827] p-4 space-y-3 shadow-lg">
