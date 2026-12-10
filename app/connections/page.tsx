@@ -14,6 +14,7 @@ import ConnectionSuggestionCard from "@/components/features/connections/Connecti
 import ConnectedUserCard from "@/components/features/connections/ConnectedUserCard";
 import SentRequestCard from "@/components/features/connections/SentRequestCard";
 import ConnectionFilterBar from "@/components/features/connections/ConnectionFilterBar";
+import { ConnectionsHeaderActions } from "@/components/features/connections/ConnectionsHeaderActions";
 import {
   PageHeader,
   Tabs,
@@ -361,28 +362,13 @@ export default function ConnectionsPage() {
               description="Manage your developer network, pending invites, and community connections."
               icon={<Users size={22} />}
               actions={
-                <div className="flex items-center gap-2">
-                  {connections.length > 0 && (
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      leftIcon={<Download size={14} />}
-                      onClick={handleExportConnections}
-                      className="border border-[#1f2937] text-slate-300 hover:text-white"
-                    >
-                      Export
-                    </Button>
-                  )}
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    leftIcon={<RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />}
-                    onClick={handleRefresh}
-                    disabled={loading || refreshing}
-                  >
-                    Refresh
-                  </Button>
-                </div>
+                <ConnectionsHeaderActions
+                  hasConnections={connections.length > 0}
+                  loading={loading}
+                  refreshing={refreshing}
+                  onExport={handleExportConnections}
+                  onRefresh={handleRefresh}
+                />
               }
             />
 
