@@ -12,6 +12,7 @@ import { HashtagControlsBar } from "@/components/features/hashtag/HashtagControl
 import { HashtagHeaderActions } from "@/components/features/hashtag/HashtagHeaderActions";
 import { TrendingTopicsBar } from "@/components/features/hashtag/TrendingTopicsBar";
 import { HashtagPostComposer } from "@/components/features/hashtag/HashtagPostComposer";
+import { HashtagPostsFeed } from "@/components/features/hashtag/HashtagPostsFeed";
 import Image from "next/image";
 import { Hash, Flame, Bell, Loader2, Sparkles, TrendingUp, Check, Send, Plus, Clock, Image as ImageIcon, FileText, Filter, Share2, Search, X, LayoutGrid, List, MessageCircle, Heart } from "lucide-react";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
@@ -333,38 +334,14 @@ export default function HashtagPage() {
               onClearSuggestions={() => setHashtagSuggestions([])}
             />
 
-            {loading ? (
-              <div className="py-16 flex flex-col items-center justify-center gap-3 text-slate-400">
-                <Loader2 size={32} className="animate-spin text-blue-500" />
-                <span className="text-xs">Loading posts tagged with #{tag}...</span>
-              </div>
-            ) : displayedPosts.length === 0 ? (
-              <EmptyState
-                icon={<Hash size={36} className="text-slate-400" />}
-                title={
-                  mediaFilter !== "all"
-                    ? `No ${mediaFilter} posts found for #${tag}`
-                    : `No posts found for #${tag}`
-                }
-                description="Be the first developer to publish a post with this hashtag!"
-              />
-            ) : viewMode === "grid" ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
-                {displayedPosts.map((post) => (
-                  <HashtagPostGridCard
-                    key={post.id}
-                    post={post}
-                    onSelect={setPreviewPost}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-6">
-                {displayedPosts.map((post) => (
-                  <PostCard key={post.id} post={post} />
-                ))}
-              </div>
-            )}
+            <HashtagPostsFeed
+              tag={tag}
+              loading={loading}
+              posts={displayedPosts}
+              mediaFilter={mediaFilter}
+              viewMode={viewMode}
+              onSelectPreviewPost={setPreviewPost}
+            />
           </div>
         </main>
 
