@@ -18,6 +18,7 @@ import { ConnectionsHeaderActions } from "@/components/features/connections/Conn
 import { ConnectionsRequestsTab } from "@/components/features/connections/ConnectionsRequestsTab";
 import { ConnectionsSuggestionsTab } from "@/components/features/connections/ConnectionsSuggestionsTab";
 import { ConnectionsListTab } from "@/components/features/connections/ConnectionsListTab";
+import { ConnectionsSentTab } from "@/components/features/connections/ConnectionsSentTab";
 import {
   PageHeader,
   Tabs,
@@ -443,37 +444,12 @@ export default function ConnectionsPage() {
               )}
 
               {!loading && activeTab === "sent" && (
-                <div>
-                  {filteredSentRequests.length === 0 ? (
-                    <EmptyState
-                      icon={<Users size={32} className="text-slate-400" />}
-                      title={searchQuery ? "No matching sent requests" : "No sent requests"}
-                      description={
-                        searchQuery
-                          ? `No sent requests match "${searchQuery}".`
-                          : "You have no outgoing pending connection invites."
-                      }
-                    />
-                  ) : (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between pb-1">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Outgoing Invites ({filteredSentRequests.length})
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {filteredSentRequests.map((user) => (
-                          <SentRequestCard
-                            key={user.id}
-                            user={user}
-                            isProcessing={processingId === user.id}
-                            onCancelRequest={handleCancelSentRequest}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
+                <ConnectionsSentTab
+                  sentRequests={filteredSentRequests}
+                  searchQuery={searchQuery}
+                  processingId={processingId}
+                  onCancelRequest={handleCancelSentRequest}
+                />
               )}
 
               {/* Remove Connection Confirmation Dialog */}
