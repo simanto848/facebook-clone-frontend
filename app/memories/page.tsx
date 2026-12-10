@@ -24,6 +24,7 @@ import {
 import ShareMemoryModal from "@/components/features/memories/ShareMemoryModal";
 import MemorySlideshowModal from "@/components/features/memories/MemorySlideshowModal";
 import MemoryPreferencesModal from "@/components/features/memories/MemoryPreferencesModal";
+import { MemoryHeaderActions } from "@/components/features/memories/MemoryHeaderActions";
 
 interface MemoryItem {
   id: string;
@@ -393,58 +394,16 @@ export default function MemoriesPage() {
               description="Look back on special moments, technical achievements, and posts from previous years."
               icon={<Sparkles size={22} className="text-purple-400" />}
               badge={
-                <div className="flex items-center gap-2">
-                  <Badge variant="primary">{filteredMemories.length} Memories</Badge>
-                  {filteredMemories.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setIsSlideshowOpen(true)}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-md transition cursor-pointer"
-                      title="Play Memories Recap Slideshow"
-                    >
-                      <Play size={12} className="fill-current" />
-                      <span>Play Recap</span>
-                    </button>
-                  )}
-                  {memories.length > 0 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => setIsPreferencesOpen(true)}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                          hiddenPeople.length > 0 || hiddenYears.length > 0
-                            ? "bg-purple-600/30 text-purple-300 border-purple-500/50"
-                            : "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"
-                        }`}
-                        title="Configure memories & hidden preferences"
-                      >
-                        <Settings size={13} />
-                        <span>Preferences</span>
-                        {(hiddenPeople.length > 0 || hiddenYears.length > 0) && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-pulse" />
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleCopySummary}
-                        className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-                        title="Copy summary to clipboard"
-                      >
-                        {copiedSummary ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
-                        <span>{copiedSummary ? "Copied" : "Copy"}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleExportMemories}
-                        className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 transition cursor-pointer"
-                        title="Export memories as JSON"
-                      >
-                        <Download size={13} />
-                        <span>Export</span>
-                      </button>
-                    </>
-                  )}
-                </div>
+                <MemoryHeaderActions
+                  filteredCount={filteredMemories.length}
+                  totalCount={memories.length}
+                  hasHiddenPreferences={hiddenPeople.length > 0 || hiddenYears.length > 0}
+                  copiedSummary={copiedSummary}
+                  onPlaySlideshow={() => setIsSlideshowOpen(true)}
+                  onOpenPreferences={() => setIsPreferencesOpen(true)}
+                  onCopySummary={handleCopySummary}
+                  onExportMemories={handleExportMemories}
+                />
               }
             />
 
