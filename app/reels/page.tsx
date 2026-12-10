@@ -29,6 +29,7 @@ import ReelShortcutsModal from "@/components/features/reels/ReelShortcutsModal";
 import ReelCommentsDrawer from "@/components/features/reels/ReelCommentsDrawer";
 import ReelActionSidebar from "@/components/features/reels/ReelActionSidebar";
 import ReelCaptionOverlay from "@/components/features/reels/ReelCaptionOverlay";
+import { ReelTopControlsBar } from "@/components/features/reels/ReelTopControlsBar";
 import { postService } from "@/services/postService";
 import { feedService } from "@/services/feedService";
 import { reactionService } from "@/services/reactionService";
@@ -549,91 +550,20 @@ export default function ReelsPage() {
         <main className="flex-1 flex justify-center py-6 px-4">
           <div className="relative h-[85vh] w-full max-w-sm rounded-3xl overflow-hidden bg-black border border-white/10 shadow-2xl flex flex-col justify-between select-none">
             {/* Top Bar */}
-            <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between">
-              <button
-                onClick={() => router.push("/")}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 text-xs font-bold text-white hover:bg-black/70 transition cursor-pointer"
-              >
-                <ArrowLeft size={16} />
-                <span>Feed</span>
-              </button>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsAutoplay((prev) => !prev);
-                  }}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition cursor-pointer backdrop-blur-md ${
-                    isAutoplay
-                      ? "bg-blue-600/70 text-white border border-blue-400/40"
-                      : "bg-black/50 text-slate-300 hover:text-white"
-                  }`}
-                  title={isAutoplay ? "Continuous Autoplay ON" : "Continuous Autoplay OFF"}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${isAutoplay ? "bg-emerald-400 animate-pulse" : "bg-slate-400"}`} />
-                  <span>{isAutoplay ? "Autoplay" : "Single"}</span>
-                </button>
-                <span className="text-[11px] font-mono font-bold bg-black/50 px-2.5 py-1 rounded-full text-slate-300">
-                  {activeReelIndex + 1} / {reels.length}
-                </span>
-                {/* Playback speed button */}
-                <button
-                  type="button"
-                  onClick={cyclePlaybackSpeed}
-                  className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold transition cursor-pointer backdrop-blur-md bg-black/50 text-slate-200 hover:text-white hover:bg-black/75 border border-white/10"
-                  title="Cycle Playback Speed (0.5x, 1x, 1.25x, 1.5x, 2x)"
-                >
-                  {playbackSpeed}x
-                </button>
-
-                {/* Volume Control with hover slider */}
-                <div
-                  className="relative flex items-center"
-                  onMouseEnter={() => setShowVolumeSlider(true)}
-                  onMouseLeave={() => setShowVolumeSlider(false)}
-                >
-                  <button
-                    type="button"
-                    onClick={toggleSound}
-                    className="p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition cursor-pointer"
-                    title={isMuted ? "Unmute audio" : `Mute audio (${Math.round(volume * 100)}%)`}
-                  >
-                    {isMuted || volume === 0 ? <VolumeX size={18} /> : <Volume2 size={18} />}
-                  </button>
-
-                  {showVolumeSlider && (
-                    <div
-                      className="absolute right-full mr-1 px-2.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/10 flex items-center gap-1.5 animate-in fade-in duration-150 z-30"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <input
-                        type="range"
-                        min="0"
-                        max="1"
-                        step="0.05"
-                        value={isMuted ? 0 : volume}
-                        onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
-                        className="w-16 h-1 accent-blue-500 cursor-pointer"
-                      />
-                      <span className="text-[10px] font-mono text-slate-300 w-6 text-right">
-                        {isMuted ? 0 : Math.round(volume * 100)}%
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowShortcutsModal(true)}
-                  className="p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition cursor-pointer"
-                  title="Keyboard Shortcuts (?)"
-                >
-                  <Keyboard size={18} />
-                </button>
-              </div>
-            </div>
+            <ReelTopControlsBar
+              onBack={() => router.push("/")}
+              isAutoplay={isAutoplay}
+              onToggleAutoplay={() => setIsAutoplay((prev) => !prev)}
+              activeIndex={activeReelIndex}
+              totalCount={reels.length}
+              playbackSpeed={playbackSpeed}
+              onCycleSpeed={cyclePlaybackSpeed}
+              isMuted={isMuted}
+              volume={volume}
+              onToggleSound={toggleSound}
+              onVolumeChange={handleVolumeChange}
+              onOpenShortcuts={() => setShowShortcutsModal(true)}
+            />
 
             {/* Video Player */}
             <div className="absolute inset-0 cursor-pointer" onClick={handleVideoClick}>
