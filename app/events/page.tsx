@@ -13,6 +13,7 @@ import EventTimeframeTabs from "@/components/features/events/EventTimeframeTabs"
 import EventCategoryFilterBar from "@/components/features/events/EventCategoryFilterBar";
 import EventSortBar from "@/components/features/events/EventSortBar";
 import EventSearchHeader from "@/components/features/events/EventSearchHeader";
+import { EventsHeaderActions } from "@/components/features/events/EventsHeaderActions";
 import {
   PageHeader,
   Tabs,
@@ -407,24 +408,10 @@ export default function EventsPage() {
               icon={<Calendar size={22} />}
               badge={<Badge variant="primary">{filteredEvents.length} Events</Badge>}
               actions={
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    leftIcon={<Download size={14} />}
-                    onClick={handleExportIcs}
-                    title="Export events calendar (.ics)"
-                  >
-                    Export .ics
-                  </Button>
-                  <Button
-                    leftIcon={<Plus size={16} />}
-                    onClick={() => setIsCreateOpen(true)}
-                    className="bg-blue-600 hover:bg-blue-700"
-                  >
-                    Create Event
-                  </Button>
-                </div>
+                <EventsHeaderActions
+                  onExportIcs={handleExportIcs}
+                  onCreateEvent={() => setIsCreateOpen(true)}
+                />
               }
             />
 
