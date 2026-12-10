@@ -16,6 +16,7 @@ import SentRequestCard from "@/components/features/connections/SentRequestCard";
 import ConnectionFilterBar from "@/components/features/connections/ConnectionFilterBar";
 import { ConnectionsHeaderActions } from "@/components/features/connections/ConnectionsHeaderActions";
 import { ConnectionsRequestsTab } from "@/components/features/connections/ConnectionsRequestsTab";
+import { ConnectionsSuggestionsTab } from "@/components/features/connections/ConnectionsSuggestionsTab";
 import {
   PageHeader,
   Tabs,
@@ -418,33 +419,15 @@ export default function ConnectionsPage() {
               )}
 
               {!loading && activeTab === "suggestions" && (
-                <div>
-                  {filteredSuggestions.length === 0 ? (
-                    <EmptyState
-                      icon={<Users size={32} className="text-slate-400" />}
-                      title={searchQuery ? "No matching suggestions found" : "No new suggestions"}
-                      description={
-                        searchQuery
-                          ? `No suggestions match "${searchQuery}". Try a different query.`
-                          : "Check back later for new recommended connections."
-                      }
-                    />
-                  ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {filteredSuggestions.map((user) => (
-                        <ConnectionSuggestionCard
-                          key={user.id}
-                          user={user}
-                          isSent={sentRequestIds.includes(user.id)}
-                          isProcessing={processingId === user.id}
-                          onToggleRequest={handleToggleFriendRequest}
-                          onMessage={(u) => openChat({ id: u.id, name: u.name, avatar: u.avatar })}
-                          onViewMutual={handleViewMutual}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <ConnectionsSuggestionsTab
+                  suggestions={filteredSuggestions}
+                  sentRequestIds={sentRequestIds}
+                  searchQuery={searchQuery}
+                  processingId={processingId}
+                  onToggleRequest={handleToggleFriendRequest}
+                  onMessage={(u) => openChat({ id: u.id, name: u.name, avatar: u.avatar })}
+                  onViewMutual={handleViewMutual}
+                />
               )}
 
               {!loading && activeTab === "connections" && (
