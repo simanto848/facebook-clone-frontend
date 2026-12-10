@@ -19,6 +19,7 @@ import UpdateAvatarModal from "@/components/features/profile/UpdateAvatarModal";
 import UpdateCoverModal from "@/components/features/profile/UpdateCoverModal";
 import AddFeaturedModal from "@/components/features/profile/AddFeaturedModal";
 import ProfileHeaderToolbar, { ProfileTabItem } from "@/components/features/profile/ProfileHeaderToolbar";
+import { ProfileIdentityHeader } from "@/components/features/profile/ProfileIdentityHeader";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { userService } from "@/services/userService";
@@ -426,60 +427,19 @@ export default function ProfilePage() {
       </div>
 
       {/* User Info */}
-      <div className="px-12 pt-20 pb-4 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white">{displayName}</h1>
-          <div className="mt-1.5 flex flex-wrap items-center gap-3 text-sm text-slate-400">
-            <span>@{username}</span>
-            {location && (
-              <span className="flex items-center gap-1">
-                <MapPin size={13} className="text-blue-400" />
-                {location}
-              </span>
-            )}
-            {profile?.website && (
-              <a
-                href={profile.website}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1 text-blue-400 hover:underline"
-              >
-                <Globe size={13} />
-                {profile.website.replace(/^https?:\/\//, "")}
-              </a>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <ShareProfileButton
-            url={typeof window !== "undefined" ? `${window.location.origin}/profile/${profile?.username || authUser?.username || "alex"}` : undefined}
-            variant="secondary"
-            className="rounded-full bg-[#1f2937] px-4 py-2 text-xs font-bold text-slate-200 hover:text-white hover:bg-[#2e3b4e] transition border border-slate-700 cursor-pointer shadow-none"
-            label="Share Profile"
-            copiedLabel="Link Copied!"
-          />
-
-          <Button
-            variant="secondary"
-            size="sm"
-            leftIcon={<QrCode size={14} />}
-            onClick={() => setShowQrModal(true)}
-            className="rounded-full bg-[#1f2937] px-4 py-2 text-xs font-bold text-slate-200 hover:text-white hover:bg-[#2e3b4e] transition border border-slate-700 cursor-pointer shadow-none"
-            title="Display Profile QR Code"
-          >
-            QR Code
-          </Button>
-
-          <button
-            onClick={() => setIsEditOpen(true)}
-            className="flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2 text-xs font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-600/10 cursor-pointer"
-          >
-            <Pencil size={14} />
-            Edit Profile
-          </button>
-        </div>
-      </div>
+      <ProfileIdentityHeader
+        displayName={displayName}
+        username={username}
+        location={location}
+        website={profile?.website}
+        shareUrl={
+          typeof window !== "undefined"
+            ? `${window.location.origin}/profile/${profile?.username || authUser?.username || "alex"}`
+            : undefined
+        }
+        onShowQr={() => setShowQrModal(true)}
+        onEditProfile={() => setIsEditOpen(true)}
+      />
 
       {/* Profile Navigation Tabs & Filter Bar */}
       <ProfileHeaderToolbar
