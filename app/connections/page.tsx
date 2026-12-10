@@ -15,6 +15,7 @@ import ConnectedUserCard from "@/components/features/connections/ConnectedUserCa
 import SentRequestCard from "@/components/features/connections/SentRequestCard";
 import ConnectionFilterBar from "@/components/features/connections/ConnectionFilterBar";
 import { ConnectionsHeaderActions } from "@/components/features/connections/ConnectionsHeaderActions";
+import { ConnectionsRequestsTab } from "@/components/features/connections/ConnectionsRequestsTab";
 import {
   PageHeader,
   Tabs,
@@ -403,49 +404,17 @@ export default function ConnectionsPage() {
               )}
 
               {!loading && activeTab === "requests" && (
-                <div>
-                  {filteredRequests.length === 0 ? (
-                    <EmptyState
-                      icon={<Users size={32} className="text-slate-400" />}
-                      title={searchQuery ? "No matching requests found" : "No pending requests"}
-                      description={
-                        searchQuery
-                          ? `No requests match "${searchQuery}". Try a different name or role.`
-                          : "When developers send you connection requests, they will show up here."
-                      }
-                    />
-                  ) : (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between pb-1">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Pending Requests ({filteredRequests.length})
-                        </span>
-                        <button
-                          type="button"
-                          onClick={handleAcceptAllRequests}
-                          disabled={acceptingAll}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer shadow-md shadow-blue-600/20 disabled:opacity-50"
-                        >
-                          <Check size={14} />
-                          <span>{acceptingAll ? "Accepting All..." : `Accept All (${filteredRequests.length})`}</span>
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {filteredRequests.map((user) => (
-                          <ConnectionRequestCard
-                            key={user.id}
-                            user={user}
-                            isProcessing={processingId === user.id}
-                            onAccept={handleAcceptRequest}
-                            onDecline={handleDeclineRequest}
-                            onMessage={(u) => openChat({ id: u.id, name: u.name, avatar: u.avatar })}
-                            onViewMutual={handleViewMutual}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
+                <ConnectionsRequestsTab
+                  requests={filteredRequests}
+                  searchQuery={searchQuery}
+                  processingId={processingId}
+                  acceptingAll={acceptingAll}
+                  onAcceptAll={handleAcceptAllRequests}
+                  onAccept={handleAcceptRequest}
+                  onDecline={handleDeclineRequest}
+                  onMessage={(u) => openChat({ id: u.id, name: u.name, avatar: u.avatar })}
+                  onViewMutual={handleViewMutual}
+                />
               )}
 
               {!loading && activeTab === "suggestions" && (
