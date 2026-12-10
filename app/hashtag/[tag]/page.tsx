@@ -11,6 +11,7 @@ import HashtagPostPreviewModal from "@/components/features/hashtag/HashtagPostPr
 import { HashtagControlsBar } from "@/components/features/hashtag/HashtagControlsBar";
 import { HashtagHeaderActions } from "@/components/features/hashtag/HashtagHeaderActions";
 import { TrendingTopicsBar } from "@/components/features/hashtag/TrendingTopicsBar";
+import { HashtagPostComposer } from "@/components/features/hashtag/HashtagPostComposer";
 import Image from "next/image";
 import { Hash, Flame, Bell, Loader2, Sparkles, TrendingUp, Check, Send, Plus, Clock, Image as ImageIcon, FileText, Filter, Share2, Search, X, LayoutGrid, List, MessageCircle, Heart } from "lucide-react";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
@@ -306,46 +307,16 @@ export default function HashtagPage() {
             <TrendingTopicsBar currentTag={tag} topics={trendingTopics} />
 
             {/* Quick Post Publisher for Tag */}
-            <div className="rounded-2xl border border-[#1f2937] bg-[#111827] p-4 space-y-3 shadow-lg">
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-                <Plus size={14} className="text-blue-400" />
-                <span>Publish to #{tag}</span>
-              </div>
-
-              {postError && (
-                <div className="p-2.5 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-xl text-xs">
-                  {postError}
-                </div>
-              )}
-
-              <form onSubmit={handleCreateTagPost} className="space-y-3">
-                <div className="flex gap-2.5 items-center">
-                  <Avatar
-                    src={user?.avatar || "https://images.unsplash.com/photo-1779040622687-42bb00790c67?w=100"}
-                    name={user?.displayName || "You"}
-                    size="sm"
-                    className="shrink-0"
-                  />
-                  <input
-                    type="text"
-                    placeholder={`Write a thought or code tip about #${tag}...`}
-                    value={newPostText}
-                    onChange={(e) => setNewPostText(e.target.value)}
-                    className="flex-1 rounded-xl border border-[#1f2937] bg-[#0f172a] px-4 py-2.5 text-xs text-white outline-none placeholder:text-slate-500 focus:border-blue-500 transition"
-                  />
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="sm"
-                    loading={isPosting}
-                    disabled={isPosting || !newPostText.trim()}
-                    leftIcon={<Send size={13} />}
-                  >
-                    {isPosting ? "Posting..." : "Post"}
-                  </Button>
-                </div>
-              </form>
-            </div>
+            <HashtagPostComposer
+              tag={tag}
+              userAvatar={user?.avatar}
+              userName={user?.displayName}
+              newPostText={newPostText}
+              onTextChange={setNewPostText}
+              isPosting={isPosting}
+              postError={postError}
+              onSubmit={handleCreateTagPost}
+            />
 
             <HashtagControlsBar
               tag={tag}
