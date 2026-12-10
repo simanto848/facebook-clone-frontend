@@ -25,6 +25,7 @@ import ShareMemoryModal from "@/components/features/memories/ShareMemoryModal";
 import MemorySlideshowModal from "@/components/features/memories/MemorySlideshowModal";
 import MemoryPreferencesModal from "@/components/features/memories/MemoryPreferencesModal";
 import { MemoryHeaderActions } from "@/components/features/memories/MemoryHeaderActions";
+import { MemoriesHeroBanner } from "@/components/features/memories/MemoriesHeroBanner";
 
 interface MemoryItem {
   id: string;
@@ -415,19 +416,7 @@ export default function MemoriesPage() {
             )}
 
             {/* Celebratory Banner */}
-            <div className="relative overflow-hidden rounded-2xl border border-purple-500/20 bg-gradient-to-r from-purple-950/40 via-indigo-950/20 to-[#111827] p-5 shadow-lg">
-              <div className="flex items-start gap-3.5">
-                <div className="h-10 w-10 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
-                  <Sparkles size={20} />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-white">Your Personal Time Machine</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Rediscover photos, code releases, status updates, and friends you connected with on this exact day in past years.
-                  </p>
-                </div>
-              </div>
-            </div>
+            <MemoriesHeroBanner />
 
             {/* Search & Year Filters */}
             <div className="flex flex-col sm:flex-row gap-3 items-center">
