@@ -30,6 +30,7 @@ import ReelCommentsDrawer from "@/components/features/reels/ReelCommentsDrawer";
 import ReelActionSidebar from "@/components/features/reels/ReelActionSidebar";
 import ReelCaptionOverlay from "@/components/features/reels/ReelCaptionOverlay";
 import { ReelTopControlsBar } from "@/components/features/reels/ReelTopControlsBar";
+import { ReelNavArrows } from "@/components/features/reels/ReelNavArrows";
 import { postService } from "@/services/postService";
 import { feedService } from "@/services/feedService";
 import { reactionService } from "@/services/reactionService";
@@ -621,30 +622,7 @@ export default function ReelsPage() {
             </div>
 
             {/* Prev / Next Navigation Controls */}
-            <div className="absolute right-4 top-16 z-20 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePrevReel();
-                }}
-                className="p-2 rounded-full bg-black/50 text-white/80 hover:text-white hover:bg-black/80 transition shadow-lg cursor-pointer"
-                title="Previous Reel"
-              >
-                <ChevronUp size={18} />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleNextReel();
-                }}
-                className="p-2 rounded-full bg-black/50 text-white/80 hover:text-white hover:bg-black/80 transition shadow-lg cursor-pointer"
-                title="Next Reel"
-              >
-                <ChevronDown size={18} />
-              </button>
-            </div>
+            <ReelNavArrows onPrev={handlePrevReel} onNext={handleNextReel} />
 
             {/* Share Toast */}
             {shareToast && (
