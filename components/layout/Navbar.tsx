@@ -31,6 +31,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSocketContext } from "@/components/providers/SocketProvider";
 import { NavbarProfileMenu } from "./NavbarProfileMenu";
 import { NavbarMessagesDropdown } from "./NavbarMessagesDropdown";
+import { NavbarNotificationsDropdown } from "./NavbarNotificationsDropdown";
 
 export default function Navbar() {
   const router = useRouter();
@@ -457,117 +458,45 @@ export default function Navbar() {
           </div>
 
           {/* Notifications */}
-          <div className="relative">
-            <button
-              onClick={() => toggleDropdown("notifications")}
-              className={`relative flex h-10 w-10 items-center justify-center rounded-full transition ${
-                activeDropdown === "notifications" ? "bg-blue-600 text-white" : "bg-[#1f2937] text-slate-300 hover:bg-[#2a3447]"
-              }`}
-            >
-              <Bell size={18} />
-              {Math.max(unreadNotifCount, liveNotifications.filter((n) => n.unread).length) > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-semibold text-white">
-                  {Math.max(unreadNotifCount, liveNotifications.filter((n) => n.unread).length) > 99
-                    ? "99+"
-                    : Math.max(unreadNotifCount, liveNotifications.filter((n) => n.unread).length)}
-                </span>
-              )}
-            </button>
-
-            {activeDropdown === "notifications" && (
-              <div className="absolute right-0 top-14 z-50 w-80 rounded-2xl border border-[#1f2937] bg-[#111827] shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
-                <div className="flex items-center justify-between border-b border-[#1f2937] p-4 bg-[#111827]/80">
-                  <p className="font-bold text-white text-sm">Notifications</p>
-                  <button
-                    onClick={() => {
-                      setUnreadNotifCount(0);
-                      setLiveNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
-                      notificationService.markAsRead().catch(() => {});
-                    }}
-                    className="flex items-center gap-1 text-[10px] text-blue-400 hover:text-blue-500 font-semibold transition"
-                  >
-                    <CheckCheck size={12} />
-                    Mark all read
-                  </button>
-                </div>
-
-                <div className="max-h-80 overflow-y-auto divide-y divide-[#1f2937] custom-scrollbar">
-                  {liveNotifications.length === 0 ? (
-                    <div className="p-4 text-center text-xs text-slate-400">No notifications yet</div>
-                  ) : (
-                    liveNotifications.map((notif) => (
-                      <div
-                        key={notif.id}
-                        onClick={() => {
-                          if (notif.unread) {
-                            setLiveNotifications((prev) =>
-                              prev.map((n) => (n.id === notif.id ? { ...n, unread: false } : n))
-                            );
-                            setUnreadNotifCount((c) => Math.max(0, c - 1));
-                            notificationService.markAsRead([notif.id]).catch(() => {});
-                          }
-                          setActiveDropdown(null);
-                          if (notif.targetId) {
-                            if (notif.targetType?.toLowerCase().includes("post") || notif.targetType?.toLowerCase().includes("comment")) {
-                              router.push(`/post/${notif.targetId}`);
-                            } else if (notif.targetType?.toLowerCase().includes("friend")) {
-                              router.push("/connections");
-                            } else if (notif.targetType?.toLowerCase().includes("message")) {
-                              router.push("/messages");
-                            }
-                          }
-                        }}
-                        className={`flex items-start gap-3 p-3.5 hover:bg-[#1f2937]/50 transition cursor-pointer group/notif ${
-                          notif.unread ? "bg-blue-500/5" : ""
-                        }`}
-                      >
-                        <div className="relative h-9 w-9 rounded-full overflow-hidden shrink-0 border border-[#1f2937]">
-                          <Image src={notif.avatar} fill className="object-cover" alt={notif.sender} />
-                        </div>
-                        <div className="flex-1 space-y-1">
-                          <p className="text-xs text-slate-200 leading-normal">
-                            <span className="font-bold text-white mr-1">{notif.sender}</span>
-                            {notif.text}
-                          </p>
-                          <span className="text-[10px] text-slate-500 font-medium block">{notif.time}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          {notif.unread && (
-                            <div className="h-2 w-2 rounded-full bg-blue-500 shrink-0 self-center mr-1" />
-                          )}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setLiveNotifications((prev) => prev.filter((n) => n.id !== notif.id));
-                              if (notif.unread) setUnreadNotifCount((c) => Math.max(0, c - 1));
-                              notificationService.deleteNotification(notif.id).catch(() => {});
-                            }}
-                            className="opacity-0 group-hover/notif:opacity-100 p-1 text-slate-500 hover:text-rose-400 hover:bg-white/5 rounded-md transition"
-                            title="Delete notification"
-                          >
-                            <Trash2 size={13} />
-                          </button>
-                        </div>
-                      </div>
-                    ))
-                  )}
-                </div>
-
-                <div className="border-t border-[#1f2937] bg-[#1f2937]/20 p-2.5 text-center">
-                  <button
-                    onClick={() => {
-                      setActiveDropdown(null);
-                      router.push("/notifications");
-                    }}
-                    className="text-xs font-semibold text-slate-400 hover:text-white transition"
-                  >
-                    View All Notifications
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+          <NavbarNotificationsDropdown
+            isOpen={activeDropdown === "notifications"}
+            onToggle={() => toggleDropdown("notifications")}
+            notifications={liveNotifications}
+            unreadCount={unreadNotifCount}
+            onMarkAllRead={() => {
+              setUnreadNotifCount(0);
+              setLiveNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
+              notificationService.markAsRead().catch(() => {});
+            }}
+            onNotificationClick={(notif) => {
+              if (notif.unread) {
+                setLiveNotifications((prev) =>
+                  prev.map((n) => (n.id === notif.id ? { ...n, unread: false } : n))
+                );
+                setUnreadNotifCount((c) => Math.max(0, c - 1));
+                notificationService.markAsRead([notif.id]).catch(() => {});
+              }
+              setActiveDropdown(null);
+              if (notif.targetId) {
+                if (notif.targetType?.toLowerCase().includes("post") || notif.targetType?.toLowerCase().includes("comment")) {
+                  router.push(`/post/${notif.targetId}`);
+                } else if (notif.targetType?.toLowerCase().includes("friend")) {
+                  router.push("/connections");
+                } else if (notif.targetType?.toLowerCase().includes("message")) {
+                  router.push("/messages");
+                }
+              }
+            }}
+            onDeleteNotification={(id, wasUnread) => {
+              setLiveNotifications((prev) => prev.filter((n) => n.id !== id));
+              if (wasUnread) setUnreadNotifCount((c) => Math.max(0, c - 1));
+              notificationService.deleteNotification(id).catch(() => {});
+            }}
+            onViewAll={() => {
+              setActiveDropdown(null);
+              router.push("/notifications");
+            }}
+          />
 
           {/* Messages */}
           <NavbarMessagesDropdown
