@@ -37,6 +37,7 @@ import { ChatEmojiPickerPopover } from "./ChatEmojiPickerPopover";
 import { ChatMessageReactionBar } from "./ChatMessageReactionBar";
 import { ChatMessageEditInput } from "./ChatMessageEditInput";
 import { ChatInChatSearchBar } from "./ChatInChatSearchBar";
+import { ChatHeaderActions } from "./ChatHeaderActions";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -256,73 +257,41 @@ export default function ChatWindow() {
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => {
-                  const nextState = !isSearchOpen;
-                  setIsSearchOpen(nextState);
-                  if (!nextState) {
-                    setInChatSearchQuery("");
-                    setInChatSearchSender("all");
-                  }
-                }}
-                className={`flex h-10 w-10 items-center justify-center rounded-xl transition cursor-pointer ${
-                  isSearchOpen
-                    ? "bg-blue-600/30 text-blue-400 border border-blue-500/40"
-                    : "bg-[#1f2937] text-slate-400 hover:bg-[#263247] hover:text-white"
-                }`}
-                title={isSearchOpen ? "Close search" : "Search in conversation"}
-              >
-                <Search size={18} />
-              </button>
-
-              <button
-                onClick={() =>
-                  useChatStore.getState().startCall(
-                    {
-                      id: activeConversation.id,
-                      name: activeConversation.name,
-                      avatar: activeConversation.avatar,
-                      isOnline: activeConversation.online,
-                    },
-                    "audio"
-                  )
+            <ChatHeaderActions
+              isSearchOpen={isSearchOpen}
+              showInfoPanel={showInfoPanel}
+              onToggleSearch={() => {
+                const nextState = !isSearchOpen;
+                setIsSearchOpen(nextState);
+                if (!nextState) {
+                  setInChatSearchQuery("");
+                  setInChatSearchSender("all");
                 }
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f2937] text-slate-400 transition hover:bg-[#263247] hover:text-white cursor-pointer"
-                title="Voice Call"
-              >
-                <Phone size={18} />
-              </button>
-
-              <button
-                onClick={() =>
-                  useChatStore.getState().startCall(
-                    {
-                      id: activeConversation.id,
-                      name: activeConversation.name,
-                      avatar: activeConversation.avatar,
-                      isOnline: activeConversation.online,
-                    },
-                    "video"
-                  )
-                }
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f2937] text-slate-400 transition hover:bg-[#263247] hover:text-white cursor-pointer"
-                title="Video Call"
-              >
-                <Video size={18} />
-              </button>
-
-              <button
-                onClick={() => setShowInfoPanel(!showInfoPanel)}
-                className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
-                  showInfoPanel
-                    ? "bg-blue-500/20 text-blue-400"
-                    : "bg-[#1f2937] text-slate-400 hover:bg-[#263247] hover:text-white"
-                }`}
-              >
-                <Info size={18} />
-              </button>
-            </div>
+              }}
+              onAudioCall={() =>
+                useChatStore.getState().startCall(
+                  {
+                    id: activeConversation.id,
+                    name: activeConversation.name,
+                    avatar: activeConversation.avatar,
+                    isOnline: activeConversation.online,
+                  },
+                  "audio"
+                )
+              }
+              onVideoCall={() =>
+                useChatStore.getState().startCall(
+                  {
+                    id: activeConversation.id,
+                    name: activeConversation.name,
+                    avatar: activeConversation.avatar,
+                    isOnline: activeConversation.online,
+                  },
+                  "video"
+                )
+              }
+              onToggleInfoPanel={() => setShowInfoPanel(!showInfoPanel)}
+            />
           </div>
 
           {/* IN-CONVERSATION SEARCH BAR */}
