@@ -34,6 +34,7 @@ import { GroupInfoModal } from "../chat/GroupInfoModal";
 import { ChatReplyBanner } from "./ChatReplyBanner";
 import { ChatAttachmentPreview } from "./ChatAttachmentPreview";
 import { ChatEmojiPickerPopover } from "./ChatEmojiPickerPopover";
+import { ChatMessageReactionBar } from "./ChatMessageReactionBar";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -447,29 +448,19 @@ export default function ChatWindow() {
 
                     {/* Emoji Reaction Popover on Hover */}
                     {isHovered && !msg.isDeleted && !isEditingThis && (
-                      <div className={`absolute -top-9 z-20 flex items-center gap-1 rounded-full bg-[#1f2937] border border-blue-500/30 p-1 shadow-xl animate-in fade-in zoom-in-90 duration-150 ${
-                        isMe ? "right-2" : "left-10"
-                      }`}>
-                        {["👍", "❤️", "😂", "😮", "😢", "😡"].map((emoji) => (
-                          <button
-                            key={emoji}
-                            onClick={() => {
-                              addReaction(activeConversation.id, msg.originalIndex, emoji);
-                              if (socket) {
-                                socket.emit("message_reaction", {
-                                  conversationId: activeConversation.id,
-                                  msgIndex: msg.originalIndex,
-                                  emoji,
-                                });
-                              }
-                            }}
-                            className="p-1 hover:scale-125 transition cursor-pointer text-sm"
-                            title={`React with ${emoji}`}
-                          >
-                            {emoji}
-                          </button>
-                        ))}
-                      </div>
+                      <ChatMessageReactionBar
+                        isMe={isMe}
+                        onReact={(emoji) => {
+                          addReaction(activeConversation.id, msg.originalIndex, emoji);
+                          if (socket) {
+                            socket.emit("message_reaction", {
+                              conversationId: activeConversation.id,
+                              msgIndex: msg.originalIndex,
+                              emoji,
+                            });
+                          }
+                        }}
+                      />
                     )}
 
                     <div className="flex flex-col max-w-[70%] sm:max-w-md gap-1 relative group/bubble">
