@@ -33,6 +33,7 @@ import { VoiceRecorder } from "../chat/VoiceRecorder";
 import { GroupInfoModal } from "../chat/GroupInfoModal";
 import { ChatReplyBanner } from "./ChatReplyBanner";
 import { ChatAttachmentPreview } from "./ChatAttachmentPreview";
+import { ChatEmojiPickerPopover } from "./ChatEmojiPickerPopover";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -732,33 +733,11 @@ export default function ChatWindow() {
                   <Mic size={20} />
                 </button>
 
-                <div className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setShowEmojiPicker((prev) => !prev)}
-                    className={`transition p-1 cursor-pointer ${
-                      showEmojiPicker ? "text-yellow-400" : "text-slate-400 hover:text-white"
-                    }`}
-                    title="Insert emoji"
-                  >
-                    <Smile size={20} />
-                  </button>
-
-                  {showEmojiPicker && (
-                    <div className="absolute bottom-full left-0 mb-2 p-2 bg-[#111827] border border-[#374151] rounded-2xl shadow-2xl flex items-center gap-1.5 z-50 animate-in fade-in slide-in-from-bottom-1">
-                      {["😀", "😂", "😍", "🔥", "🎉", "👍", "❤️", "👏", "🙏", "💯"].map((emoji) => (
-                        <button
-                          key={emoji}
-                          type="button"
-                          onClick={() => handleSelectEmoji(emoji)}
-                          className="hover:scale-125 transition-transform text-lg p-1 cursor-pointer"
-                        >
-                          {emoji}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <ChatEmojiPickerPopover
+                  isOpen={showEmojiPicker}
+                  onToggle={() => setShowEmojiPicker((prev) => !prev)}
+                  onSelectEmoji={handleSelectEmoji}
+                />
 
                 <input
                   ref={messageInputRef}
