@@ -35,6 +35,7 @@ import { ChatReplyBanner } from "./ChatReplyBanner";
 import { ChatAttachmentPreview } from "./ChatAttachmentPreview";
 import { ChatEmojiPickerPopover } from "./ChatEmojiPickerPopover";
 import { ChatMessageReactionBar } from "./ChatMessageReactionBar";
+import { ChatMessageEditInput } from "./ChatMessageEditInput";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -466,42 +467,17 @@ export default function ChatWindow() {
                     <div className="flex flex-col max-w-[70%] sm:max-w-md gap-1 relative group/bubble">
                       {/* Message Content or Inline Edit Form */}
                       {isEditingThis ? (
-                        <div className="flex items-center gap-2 p-1 bg-[#1f2937] rounded-xl border border-blue-500/50">
-                          <input
-                            type="text"
-                            value={editText}
-                            onChange={(e) => setEditText(e.target.value)}
-                            className="flex-1 bg-transparent px-2 py-1 text-xs text-white outline-none"
-                            autoFocus
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                if (editText.trim()) {
-                                  editMessage(activeConversation.id, msg.originalIndex, editText.trim());
-                                }
-                                setEditingMsgIndex(null);
-                              } else if (e.key === "Escape") {
-                                setEditingMsgIndex(null);
-                              }
-                            }}
-                          />
-                          <button
-                            onClick={() => {
-                              if (editText.trim()) {
-                                editMessage(activeConversation.id, msg.originalIndex, editText.trim());
-                              }
-                              setEditingMsgIndex(null);
-                            }}
-                            className="px-2 py-1 text-[11px] bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 cursor-pointer"
-                          >
-                            Save
-                          </button>
-                          <button
-                            onClick={() => setEditingMsgIndex(null)}
-                            className="p-1 text-slate-400 hover:text-white cursor-pointer"
-                          >
-                            <X size={14} />
-                          </button>
-                        </div>
+                        <ChatMessageEditInput
+                          value={editText}
+                          onChange={setEditText}
+                          onSave={() => {
+                            if (editText.trim()) {
+                              editMessage(activeConversation.id, msg.originalIndex, editText.trim());
+                            }
+                            setEditingMsgIndex(null);
+                          }}
+                          onCancel={() => setEditingMsgIndex(null)}
+                        />
                       ) : msg.isDeleted ? (
                         <div className="rounded-2xl px-4 py-2.5 text-xs italic text-slate-400 bg-[#1f2937]/50 border border-slate-700/40">
                           This message was deleted
