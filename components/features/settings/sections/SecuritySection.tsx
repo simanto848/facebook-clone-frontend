@@ -7,6 +7,7 @@ import { PasswordStrength, Input, Button, Switch, Dialog } from "@/components/ui
 import { userService } from "@/services/userService";
 import { useAuth } from "@/hooks/useAuth";
 import { CheckCircle2, AlertCircle, AlertTriangle, ShieldCheck, QrCode, Copy, Check, RefreshCw, KeyRound, Laptop, Smartphone, Monitor, LogOut, ShieldAlert, Globe } from "lucide-react";
+import { ChangePasswordModal } from "./ChangePasswordModal";
 
 export default function SecuritySection() {
   const router = useRouter();
@@ -478,68 +479,19 @@ export default function SecuritySection() {
       </div>
 
       {/* CHANGE PASSWORD MODAL */}
-      <Dialog
+      <ChangePasswordModal
         isOpen={isPasswordModalOpen}
         onClose={() => setIsPasswordModalOpen(false)}
-        title="Change Password"
-        description="Update your current password to maintain account security."
-        size="md"
-      >
-        <form onSubmit={handlePasswordSubmit} className="space-y-4 pt-2">
-          <Input
-            label="Current Password"
-            type="password"
-            placeholder="Enter current password..."
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            required
-            className="bg-[#0f172a] border-[#1f2937]"
-          />
-
-          <PasswordStrength
-            label="New Password"
-            placeholder="Create strong password..."
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-          />
-
-          <Input
-            label="Confirm New Password"
-            type="password"
-            placeholder="Confirm new password..."
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-            className="bg-[#0f172a] border-[#1f2937]"
-          />
-
-          {errorMsg && (
-            <div className="p-2.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs">
-              {errorMsg}
-            </div>
-          )}
-
-          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#1f2937]">
-            <Button
-              variant="ghost"
-              size="sm"
-              type="button"
-              onClick={() => setIsPasswordModalOpen(false)}
-              disabled={loading}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              type="submit"
-              loading={loading}
-            >
-              Update Password
-            </Button>
-          </div>
-        </form>
-      </Dialog>
+        currentPassword={currentPassword}
+        onCurrentPasswordChange={setCurrentPassword}
+        newPassword={newPassword}
+        onNewPasswordChange={setNewPassword}
+        confirmPassword={confirmPassword}
+        onConfirmPasswordChange={setConfirmPassword}
+        errorMsg={errorMsg}
+        loading={loading}
+        onSubmit={handlePasswordSubmit}
+      />
 
       {/* DELETE ACCOUNT CONFIRMATION MODAL */}
       <Dialog
