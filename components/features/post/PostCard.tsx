@@ -19,6 +19,7 @@ import { PostMediaModal } from "./PostMediaModal";
 import { PostStatsBar } from "./PostStatsBar";
 import { PostActionsFooter } from "./PostActionsFooter";
 import { PostDeleteModal } from "./PostDeleteModal";
+import { PostArticlePreview } from "./PostArticlePreview";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -560,35 +561,7 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
 
         {/* 4. Article Post */}
         {post.type === "article" && post.article && (
-          <div className="border border-[#1f2937] rounded-2xl overflow-hidden bg-[#0f172a]/30 mt-3 group/article">
-            {post.article.thumbnail && (
-              <div className="relative h-48 w-full overflow-hidden">
-                <Image
-                  src={post.article.thumbnail}
-                  alt={post.article.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 600px"
-                  className="object-cover transition-transform duration-300 group-hover/article:scale-105"
-                />
-              </div>
-            )}
-            <div className="p-4 space-y-2">
-              <h4 className="font-bold text-white text-sm hover:underline hover:cursor-pointer">
-                {post.article.title}
-              </h4>
-              <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                {post.article.summary}
-              </p>
-              <a
-                href={post.article.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold text-blue-400 hover:underline inline-block mt-2"
-              >
-                Read More →
-              </a>
-            </div>
-          </div>
+          <PostArticlePreview article={post.article} />
         )}
 
         {/* 5. Shared Post */}
