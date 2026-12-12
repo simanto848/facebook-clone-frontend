@@ -20,6 +20,7 @@ import { PostStatsBar } from "./PostStatsBar";
 import { PostActionsFooter } from "./PostActionsFooter";
 import { PostDeleteModal } from "./PostDeleteModal";
 import { PostArticlePreview } from "./PostArticlePreview";
+import { PostSharedPreview } from "./PostSharedPreview";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -566,30 +567,7 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
 
         {/* 5. Shared Post */}
         {post.type === "shared" && post.sharedPost && (
-          <div className="border border-[#1f2937] rounded-2xl p-4 bg-[#0f172a]/30 mt-3 space-y-2">
-            <div className="flex items-center gap-2">
-              <div className="relative h-6 w-6 overflow-hidden rounded-full">
-                <Image
-                  src={post.sharedPost.author.avatar}
-                  alt={post.sharedPost.author.name}
-                  fill
-                  sizes="24px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <span className="font-semibold text-xs text-white">
-                  {post.sharedPost.author.name}
-                </span>
-                <span className="text-[10px] text-slate-500 ml-1.5">
-                  {post.sharedPost.createdAt}
-                </span>
-              </div>
-            </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              {post.sharedPost.content}
-            </p>
-          </div>
+          <PostSharedPreview sharedPost={post.sharedPost} />
         )}
       </div>
 
