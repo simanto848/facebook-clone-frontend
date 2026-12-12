@@ -16,6 +16,7 @@ import ReactionsModal from "./ReactionsModal";
 import { DirectMessageModal } from "./DirectMessageModal";
 import { PostAnalyticsModal } from "./PostAnalyticsModal";
 import { PostMediaModal } from "./PostMediaModal";
+import { PostStatsBar } from "./PostStatsBar";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -618,38 +619,15 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
       </div>
 
       {/* Reaction / Comment / Share Count Display */}
-      { (totalReactions > 0 || post.comments.length > 0 || sharesCount > 0) && (
-        <div className="flex justify-between items-center px-5 py-3 text-xs text-slate-400 border-t border-[#1f2937]/50 mt-4">
-          <button
-            type="button"
-            onClick={() => setShowReactionsModal(true)}
-            className="flex items-center gap-1.5 hover:underline focus:outline-none"
-            title="View who reacted"
-          >
-            <div className="flex items-center -space-x-1.5">
-              {topReactions.map((r, i) => (
-                <span key={i} className="text-[13px] bg-[#111827] rounded-full p-0.5 border border-[#1f2937]">
-                  {r?.emoji}
-                </span>
-              ))}
-            </div>
-            <span>{totalReactions}</span>
-          </button>
-
-          <div className="flex items-center gap-3">
-            {post.comments.length > 0 && (
-              <button onClick={() => setShowComments(!showComments)} className="hover:underline">
-                {post.comments.length} comments
-              </button>
-            )}
-            {sharesCount > 0 && (
-              <button onClick={() => setShareModalOpen(true)} className="hover:underline">
-                {sharesCount} {sharesCount === 1 ? "share" : "shares"}
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+      <PostStatsBar
+        totalReactions={totalReactions}
+        topReactionEmojis={topReactions.map((r) => r?.emoji)}
+        commentsCount={post.comments.length}
+        sharesCount={sharesCount}
+        onOpenReactions={() => setShowReactionsModal(true)}
+        onToggleComments={() => setShowComments(!showComments)}
+        onOpenShare={() => setShareModalOpen(true)}
+      />
 
       {/* Actions Footer Bar */}
       <div className="relative flex items-center justify-between border-t border-[#1f2937] p-3 text-slate-400">
