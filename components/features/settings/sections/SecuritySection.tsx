@@ -11,6 +11,7 @@ import { ChangePasswordModal } from "./ChangePasswordModal";
 import { DeleteAccountModal } from "./DeleteAccountModal";
 import { TwoFactorSetupModal } from "./TwoFactorSetupModal";
 import { ActiveSessionRow } from "./ActiveSessionRow";
+import { UnrecognizedLoginAlertsCard } from "./UnrecognizedLoginAlertsCard";
 
 export default function SecuritySection() {
   const router = useRouter();
@@ -398,29 +399,15 @@ export default function SecuritySection() {
         </div>
 
         {/* Unrecognized Login Alerts */}
-        <div className="p-4 rounded-2xl bg-[#111827] border border-[#1f2937] space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                <ShieldAlert size={14} className="text-amber-400" />
-                <span>Unrecognized Login Alerts</span>
-              </h4>
-              <p className="text-[11px] text-slate-400">
-                Receive instant security notifications if someone logs in from an unknown device or location.
-              </p>
-            </div>
-            <Switch
-              checked={unrecognizedLoginAlerts}
-              onChange={(e) => {
-                const nextVal = e.target.checked;
-                setUnrecognizedLoginAlerts(nextVal);
-                try {
-                  localStorage.setItem("settings_security_alerts", String(nextVal));
-                } catch {}
-              }}
-            />
-          </div>
-        </div>
+        <UnrecognizedLoginAlertsCard
+          checked={unrecognizedLoginAlerts}
+          onChange={(nextVal) => {
+            setUnrecognizedLoginAlerts(nextVal);
+            try {
+              localStorage.setItem("settings_security_alerts", String(nextVal));
+            } catch {}
+          }}
+        />
 
         {/* Delete Account Trigger */}
         <div className="flex items-center justify-between pt-4 border-t border-[#1f2937]">
