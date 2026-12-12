@@ -18,6 +18,7 @@ import { PostAnalyticsModal } from "./PostAnalyticsModal";
 import { PostMediaModal } from "./PostMediaModal";
 import { PostStatsBar } from "./PostStatsBar";
 import { PostActionsFooter } from "./PostActionsFooter";
+import { PostDeleteModal } from "./PostDeleteModal";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -677,36 +678,14 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
       />
 
       {/* Delete Confirmation Modal */}
-      <Dialog
+      <PostDeleteModal
         isOpen={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
-        title="Delete Post?"
-      >
-        <div className="space-y-4">
-          <p className="text-sm text-slate-300">
-            Are you sure you want to delete this post? This action cannot be undone and will permanently remove it from your timeline.
-          </p>
-          <div className="flex justify-end gap-3 pt-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowDeleteConfirm(false)}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              onClick={async () => {
-                setShowDeleteConfirm(false);
-                await handleDeletePost();
-              }}
-            >
-              Delete
-            </Button>
-          </div>
-        </div>
-      </Dialog>
+        onConfirm={async () => {
+          setShowDeleteConfirm(false);
+          await handleDeletePost();
+        }}
+      />
 
       {/* Post Analytics Modal */}
       <PostAnalyticsModal
