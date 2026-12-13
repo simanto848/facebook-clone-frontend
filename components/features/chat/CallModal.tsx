@@ -9,6 +9,7 @@ import { callService } from "@/services/callService";
 import { CallTelemetryOverlay } from "./CallTelemetryOverlay";
 import { CallActionControls } from "./CallActionControls";
 import { CallRecipientStatus } from "./CallRecipientStatus";
+import { CallHeaderOverlay } from "./CallHeaderOverlay";
 
 export interface CallModalProps {
   isOpen: boolean;
@@ -648,51 +649,13 @@ export function CallModal({
         )}
 
         {/* Header Overlay Controls */}
-        <div className="flex items-center justify-between z-10">
-          <div className="flex items-center gap-1.5">
-            <Badge variant="glass">
-              {callType === "video" ? "HD Video Call" : "Voice Call"}
-            </Badge>
-
-            {callStatus === "connected" && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowStats((prev) => !prev);
-                }}
-                className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-semibold hover:bg-emerald-500/25 transition cursor-pointer"
-                title="Connection Quality & Stats"
-              >
-                <Wifi size={11} className="text-emerald-400 animate-pulse" />
-                <span>HD • 28ms</span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Badge variant={callStatus === "connected" ? "success" : "warning"} pulse>
-              {callStatus === "calling"
-                ? "Ringing..."
-                : callStatus === "connecting"
-                ? "Connecting..."
-                : callStatus === "ended"
-                ? "Call Ended"
-                : formatDuration(duration)}
-            </Badge>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsMinimized(true);
-              }}
-              className="p-1.5 rounded-full bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
-              title="Minimize call to PIP"
-            >
-              <Minimize2 size={15} />
-            </button>
-          </div>
-        </div>
+        <CallHeaderOverlay
+          callType={callType}
+          callStatus={callStatus}
+          durationFormatted={formatDuration(duration)}
+          onToggleStats={() => setShowStats((prev) => !prev)}
+          onMinimize={() => setIsMinimized(true)}
+        />
 
         {/* Real-Time Call Telemetry Overlay */}
         {showStats && callStatus === "connected" && (
