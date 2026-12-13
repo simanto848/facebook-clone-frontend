@@ -12,6 +12,7 @@ import { CreatePostFeelingPicker } from "./CreatePostFeelingPicker";
 import { CreatePostPollBuilder } from "./CreatePostPollBuilder";
 import { CreatePostArticleFields } from "./CreatePostArticleFields";
 import { CreatePostImageGallery } from "./CreatePostImageGallery";
+import { CreatePostFormatToolbar } from "./CreatePostFormatToolbar";
 
 export default function CreatePost() {
   const { createPost } = usePostStore();
@@ -191,49 +192,7 @@ export default function CreatePost() {
             )}
 
             {/* Markdown Text Formatting Toolbar */}
-            <div className="flex items-center gap-1 py-1 px-2 rounded-lg bg-[#0f172a] border border-[#1f2937]/70">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mr-1">Format:</span>
-              <button
-                type="button"
-                onClick={() => applyFormat("**", "**", "bold text")}
-                className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-                title="Bold (**text**)"
-              >
-                <Bold size={13} />
-              </button>
-              <button
-                type="button"
-                onClick={() => applyFormat("*", "*", "italic text")}
-                className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-                title="Italic (*text*)"
-              >
-                <Italic size={13} />
-              </button>
-              <button
-                type="button"
-                onClick={() => applyFormat("`", "`", "code")}
-                className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-                title="Inline Code (`code`)"
-              >
-                <Code size={13} />
-              </button>
-              <button
-                type="button"
-                onClick={() => applyFormat("> ", "", "quoted text")}
-                className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-                title="Blockquote (> text)"
-              >
-                <Quote size={13} />
-              </button>
-              <button
-                type="button"
-                onClick={() => applyFormat("[", "](https://)", "link title")}
-                className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-                title="Insert Link ([title](url))"
-              >
-                <Link2 size={13} />
-              </button>
-            </div>
+            <CreatePostFormatToolbar onApplyFormat={applyFormat} />
 
             {/* Quick Feeling / Activity Chips Row */}
             {!feeling && (
