@@ -7,6 +7,7 @@ import { useSocketContext } from "@/components/providers/SocketProvider";
 import { useChatStore } from "@/store/chatStore";
 import { callService } from "@/services/callService";
 import { CallTelemetryOverlay } from "./CallTelemetryOverlay";
+import { CallActionControls } from "./CallActionControls";
 
 export interface CallModalProps {
   isOpen: boolean;
@@ -723,59 +724,18 @@ export function CallModal({
         )}
 
         {/* Bottom Call Action Icons */}
-        <div className="flex items-center justify-center gap-4 z-10 pt-4 border-t border-white/10 mt-auto">
-          <button
-            onClick={toggleMute}
-            className={`flex h-12 w-12 items-center justify-center rounded-full transition shadow-md cursor-pointer ${
-              isMuted ? "bg-red-600 text-white hover:bg-red-500" : "bg-[#1f2937] text-white hover:bg-[#374151]"
-            }`}
-            title={isMuted ? "Unmute Mic" : "Mute Mic"}
-          >
-            {isMuted ? <MicOff size={18} /> : <Mic size={18} />}
-          </button>
-
-          {callType === "video" && (
-            <>
-              <button
-                onClick={toggleVideo}
-                className={`flex h-12 w-12 items-center justify-center rounded-full transition shadow-md cursor-pointer ${
-                  isVideoOff ? "bg-red-600 text-white hover:bg-red-500" : "bg-[#1f2937] text-white hover:bg-[#374151]"
-                }`}
-                title={isVideoOff ? "Turn Camera On" : "Turn Camera Off"}
-              >
-                {isVideoOff ? <VideoOff size={18} /> : <Video size={18} />}
-              </button>
-
-              <button
-                onClick={toggleScreenShare}
-                className={`flex h-12 w-12 items-center justify-center rounded-full transition shadow-md cursor-pointer ${
-                  isScreenSharing ? "bg-blue-600 text-white hover:bg-blue-500 ring-2 ring-blue-400/50" : "bg-[#1f2937] text-white hover:bg-[#374151]"
-                }`}
-                title={isScreenSharing ? "Stop Screen Share" : "Share Screen"}
-              >
-                {isScreenSharing ? <MonitorOff size={18} /> : <ScreenShare size={18} />}
-              </button>
-            </>
-          )}
-
-          <button
-            onClick={toggleSpeaker}
-            className={`flex h-12 w-12 items-center justify-center rounded-full transition shadow-md cursor-pointer ${
-              !isSpeakerOn ? "bg-red-600 text-white" : "bg-[#1f2937] text-white hover:bg-[#374151]"
-            }`}
-            title={isSpeakerOn ? "Speaker On" : "Speaker Off"}
-          >
-            {isSpeakerOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
-          </button>
-
-          <button
-            onClick={handleEndCall}
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white hover:bg-red-500 shadow-lg shadow-red-600/30 hover:scale-105 transition-all cursor-pointer"
-            title="End Call"
-          >
-            <PhoneOff size={22} />
-          </button>
-        </div>
+        <CallActionControls
+          callType={callType}
+          isMuted={isMuted}
+          isVideoOff={isVideoOff}
+          isScreenSharing={isScreenSharing}
+          isSpeakerOn={isSpeakerOn}
+          onToggleMute={toggleMute}
+          onToggleVideo={toggleVideo}
+          onToggleScreenShare={toggleScreenShare}
+          onToggleSpeaker={toggleSpeaker}
+          onEndCall={handleEndCall}
+        />
       </div>
     </div>
   );
