@@ -13,6 +13,7 @@ import { CreatePostPollBuilder } from "./CreatePostPollBuilder";
 import { CreatePostArticleFields } from "./CreatePostArticleFields";
 import { CreatePostImageGallery } from "./CreatePostImageGallery";
 import { CreatePostFormatToolbar } from "./CreatePostFormatToolbar";
+import { CreatePostQuickChips } from "./CreatePostQuickChips";
 
 export default function CreatePost() {
   const { createPost } = usePostStore();
@@ -195,28 +196,7 @@ export default function CreatePost() {
             <CreatePostFormatToolbar onApplyFormat={applyFormat} />
 
             {/* Quick Feeling / Activity Chips Row */}
-            {!feeling && (
-              <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar">
-                {[
-                  { emoji: "😊", label: "Happy", type: "feeling" as const },
-                  { emoji: "🚀", label: "Excited", type: "feeling" as const },
-                  { emoji: "☕", label: "Coffee break", type: "activity" as const },
-                  { emoji: "✈️", label: "Traveling", type: "activity" as const },
-                  { emoji: "🎧", label: "Listening", type: "activity" as const },
-                  { emoji: "🎉", label: "Celebrating", type: "activity" as const },
-                ].map((chip) => (
-                  <button
-                    key={chip.label}
-                    type="button"
-                    onClick={() => setFeeling(chip)}
-                    className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium text-slate-300 bg-[#1e293b] hover:bg-slate-700 border border-slate-700/60 transition cursor-pointer shrink-0"
-                  >
-                    <span>{chip.emoji}</span>
-                    <span>{chip.label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
+            {!feeling && <CreatePostQuickChips onSelect={setFeeling} />}
 
             <textarea
               placeholder={`What's on your mind, ${user?.displayName?.split(" ")[0] || "Alex"}?`}
