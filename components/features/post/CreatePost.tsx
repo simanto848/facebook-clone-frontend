@@ -10,6 +10,7 @@ import PostVisibilitySelect from "./PostVisibilitySelect";
 import { CreatePostModal } from "./CreatePostModal";
 import { CreatePostFeelingPicker } from "./CreatePostFeelingPicker";
 import { CreatePostPollBuilder } from "./CreatePostPollBuilder";
+import { CreatePostArticleFields } from "./CreatePostArticleFields";
 
 export default function CreatePost() {
   const { createPost } = usePostStore();
@@ -405,29 +406,10 @@ export default function CreatePost() {
             )}
 
             {type === "article" && (
-              <div className="rounded-xl border border-[#1f2937] bg-[#0f172a]/50 p-4 space-y-3">
-                <span className="text-xs font-bold text-slate-300">Article Setup</span>
-                <input
-                  type="text"
-                  placeholder="Article Title..."
-                  value={articleDetails.title}
-                  onChange={(e) => setArticleDetails({ ...articleDetails, title: e.target.value })}
-                  className="w-full rounded-lg border border-[#1f2937] bg-[#111827] px-3 py-2 text-xs text-white outline-none focus:border-blue-500 font-semibold"
-                />
-                <input
-                  type="text"
-                  placeholder="Article Thumbnail Image URL..."
-                  value={articleDetails.thumbnail}
-                  onChange={(e) => setArticleDetails({ ...articleDetails, thumbnail: e.target.value })}
-                  className="w-full rounded-lg border border-[#1f2937] bg-[#111827] px-3 py-2 text-xs text-white outline-none focus:border-blue-500"
-                />
-                <textarea
-                  placeholder="Summary/Intro description..."
-                  value={articleDetails.summary}
-                  onChange={(e) => setArticleDetails({ ...articleDetails, summary: e.target.value })}
-                  className="w-full h-16 rounded-lg border border-[#1f2937] bg-[#111827] px-3 py-2 text-xs text-white outline-none focus:border-blue-500 resize-none"
-                />
-              </div>
+              <CreatePostArticleFields
+                articleDetails={articleDetails}
+                onChange={setArticleDetails}
+              />
             )}
           </div>
         </div>
