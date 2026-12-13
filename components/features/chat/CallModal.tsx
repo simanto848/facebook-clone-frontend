@@ -8,6 +8,7 @@ import { useChatStore } from "@/store/chatStore";
 import { callService } from "@/services/callService";
 import { CallTelemetryOverlay } from "./CallTelemetryOverlay";
 import { CallActionControls } from "./CallActionControls";
+import { CallRecipientStatus } from "./CallRecipientStatus";
 
 export interface CallModalProps {
   isOpen: boolean;
@@ -700,27 +701,12 @@ export function CallModal({
 
         {/* Avatar & Recipient Status */}
         {(callType === "audio" || isVideoOff) && (
-          <div className="flex flex-col items-center justify-center my-auto space-y-4 z-10">
-            <div className="relative">
-              <Avatar src={recipient.avatar} name={recipient.name} size="2xl" online={isTargetOnline} />
-              {callStatus === "calling" && (
-                <span className="animate-ping absolute inset-0 rounded-full border-2 border-blue-500 opacity-75" />
-              )}
-            </div>
-
-            <div className="space-y-1">
-              <h3 className="text-xl font-extrabold text-white">{recipient.name}</h3>
-              <p className="text-xs text-slate-400">
-                {callStatus === "calling"
-                  ? "Ringing recipient..."
-                  : callStatus === "connecting"
-                  ? "Connecting..."
-                  : callStatus === "ended"
-                  ? "Call ended"
-                  : "Connected"}
-              </p>
-            </div>
-          </div>
+          <CallRecipientStatus
+            name={recipient.name}
+            avatar={recipient.avatar}
+            isOnline={isTargetOnline}
+            callStatus={callStatus}
+          />
         )}
 
         {/* Bottom Call Action Icons */}
