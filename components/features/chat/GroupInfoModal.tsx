@@ -8,6 +8,7 @@ import { useChatStore } from "@/store/chatStore";
 import { groupChatService } from "@/services/groupChatService";
 import { friendshipService, FriendUser } from "@/services/friendshipService";
 import { GroupModalFooter } from "./GroupModalFooter";
+import { GroupMemberRow } from "./GroupMemberRow";
 
 interface GroupParticipant {
   id: string;
@@ -386,67 +387,17 @@ export function GroupInfoModal({
 
             return (
               <div className="max-h-60 overflow-y-auto space-y-1.5 custom-scrollbar pr-1">
-                {filteredMembers.map((member) => {
-                  const isSelf = member.id === currentUser?.id;
-                  return (
-                    <div
-                      key={member.id}
-                      className="flex items-center justify-between p-3 rounded-2xl bg-[#1f2937]/50 border border-[#1f2937] hover:border-slate-700 transition"
-                    >
-                      <div className="flex items-center gap-3">
-                        <Avatar src={member.avatar} name={member.name} size="sm" />
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <p className="text-xs font-bold text-white">{member.name}</p>
-                            {isSelf && <span className="text-[10px] text-blue-400 font-semibold">(You)</span>}
-                          </div>
-                          <span className="text-[10px] text-slate-400">Joined Group</span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        {isCurrentUserAdmin && !isSelf ? (
-                          <button
-                            type="button"
-                            disabled={roleUpdatingId === member.id}
-                            onClick={() => handleToggleRole(member.id, member.role)}
-                            className="cursor-pointer transition hover:opacity-80 disabled:opacity-50"
-                            title={`Click to ${member.role === "ADMIN" ? "demote to Member" : "promote to Admin"}`}
-                          >
-                            {member.role === "ADMIN" ? (
-                              <Badge variant="primary" className="flex items-center gap-1 bg-blue-600/20 text-blue-400 border border-blue-500/30">
-                                {roleUpdatingId === member.id ? <Loader2 size={10} className="animate-spin" /> : <Shield size={10} />}
-                                <span>Admin</span>
-                              </Badge>
-                            ) : (
-                              <Badge variant="secondary" className="flex items-center gap-1 hover:bg-slate-700">
-                                {roleUpdatingId === member.id && <Loader2 size={10} className="animate-spin" />}
-                                <span>Member</span>
-                              </Badge>
-                            )}
-                          </button>
-                        ) : member.role === "ADMIN" ? (
-                          <Badge variant="primary" className="flex items-center gap-1 bg-blue-600/20 text-blue-400 border border-blue-500/30">
-                            <Shield size={10} />
-                            <span>Admin</span>
-                          </Badge>
-                        ) : (
-                          <Badge variant="secondary">Member</Badge>
-                        )}
-                        {isCurrentUserAdmin && !isSelf && (
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveParticipant(member.id)}
-                            className="p-1 text-slate-400 hover:text-rose-400 hover:bg-white/5 rounded-lg transition"
-                            title="Remove member"
-                          >
-                            <UserMinus size={13} />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
+                {filteredMembers.map((member) => (
+                  <GroupMemberRow
+                    key={member.id}
+                    member={member}
+                    isSelf={member.id === currentUser?.id}
+                    isCurrentUserAdmin={isCurrentUserAdmin}
+                    isUpdatingRole={roleUpdatingId === member.id}
+                    onToggleRole={handleToggleRole}
+                    onRemove={handleRemoveParticipant}
+                  />
+                ))}
               </div>
             );
           })()}
