@@ -7,6 +7,7 @@ import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
 import { groupChatService } from "@/services/groupChatService";
 import { friendshipService, FriendUser } from "@/services/friendshipService";
+import { GroupModalFooter } from "./GroupModalFooter";
 
 interface GroupParticipant {
   id: string;
@@ -452,22 +453,11 @@ export function GroupInfoModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between pt-3 border-t border-[#1f2937]">
-          <Button
-            variant="danger"
-            size="sm"
-            loading={isLeaving}
-            onClick={handleLeaveGroup}
-            className="flex items-center gap-1.5 bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white border border-red-500/30 cursor-pointer"
-          >
-            <LogOut size={14} />
-            <span>Leave Group</span>
-          </Button>
-
-          <Button variant="outline" size="sm" onClick={onClose}>
-            Close
-          </Button>
-        </div>
+        <GroupModalFooter
+          isLeaving={isLeaving}
+          onLeaveGroup={handleLeaveGroup}
+          onClose={onClose}
+        />
       </div>
     </Dialog>
   );
