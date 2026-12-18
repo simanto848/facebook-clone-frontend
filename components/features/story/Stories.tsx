@@ -7,6 +7,7 @@ import { usePostStore, StoryType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { storyService } from "@/services/storyService";
 import { StoryViewerModal } from "./StoryViewerModal";
+import { StoryCardPreview } from "./StoryCardPreview";
 import { Dialog, Button, Input, Select, Avatar } from "@/components/ui";
 
 const GRADIENT_THEMES = [
@@ -442,48 +443,14 @@ export default function Stories() {
               </div>
 
               {/* Text Card Live Preview */}
-              {newStoryText.trim() && (
-                <div className="space-y-1 pt-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                    <Sparkles size={11} className="text-amber-400" />
-                    <span>Story Card Preview</span>
-                  </span>
-                  <div
-                    className={`h-36 rounded-2xl bg-linear-to-br ${(GRADIENT_THEMES.find((t) => t.id === selectedGradient) || GRADIENT_THEMES[0]).bgClass} p-4 flex flex-col justify-between shadow-xl relative overflow-hidden`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Avatar
-                        src={authUser?.avatar || "https://images.unsplash.com/photo-1779040622687-42bb00790c67?w=100"}
-                        name={authUser?.displayName || authUser?.username || "You"}
-                        size="xs"
-                      />
-                      <span className="text-[11px] font-semibold text-white/90">
-                        {authUser?.displayName || authUser?.username || "You"}
-                      </span>
-                    </div>
-
-                    <p
-                      className={`text-sm font-bold text-white line-clamp-4 ${
-                        storyFontStyle === "serif"
-                          ? "font-serif"
-                          : storyFontStyle === "mono"
-                          ? "font-mono"
-                          : "font-sans"
-                      } ${
-                        storyTextAlign === "left"
-                          ? "text-left"
-                          : storyTextAlign === "right"
-                          ? "text-right"
-                          : "text-center"
-                      }`}
-                    >
-                      {newStoryText}
-                    </p>
-
-                    <div className="text-[9px] text-white/60 text-right">Just now</div>
-                  </div>
-                </div>
-              )}
+              <StoryCardPreview
+                text={newStoryText}
+                gradientBgClass={(GRADIENT_THEMES.find((t) => t.id === selectedGradient) || GRADIENT_THEMES[0]).bgClass}
+                fontStyle={storyFontStyle}
+                textAlign={storyTextAlign}
+                authorAvatar={authUser?.avatar}
+                authorName={authUser?.displayName || authUser?.username}
+              />
             </div>
           ) : (
             <div className="space-y-3">
