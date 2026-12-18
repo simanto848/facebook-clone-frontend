@@ -12,6 +12,7 @@ import { groupService } from "@/services/groupService";
 import CreateGuildModal, { CreateGuildFormData } from "@/components/features/group/CreateGuildModal";
 import GuildCard from "@/components/features/group/GuildCard";
 import { GroupsCategoryFilterBar } from "@/components/features/group/GroupsCategoryFilterBar";
+import { GroupsResultsHeader } from "@/components/features/group/GroupsResultsHeader";
 import {
   PageHeader,
   Card,
@@ -370,41 +371,18 @@ export default function GroupsPage() {
 
                   return (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between border-b border-[#1f2937] pb-3">
-                        <div className="flex items-center gap-2">
-                          <Compass size={16} className="text-blue-400" />
-                          <span className="text-xs font-bold tracking-wider uppercase text-slate-400">
-                            {activeTab === "joined" ? "Your Joined Guilds" : activeTab === "owned" ? "Guilds Created By You" : "Suggested Communities"}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs text-slate-400">
-                            {filteredAndSortedGuilds.length} results
-                          </span>
-                          <div className="flex items-center bg-[#1e293b] p-0.5 rounded-lg border border-[#334155] text-xs">
-                            <button
-                              type="button"
-                              onClick={() => setSortBy("members")}
-                              className={`px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer ${
-                                sortBy === "members" ? "bg-blue-600 text-white" : "text-slate-400 hover:text-white"
-                              }`}
-                              title="Sort by Popularity / Members"
-                            >
-                              Popular
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setSortBy("az")}
-                              className={`px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer ${
-                                sortBy === "az" ? "bg-blue-600 text-white" : "text-slate-400 hover:text-white"
-                              }`}
-                              title="Sort Alphabetically A-Z"
-                            >
-                              A-Z
-                            </button>
-                          </div>
-                        </div>
-                      </div>
+                      <GroupsResultsHeader
+                        title={
+                          activeTab === "joined"
+                            ? "Your Joined Guilds"
+                            : activeTab === "owned"
+                            ? "Guilds Created By You"
+                            : "Suggested Communities"
+                        }
+                        resultsCount={filteredAndSortedGuilds.length}
+                        sortBy={sortBy}
+                        onSortChange={setSortBy}
+                      />
 
                       {filteredAndSortedGuilds.length === 0 ? (
                         <div className="text-center py-12 px-4 rounded-xl border border-dashed border-[#334155] bg-[#1e293b]/30">
