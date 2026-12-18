@@ -14,6 +14,7 @@ import { ModalFeelingDrawer } from "./ModalFeelingDrawer";
 import { ModalMentionSuggestions } from "./ModalMentionSuggestions";
 import { ModalMediaDropzone } from "./ModalMediaDropzone";
 import { ModalMediaPreviewGrid } from "./ModalMediaPreviewGrid";
+import { ModalHashtagRow } from "./ModalHashtagRow";
 
 const BG_THEMES = [
   { id: "none", label: "Default", class: "bg-[#0f172a] border border-[#374151]" },
@@ -442,39 +443,11 @@ export function CreatePostModal({ isOpen, onClose, initialType = "gallery" }: Cr
         </div>
 
         {/* Quick Hashtag Chips & Draft Indicator */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] text-slate-500 font-medium flex items-center gap-0.5">
-              <Hash size={11} className="text-blue-400" /> Tags:
-            </span>
-            {["#tech", "#community", "#updates", "#lifestyle", "#ideas"].map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => handleAddHashtag(tag)}
-                className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-blue-600 hover:text-white border border-slate-700 transition"
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            {content.length > 0 && (
-              <button
-                type="button"
-                onClick={handleClearDraft}
-                className="text-[10px] text-rose-400 hover:text-rose-300 transition cursor-pointer flex items-center gap-1"
-                title="Clear saved draft"
-              >
-                <Trash2 size={11} />
-                Clear draft
-              </button>
-            )}
-            <span className="text-[10px] text-slate-500 font-mono">
-              {content.length} chars
-            </span>
-          </div>
-        </div>
+        <ModalHashtagRow
+          contentLength={content.length}
+          onAddHashtag={handleAddHashtag}
+          onClearDraft={handleClearDraft}
+        />
 
         {/* Drag & Drop Dropzone */}
         <ModalMediaDropzone
