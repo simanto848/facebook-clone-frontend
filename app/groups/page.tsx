@@ -11,6 +11,7 @@ import Image from "next/image";
 import { groupService } from "@/services/groupService";
 import CreateGuildModal, { CreateGuildFormData } from "@/components/features/group/CreateGuildModal";
 import GuildCard from "@/components/features/group/GuildCard";
+import { GroupsCategoryFilterBar } from "@/components/features/group/GroupsCategoryFilterBar";
 import {
   PageHeader,
   Card,
@@ -328,25 +329,11 @@ export default function GroupsPage() {
                   </div>
 
                   {/* Category Pills */}
-                  <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-                    {["All", ...Array.from(new Set(guilds.map((g) => g.category).filter(Boolean)))].map((cat) => {
-                      const isActive = selectedCategory === cat;
-                      return (
-                        <button
-                          key={cat}
-                          type="button"
-                          onClick={() => setSelectedCategory(cat)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-                            isActive
-                              ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                              : "bg-[#1e293b]/80 text-slate-300 hover:bg-[#334155] hover:text-white border border-[#334155]"
-                          }`}
-                        >
-                          {cat}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <GroupsCategoryFilterBar
+                    categories={["All", ...Array.from(new Set(guilds.map((g) => g.category).filter(Boolean)))]}
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={setSelectedCategory}
+                  />
                 </div>
 
                 {/* Communities Grid */}
