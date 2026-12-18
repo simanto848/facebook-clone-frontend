@@ -10,6 +10,7 @@ import { postService } from "@/services/postService";
 import { mentionService } from "@/services/mentionService";
 import { usePostStore } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
+import { ModalFeelingDrawer } from "./ModalFeelingDrawer";
 
 const BG_THEMES = [
   { id: "none", label: "Default", class: "bg-[#0f172a] border border-[#374151]" },
@@ -406,47 +407,14 @@ export function CreatePostModal({ isOpen, onClose, initialType = "gallery" }: Cr
 
         {/* Feeling / Activity Drawer */}
         {showFeelingPicker && (
-          <div className="p-3 rounded-xl border border-slate-700 bg-slate-900/90 shadow-xl space-y-2 animate-in fade-in duration-150">
-            <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-              <span>How are you feeling right now?</span>
-              <button
-                type="button"
-                onClick={() => setShowFeelingPicker(false)}
-                className="text-slate-400 hover:text-white"
-              >
-                <X size={12} />
-              </button>
-            </div>
-            <div className="grid grid-cols-4 gap-1.5">
-              {[
-                { emoji: "😊", label: "Happy" },
-                { emoji: "🔥", label: "Motivated" },
-                { emoji: "💻", label: "Coding" },
-                { emoji: "🚀", label: "Launching" },
-                { emoji: "🎉", label: "Celebrating" },
-                { emoji: "☕", label: "Caffeinated" },
-                { emoji: "📚", label: "Learning" },
-                { emoji: "🎧", label: "Listening" },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => {
-                    setFeeling(item);
-                    setShowFeelingPicker(false);
-                  }}
-                  className={`flex items-center gap-1.5 p-1.5 rounded-lg border transition text-left cursor-pointer ${
-                    feeling?.label === item.label
-                      ? "bg-amber-500/20 border-amber-400/50 text-amber-300 font-bold"
-                      : "bg-slate-800/80 border-slate-700/60 hover:bg-slate-800 text-slate-200"
-                  }`}
-                >
-                  <span className="text-sm">{item.emoji}</span>
-                  <span className="text-[10px] truncate">{item.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+          <ModalFeelingDrawer
+            selectedFeeling={feeling}
+            onSelect={(item) => {
+              setFeeling(item);
+              setShowFeelingPicker(false);
+            }}
+            onClose={() => setShowFeelingPicker(false)}
+          />
         )}
 
         {/* Content Textarea with Mention Autocomplete */}
