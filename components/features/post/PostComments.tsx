@@ -8,6 +8,7 @@ import { reactionService } from "@/services/reactionService";
 import { mentionService } from "@/services/mentionService";
 import CommentItem from "./CommentItem";
 import { CommentMentionSuggestions } from "./CommentMentionSuggestions";
+import { PostCommentsSearchBar } from "./PostCommentsSearchBar";
 
 interface Props {
   postId: string;
@@ -391,24 +392,10 @@ export default function PostComments({ postId, comments }: Props) {
 
       {/* Optional Search Filter Bar */}
       {showSearch && (
-        <div className="mb-3 relative flex items-center">
-          <input
-            type="text"
-            placeholder="Filter comments by user or keyword..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full text-xs bg-[#0f172a] border border-[#1f2937] rounded-lg px-3 py-1.5 pr-7 text-white outline-none focus:border-blue-500"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute right-2 text-slate-400 hover:text-white"
-            >
-              <X size={12} />
-            </button>
-          )}
-        </div>
+        <PostCommentsSearchBar
+          query={searchQuery}
+          onQueryChange={setSearchQuery}
+        />
       )}
 
       {/* Comment Form */}
