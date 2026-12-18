@@ -13,6 +13,7 @@ import { useAuthStore } from "@/store/authStore";
 import { ModalFeelingDrawer } from "./ModalFeelingDrawer";
 import { ModalMentionSuggestions } from "./ModalMentionSuggestions";
 import { ModalMediaDropzone } from "./ModalMediaDropzone";
+import { ModalMediaPreviewGrid } from "./ModalMediaPreviewGrid";
 
 const BG_THEMES = [
   { id: "none", label: "Default", class: "bg-[#0f172a] border border-[#374151]" },
@@ -484,34 +485,7 @@ export function CreatePostModal({ isOpen, onClose, initialType = "gallery" }: Cr
         />
 
         {/* Media Thumbnail Gallery Preview */}
-        {previews.length > 0 && (
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-semibold text-slate-400">Media Preview ({previews.length})</p>
-            <div className="grid grid-cols-3 gap-2.5 max-h-48 overflow-y-auto pr-1 custom-scrollbar">
-              {previews.map((item) => (
-                <div key={item.id} className="relative group rounded-xl overflow-hidden border border-[#374151] bg-slate-900 aspect-square">
-                  {item.type === "video" ? (
-                    <video src={item.previewUrl} className="h-full w-full object-cover" />
-                  ) : (
-                    <Image src={item.previewUrl} fill sizes="100px" className="object-cover" alt="Upload preview" />
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveMedia(item.id)}
-                    className="absolute top-1 right-1 h-6 w-6 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-red-600 transition"
-                  >
-                    <X size={14} />
-                  </button>
-
-                  <div className="absolute bottom-1 left-1 bg-black/60 px-1.5 py-0.5 rounded text-[9px] text-slate-300 font-mono">
-                    {item.compressedFile ? `${(item.compressedFile.size / 1024).toFixed(0)}KB` : ""}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <ModalMediaPreviewGrid previews={previews} onRemove={handleRemoveMedia} />
 
         {/* Action Buttons */}
         <div className="flex justify-end gap-2 pt-2 border-t border-[#1f2937]">
