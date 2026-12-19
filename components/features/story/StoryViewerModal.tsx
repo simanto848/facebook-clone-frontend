@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Heart, Eye, Trash2, Play, Pause, Volume2, VolumeX, Send, Share2, Download, Maximize2, Minimize2 } from "lucide-react";
+import { Heart, Eye, Trash2, Play, Pause, Volume2, VolumeX, Send, Share2, Download, Maximize2, Minimize2 } from "lucide-react";
 import { Dialog, Avatar, Button, Badge } from "@/components/ui";
 import { messageService } from "@/services/messageService";
+import { StoryViewerNavButtons } from "./StoryViewerNavButtons";
 
 export interface StoryItem {
   id: string;
@@ -297,27 +298,11 @@ export function StoryViewerModal({
         </div>
 
         {/* Navigation Buttons */}
-        {currentIndex > 0 && (
-          <button
-            onClick={() => onNavigate(currentIndex - 1)}
-            onMouseDown={(e) => e.stopPropagation()}
-            onTouchStart={(e) => e.stopPropagation()}
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-black/50 hover:bg-black/80 flex items-center justify-center text-white transition cursor-pointer"
-          >
-            <ChevronLeft size={20} />
-          </button>
-        )}
-
-        {currentIndex < stories.length - 1 && (
-          <button
-            onClick={() => onNavigate(currentIndex + 1)}
-            onMouseDown={(e) => e.stopPropagation()}
-            onTouchStart={(e) => e.stopPropagation()}
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-black/50 hover:bg-black/80 flex items-center justify-center text-white transition cursor-pointer"
-          >
-            <ChevronRight size={20} />
-          </button>
-        )}
+        <StoryViewerNavButtons
+          currentIndex={currentIndex}
+          totalStories={stories.length}
+          onNavigate={onNavigate}
+        />
 
         {/* Media Content */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
