@@ -6,6 +6,7 @@ import { Heart, Eye, Trash2, Play, Pause, Volume2, VolumeX, Send, Share2, Downlo
 import { Dialog, Avatar, Button, Badge } from "@/components/ui";
 import { messageService } from "@/services/messageService";
 import { StoryViewerNavButtons } from "./StoryViewerNavButtons";
+import { StoryViewerMedia } from "./StoryViewerMedia";
 
 export interface StoryItem {
   id: string;
@@ -305,32 +306,12 @@ export function StoryViewerModal({
         />
 
         {/* Media Content */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          {currentStory.type === "text" ? (
-            <div className="h-full w-full bg-linear-to-br from-indigo-900 via-purple-900 to-slate-900 flex items-center justify-center p-8 text-center">
-              <p className="text-xl font-bold text-white drop-shadow-md leading-relaxed">
-                {currentStory.content}
-              </p>
-            </div>
-          ) : currentStory.type === "video" ? (
-            <video
-              src={currentStory.content}
-              autoPlay
-              muted={isMuted}
-              loop
-              playsInline
-              className={`h-full w-full ${fitMode === "contain" ? "object-contain" : "object-cover"}`}
-            />
-          ) : (
-            <Image
-              src={currentStory.content}
-              alt="Story"
-              fill
-              sizes="(max-width: 768px) 100vw, 600px"
-              className={fitMode === "contain" ? "object-contain" : "object-cover"}
-            />
-          )}
-        </div>
+        <StoryViewerMedia
+          type={currentStory.type}
+          content={currentStory.content}
+          isMuted={isMuted}
+          fitMode={fitMode}
+        />
 
         {/* Floating animated reactions */}
         {floatingReactions.map((r) => (
