@@ -9,6 +9,7 @@ import { useChatStore } from "@/store/chatStore";
 import { RightSidebarFriendSearch } from "./RightSidebarFriendSearch";
 import { RightSidebarFriendList, type FriendItem } from "./RightSidebarFriendList";
 import { RightSidebarFriendsCollapsed } from "./RightSidebarFriendsCollapsed";
+import { RightSidebarEventsCard } from "./RightSidebarEventsCard";
 
 const UPCOMING_EVENTS = [
   { id: "e1", title: "React 19 & Next.js Meetup", date: "Tomorrow, 6:00 PM", location: "Online Live", attendees: 48 },
@@ -209,59 +210,11 @@ const RightSidebar = () => {
       </div>
 
       {/* Upcoming Events Card */}
-      <div className="mt-6 rounded-2xl border border-[#232d42] bg-linear-to-br from-[#141625] to-[#111827] p-5 shadow-lg shadow-black/20">
-        <div className="flex items-center justify-between text-[#8ea2d5]">
-          <button
-            type="button"
-            onClick={() => setIsEventsCollapsed((prev) => !prev)}
-            className="flex items-center gap-2 text-purple-300 hover:text-white transition cursor-pointer"
-          >
-            <Calendar size={14} className="text-purple-400" />
-            <h2 className="text-xs font-bold uppercase tracking-wider">
-              Upcoming Events
-            </h2>
-            {isEventsCollapsed ? <ChevronDown size={14} className="text-slate-400" /> : <ChevronUp size={14} className="text-slate-400" />}
-          </button>
-          <Link href="/events" className="text-[11px] text-blue-400 hover:text-blue-300 font-semibold transition">
-            See All
-          </Link>
-        </div>
-
-        {!isEventsCollapsed ? (
-          <>
-            <div className="my-3 h-px bg-[#232d42]" />
-
-            <div className="space-y-2.5">
-              {UPCOMING_EVENTS.map((event) => (
-                <Link
-                  key={event.id}
-                  href="/events"
-                  className="block p-2.5 rounded-xl bg-[#0f172a]/60 hover:bg-[#1f2937]/70 border border-[#1f2937]/80 transition group"
-                >
-                  <h3 className="text-xs font-bold text-slate-200 group-hover:text-white truncate transition">
-                    {event.title}
-                  </h3>
-                  <p className="text-[10px] text-purple-400 font-medium mt-1">
-                    {event.date}
-                  </p>
-                  <div className="flex items-center justify-between text-[10px] text-slate-500 mt-1">
-                    <span className="truncate">{event.location}</span>
-                    <span className="shrink-0">{event.attendees} going</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </>
-        ) : (
-          <div
-            onClick={() => setIsEventsCollapsed(false)}
-            className="mt-2.5 flex items-center justify-between text-xs text-slate-400 cursor-pointer hover:text-white transition"
-          >
-            <span className="text-[11px] text-slate-500">{UPCOMING_EVENTS.length} events scheduled</span>
-            <span className="text-[10px] text-purple-400 font-semibold">Expand</span>
-          </div>
-        )}
-      </div>
+      <RightSidebarEventsCard
+        events={UPCOMING_EVENTS}
+        isCollapsed={isEventsCollapsed}
+        onToggleCollapse={() => setIsEventsCollapsed((prev) => !prev)}
+      />
 
       {/* Active Friends Card */}
       <div className="mt-6 rounded-2xl border border-[#232d42] bg-linear-to-br from-[#141625] to-[#111827] p-5 shadow-lg shadow-black/20">
