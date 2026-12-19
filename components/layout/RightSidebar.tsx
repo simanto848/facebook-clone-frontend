@@ -6,6 +6,7 @@ import { hashtagService } from "@/services/hashtagService";
 import { friendshipService } from "@/services/friendshipService";
 import { activeStatusService } from "@/services/activeStatusService";
 import { useChatStore } from "@/store/chatStore";
+import { RightSidebarFriendSearch } from "./RightSidebarFriendSearch";
 
 const UPCOMING_EVENTS = [
   { id: "e1", title: "React 19 & Next.js Meetup", date: "Tomorrow, 6:00 PM", location: "Online Live", attendees: 48 },
@@ -318,43 +319,12 @@ const RightSidebar = () => {
           </div>
         ) : (
           <>
-            {/* Search Friends Input */}
-        <div className="mt-3 relative">
-          <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            placeholder="Search friends..."
-            value={searchFriendQuery}
-            onChange={(e) => setSearchFriendQuery(e.target.value)}
-            className="w-full bg-[#111827] border border-[#232d42] rounded-xl pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
-          />
-          {searchFriendQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchFriendQuery("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-              title="Clear search query"
-            >
-              <X size={12} />
-            </button>
-          )}
-        </div>
-
-        {/* Clear Search and Match Count Bar */}
-        {searchFriendQuery.trim() && (
-          <div className="flex items-center justify-between text-[11px] pt-1.5 px-0.5 text-slate-400">
-            <span>
-              Found <strong className="text-blue-400">{filteredFriends.length}</strong> {filteredFriends.length === 1 ? "contact" : "contacts"}
-            </span>
-            <button
-              type="button"
-              onClick={() => setSearchFriendQuery("")}
-              className="text-blue-400 hover:text-blue-300 hover:underline font-medium text-[11px] transition cursor-pointer"
-            >
-              Clear search
-            </button>
-          </div>
-        )}
+            {/* Search Friends Input & Match Count Bar */}
+            <RightSidebarFriendSearch
+              query={searchFriendQuery}
+              onQueryChange={setSearchFriendQuery}
+              matchCount={filteredFriends.length}
+            />
 
         <div className="my-3 h-px bg-[#232d42]" />
 
