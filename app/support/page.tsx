@@ -39,6 +39,7 @@ import SupportFaqCard from "@/components/features/support/SupportFaqCard";
 import SupportTicketForm, { SupportTicketFormData } from "@/components/features/support/SupportTicketForm";
 import SupportTabsNav from "@/components/features/support/SupportTabsNav";
 import SupportTicketsTrackerHeader from "@/components/features/support/SupportTicketsTrackerHeader";
+import SupportTicketFilterPills from "@/components/features/support/SupportTicketFilterPills";
 
 interface SupportTicket {
   id: string;
@@ -280,33 +281,16 @@ export default function HelpSupportPage() {
             />
 
             {/* Status Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {[
-                { id: "all", label: "All Tickets", count: tickets.length },
-                { id: "open", label: "Open", count: tickets.filter((t) => t.status === "open").length },
-                { id: "in_review", label: "In Review", count: tickets.filter((t) => t.status === "in_review").length },
-                { id: "resolved", label: "Resolved", count: tickets.filter((t) => t.status === "resolved").length },
-              ].map((pill) => (
-                <button
-                  key={pill.id}
-                  onClick={() => setTicketStatusFilter(pill.id as any)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer ${
-                    ticketStatusFilter === pill.id
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "bg-[#111827] text-slate-400 hover:text-white border border-[#1f2937]"
-                  }`}
-                >
-                  <span>{pill.label}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      ticketStatusFilter === pill.id ? "bg-white/20 text-white" : "bg-slate-800 text-slate-400"
-                    }`}
-                  >
-                    {pill.count}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <SupportTicketFilterPills
+              activeFilter={ticketStatusFilter}
+              onSelectFilter={setTicketStatusFilter}
+              counts={{
+                all: tickets.length,
+                open: tickets.filter((t) => t.status === "open").length,
+                in_review: tickets.filter((t) => t.status === "in_review").length,
+                resolved: tickets.filter((t) => t.status === "resolved").length,
+              }}
+            />
 
             {/* Ticket Cards List */}
             {tickets.filter((t) => ticketStatusFilter === "all" || t.status === ticketStatusFilter).length === 0 ? (
