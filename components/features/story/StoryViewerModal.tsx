@@ -7,6 +7,7 @@ import { Dialog, Avatar, Button, Badge } from "@/components/ui";
 import { messageService } from "@/services/messageService";
 import { StoryViewerNavButtons } from "./StoryViewerNavButtons";
 import { StoryViewerMedia } from "./StoryViewerMedia";
+import { StoryViewerReactionsBar } from "./StoryViewerReactionsBar";
 
 export interface StoryItem {
   id: string;
@@ -335,38 +336,15 @@ export function StoryViewerModal({
           onMouseDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
         >
-          {/* Quick Reaction Emoji Bar */}
-          <div className="flex items-center justify-center gap-2">
-            {["❤️", "🔥", "😂", "😮", "😢", "👏"].map((emoji) => (
-              <button
-                key={emoji}
-                type="button"
-                onClick={(e) => handleQuickReaction(emoji, e)}
-                className="text-lg p-1.5 rounded-full bg-black/40 hover:bg-white/25 hover:scale-125 active:scale-95 transition-all cursor-pointer shadow-md"
-                title={`React with ${emoji}`}
-              >
-                {emoji}
-              </button>
-            ))}
-          </div>
-
-          {/* Quick Reply Preset Pills */}
-          <div className="flex items-center justify-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar">
-            {["🔥 Fire!", "🙌 Love this!", "👏 Great shot!", "😂 So funny!"].map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setReactionToast(`Sent "${preset}" to ${currentStory.author.name}`);
-                  setTimeout(() => setReactionToast(null), 2200);
-                }}
-                className="px-2.5 py-0.5 text-[11px] font-medium text-white/90 bg-white/10 hover:bg-white/20 border border-white/15 rounded-full transition-all shrink-0 cursor-pointer active:scale-95"
-              >
-                {preset}
-              </button>
-            ))}
-          </div>
+          {/* Quick Reaction Emoji Bar & Preset Pills */}
+          <StoryViewerReactionsBar
+            onQuickReaction={handleQuickReaction}
+            onQuickPreset={(preset, e) => {
+              e.stopPropagation();
+              setReactionToast(`Sent "${preset}" to ${currentStory.author.name}`);
+              setTimeout(() => setReactionToast(null), 2200);
+            }}
+          />
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs text-slate-300">
