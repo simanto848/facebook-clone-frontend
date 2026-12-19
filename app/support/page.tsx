@@ -38,6 +38,7 @@ import SupportResourcesGrid from "@/components/features/support/SupportResources
 import SupportFaqCard from "@/components/features/support/SupportFaqCard";
 import SupportTicketForm, { SupportTicketFormData } from "@/components/features/support/SupportTicketForm";
 import SupportTabsNav from "@/components/features/support/SupportTabsNav";
+import SupportTicketsTrackerHeader from "@/components/features/support/SupportTicketsTrackerHeader";
 
 interface SupportTicket {
   id: string;
@@ -273,27 +274,10 @@ export default function HelpSupportPage() {
         {activeSupportTab === "tickets" ? (
           /* Live Ticket Priority and Status Tracker */
           <div className="space-y-6 animate-in fade-in">
-            {/* Tracker Header & Filter Chips */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#111827] border border-[#1f2937]">
-              <div className="space-y-1">
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <MessageSquare size={16} className="text-blue-400" />
-                  Live Support Tickets & Incident Status
-                </h3>
-                <p className="text-xs text-slate-400">
-                  Track your submitted inquiries, ticket response priorities, and engineering status.
-                </p>
-              </div>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => setActiveSupportTab("knowledgebase")}
-                leftIcon={<Send size={13} />}
-                className="shrink-0 text-xs"
-              >
-                New Request
-              </Button>
-            </div>
+            {/* Tracker Header */}
+            <SupportTicketsTrackerHeader
+              onNewRequest={() => setActiveSupportTab("knowledgebase")}
+            />
 
             {/* Status Filter Pills */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
