@@ -10,6 +10,7 @@ import { RightSidebarFriendSearch } from "./RightSidebarFriendSearch";
 import { RightSidebarFriendList, type FriendItem } from "./RightSidebarFriendList";
 import { RightSidebarFriendsCollapsed } from "./RightSidebarFriendsCollapsed";
 import { RightSidebarEventsCard } from "./RightSidebarEventsCard";
+import { RightSidebarTrendsList } from "./RightSidebarTrendsList";
 
 const UPCOMING_EVENTS = [
   { id: "e1", title: "React 19 & Next.js Meetup", date: "Tomorrow, 6:00 PM", location: "Online Live", attendees: 48 },
@@ -185,28 +186,7 @@ const RightSidebar = () => {
 
         <div className="my-4 h-px bg-[#232d42]" />
 
-        <div className="space-y-4">
-          {trends.map((trend) => {
-            const cleanTag = trend.title.replace(/^#/, "");
-            return (
-              <Link
-                key={trend.title}
-                href={`/hashtag/${encodeURIComponent(cleanTag)}`}
-                className="block group cursor-pointer transition hover:translate-x-0.5"
-              >
-                <p className="text-xs font-semibold text-slate-500 group-hover:text-blue-400 transition">
-                  {trend.category}
-                </p>
-
-                <h3 className="mt-0.5 text-sm font-bold text-slate-200 group-hover:text-white transition">
-                  {trend.title}
-                </h3>
-
-                <span className="text-xs text-slate-500">{trend.posts}</span>
-              </Link>
-            );
-          })}
-        </div>
+        <RightSidebarTrendsList trends={trends} />
       </div>
 
       {/* Upcoming Events Card */}
