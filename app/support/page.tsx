@@ -37,6 +37,7 @@ import SupportTicketCard from "@/components/features/support/SupportTicketCard";
 import SupportResourcesGrid from "@/components/features/support/SupportResourcesGrid";
 import SupportFaqCard from "@/components/features/support/SupportFaqCard";
 import SupportTicketForm, { SupportTicketFormData } from "@/components/features/support/SupportTicketForm";
+import SupportTabsNav from "@/components/features/support/SupportTabsNav";
 
 interface SupportTicket {
   id: string;
@@ -263,33 +264,11 @@ export default function HelpSupportPage() {
         </PageHeader>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-[#1f2937] pb-3">
-          <button
-            onClick={() => setActiveSupportTab("knowledgebase")}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
-              activeSupportTab === "knowledgebase"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                : "bg-[#111827] text-slate-400 hover:text-white border border-[#1f2937]"
-            }`}
-          >
-            <BookOpen size={14} />
-            <span>Help Center & FAQ</span>
-          </button>
-          <button
-            onClick={() => setActiveSupportTab("tickets")}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
-              activeSupportTab === "tickets"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                : "bg-[#111827] text-slate-400 hover:text-white border border-[#1f2937]"
-            }`}
-          >
-            <MessageSquare size={14} />
-            <span>My Support Tickets</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-bold">
-              {tickets.filter((t) => t.status !== "resolved").length} Active
-            </span>
-          </button>
-        </div>
+        <SupportTabsNav
+          activeTab={activeSupportTab}
+          onTabChange={setActiveSupportTab}
+          activeTicketsCount={tickets.filter((t) => t.status !== "resolved").length}
+        />
 
         {activeSupportTab === "tickets" ? (
           /* Live Ticket Priority and Status Tracker */
