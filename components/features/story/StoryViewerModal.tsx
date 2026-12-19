@@ -8,6 +8,7 @@ import { messageService } from "@/services/messageService";
 import { StoryViewerNavButtons } from "./StoryViewerNavButtons";
 import { StoryViewerMedia } from "./StoryViewerMedia";
 import { StoryViewerReactionsBar } from "./StoryViewerReactionsBar";
+import { StoryViewerReplyForm } from "./StoryViewerReplyForm";
 
 export interface StoryItem {
   id: string;
@@ -363,31 +364,16 @@ export function StoryViewerModal({
           </div>
 
           {/* Quick Reply Form */}
-          <form
+          <StoryViewerReplyForm
+            authorName={currentStory.author.name}
+            replyText={replyText}
+            onReplyTextChange={setReplyText}
+            onFocus={() => setIsPaused(true)}
+            onBlur={() => {
+              if (!replyText.trim()) setIsPaused(false);
+            }}
             onSubmit={handleSendReply}
-            className="flex items-center gap-2 pt-1"
-          >
-            <input
-              type="text"
-              placeholder={`Reply to ${currentStory.author.name}...`}
-              value={replyText}
-              onFocus={() => setIsPaused(true)}
-              onBlur={() => {
-                if (!replyText.trim()) setIsPaused(false);
-              }}
-              onChange={(e) => setReplyText(e.target.value)}
-              className="flex-1 rounded-full bg-white/15 border border-white/20 px-3.5 py-1.5 text-xs text-white placeholder-white/60 outline-none focus:border-blue-400 focus:bg-white/20 transition"
-            />
-            {replyText.trim() && (
-              <button
-                type="submit"
-                className="h-7 w-7 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center text-white transition shrink-0 cursor-pointer shadow-md"
-                title="Send reply"
-              >
-                <Send size={12} />
-              </button>
-            )}
-          </form>
+          />
         </div>
       </div>
     </Dialog>
