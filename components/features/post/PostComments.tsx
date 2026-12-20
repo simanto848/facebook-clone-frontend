@@ -11,6 +11,7 @@ import { CommentMentionSuggestions } from "./CommentMentionSuggestions";
 import { PostCommentsSearchBar } from "./PostCommentsSearchBar";
 import { PostCommentsToolbar } from "./PostCommentsToolbar";
 import { PostCommentsList } from "./PostCommentsList";
+import { PostCommentsForm } from "./PostCommentsForm";
 
 interface Props {
   postId: string;
@@ -360,40 +361,16 @@ export default function PostComments({ postId, comments }: Props) {
       )}
 
       {/* Comment Form */}
-      <form onSubmit={handleSubmit} className="flex gap-3">
-        <div className="relative h-9 w-9 overflow-hidden rounded-full shrink-0 border border-[#1f2937] bg-slate-800">
-          <Image
-            src={user?.avatar || "https://images.unsplash.com/photo-1779040622687-42bb00790c67?w=100"}
-            alt={user?.displayName || user?.username || "You"}
-            fill
-            sizes="36px"
-            className="object-cover"
-          />
-        </div>
-
-        <div className="relative flex-1">
-          {mentionQuery !== null && mentionSuggestions.length > 0 && (
-            <CommentMentionSuggestions
-              suggestions={mentionSuggestions}
-              onSelect={handleSelectMention}
-            />
-          )}
-
-          <input
-            type="text"
-            placeholder="Write a comment... (Type @ to mention)"
-            value={commentText}
-            onChange={handleTextChange}
-            className="w-full rounded-full border border-[#1f2937] bg-[#0f172a] px-4 py-2 pr-10 text-xs text-white outline-none placeholder:text-slate-400 focus:border-blue-500 transition"
-          />
-          <button
-            type="submit"
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-500 transition"
-          >
-            <Send size={14} />
-          </button>
-        </div>
-      </form>
+      <PostCommentsForm
+        userAvatar={user?.avatar || "https://images.unsplash.com/photo-1779040622687-42bb00790c67?w=100"}
+        userAlt={user?.displayName || user?.username || "You"}
+        commentText={commentText}
+        mentionQuery={mentionQuery}
+        mentionSuggestions={mentionSuggestions}
+        onTextChange={handleTextChange}
+        onSelectMention={handleSelectMention}
+        onSubmit={handleSubmit}
+      />
 
       {/* Comments List */}
       <PostCommentsList
