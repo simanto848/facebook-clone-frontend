@@ -15,6 +15,7 @@ import { GroupsCategoryFilterBar } from "@/components/features/group/GroupsCateg
 import { GroupsResultsHeader } from "@/components/features/group/GroupsResultsHeader";
 import { GroupsSearchInput } from "@/components/features/group/GroupsSearchInput";
 import { GroupsEmptyState } from "@/components/features/group/GroupsEmptyState";
+import { GuildDetailBanner, type Guild } from "@/components/features/group/GuildDetailBanner";
 import {
   PageHeader,
   Card,
@@ -27,16 +28,6 @@ import {
   Avatar,
   Tabs,
 } from "@/components/ui";
-
-interface Guild {
-  id: string;
-  name: string;
-  avatar: string;
-  cover: string;
-  members: string;
-  category: string;
-  description: string;
-}
 
 const initialGuilds: Guild[] = [
   {
@@ -245,39 +236,12 @@ export default function GroupsPage() {
               /* INDIVIDUAL GUILD VIEW */
               <div className="space-y-6">
                 {/* Cover Banner */}
-                <div className="relative h-48 rounded-2xl overflow-hidden border border-[#1f2937] shadow-xl">
-                  <Image src={selectedGuild.cover} fill sizes="100vw" className="object-cover" alt={selectedGuild.name} />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
-                  <div className="absolute top-4 left-4 z-10">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      leftIcon={<ArrowLeft size={14} />}
-                      onClick={() => setSelectedGuild(null)}
-                    >
-                      Back to Browse
-                    </Button>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-                    <div className="flex items-center gap-3">
-                      <Avatar src={selectedGuild.avatar} name={selectedGuild.name} size="xl" />
-                      <div>
-                        <h2 className="text-xl font-bold text-white leading-tight">{selectedGuild.name}</h2>
-                        <div className="flex items-center gap-2 mt-1">
-                          <Badge variant="primary" size="sm">{selectedGuild.members} members</Badge>
-                          <Badge variant="outline" size="sm">{selectedGuild.category}</Badge>
-                        </div>
-                      </div>
-                    </div>
-                    <Button
-                      variant={joinedGuilds[selectedGuild.id] ? "secondary" : "primary"}
-                      size="sm"
-                      onClick={() => toggleJoin(selectedGuild.id)}
-                    >
-                      {joinedGuilds[selectedGuild.id] ? "Joined" : "Join Guild"}
-                    </Button>
-                  </div>
-                </div>
+                <GuildDetailBanner
+                  guild={selectedGuild}
+                  isJoined={Boolean(joinedGuilds[selectedGuild.id])}
+                  onBack={() => setSelectedGuild(null)}
+                  onToggleJoin={toggleJoin}
+                />
 
                 {/* About and Feed split */}
                 <div className="space-y-4">
