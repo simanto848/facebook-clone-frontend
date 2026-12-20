@@ -13,6 +13,7 @@ import CreateGuildModal, { CreateGuildFormData } from "@/components/features/gro
 import GuildCard from "@/components/features/group/GuildCard";
 import { GroupsCategoryFilterBar } from "@/components/features/group/GroupsCategoryFilterBar";
 import { GroupsResultsHeader } from "@/components/features/group/GroupsResultsHeader";
+import { GroupsSearchInput } from "@/components/features/group/GroupsSearchInput";
 import {
   PageHeader,
   Card,
@@ -309,25 +310,10 @@ export default function GroupsPage() {
 
                 {/* Search and Category Filter Bar */}
                 <div className="space-y-3">
-                  <div className="relative">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-                    <input
-                      type="text"
-                      placeholder="Search guilds by name, category, or description..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full bg-[#1e293b]/70 border border-[#334155] rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition"
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setSearchQuery("")}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                      >
-                        <X size={15} />
-                      </button>
-                    )}
-                  </div>
+                  <GroupsSearchInput
+                    value={searchQuery}
+                    onChange={setSearchQuery}
+                  />
 
                   {/* Category Pills */}
                   <GroupsCategoryFilterBar
