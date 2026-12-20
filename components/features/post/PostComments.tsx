@@ -10,6 +10,7 @@ import CommentItem from "./CommentItem";
 import { CommentMentionSuggestions } from "./CommentMentionSuggestions";
 import { PostCommentsSearchBar } from "./PostCommentsSearchBar";
 import { PostCommentsToolbar } from "./PostCommentsToolbar";
+import { PostCommentsList } from "./PostCommentsList";
 
 interface Props {
   postId: string;
@@ -395,27 +396,15 @@ export default function PostComments({ postId, comments }: Props) {
       </form>
 
       {/* Comments List */}
-      <div className="mt-4 space-y-4 max-h-[350px] overflow-y-auto pr-1 custom-scrollbar">
-        {loading ? (
-          <div className="py-4 flex justify-center text-slate-500 items-center gap-2">
-            <Loader2 size={16} className="animate-spin text-blue-500" />
-            <span className="text-xs">Loading comments...</span>
-          </div>
-        ) : commentList.length === 0 ? (
-          <p className="text-center text-xs text-slate-500 py-3">No comments yet. Start the conversation!</p>
-        ) : (
-          sortedComments.map((comment) => (
-            <CommentItem
-              key={comment.id}
-              comment={comment}
-              onLike={handleLike}
-              onReply={handleReply}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-            />
-          ))
-        )}
-      </div>
+      <PostCommentsList
+        loading={loading}
+        totalCount={commentList.length}
+        comments={sortedComments}
+        onLike={handleLike}
+        onReply={handleReply}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
     </div>
   );
 }
