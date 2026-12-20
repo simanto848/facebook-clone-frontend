@@ -16,6 +16,7 @@ import { GroupsResultsHeader } from "@/components/features/group/GroupsResultsHe
 import { GroupsSearchInput } from "@/components/features/group/GroupsSearchInput";
 import { GroupsEmptyState } from "@/components/features/group/GroupsEmptyState";
 import { GuildDetailBanner, type Guild } from "@/components/features/group/GuildDetailBanner";
+import { GuildDetailContent } from "@/components/features/group/GuildDetailContent";
 import {
   PageHeader,
   Card,
@@ -244,20 +245,10 @@ export default function GroupsPage() {
                 />
 
                 {/* About and Feed split */}
-                <div className="space-y-4">
-                  <Card>
-                    <CardContent className="space-y-1">
-                      <span className="font-bold text-white block text-sm">About Guild</span>
-                      <p className="text-xs text-slate-300 leading-relaxed">{selectedGuild.description}</p>
-                    </CardContent>
-                  </Card>
-
-                  <div className="space-y-6">
-                    {getGuildPosts(selectedGuild.name).map((post) => (
-                      <PostCard key={post.id} post={post} />
-                    ))}
-                  </div>
-                </div>
+                <GuildDetailContent
+                  description={selectedGuild.description}
+                  posts={getGuildPosts(selectedGuild.name)}
+                />
               </div>
             ) : (
               /* BROWSE GUILDS GRID */
