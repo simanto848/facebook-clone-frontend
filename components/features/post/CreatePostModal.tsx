@@ -16,6 +16,7 @@ import { ModalMediaDropzone } from "./ModalMediaDropzone";
 import { ModalMediaPreviewGrid } from "./ModalMediaPreviewGrid";
 import { ModalHashtagRow } from "./ModalHashtagRow";
 import { ModalScheduleDrawer } from "./ModalScheduleDrawer";
+import { ModalBgThemePicker } from "./ModalBgThemePicker";
 
 const BG_THEMES = [
   { id: "none", label: "Default", class: "bg-[#0f172a] border border-[#374151]" },
@@ -332,33 +333,12 @@ export function CreatePostModal({ isOpen, onClose, initialType = "gallery" }: Cr
 
         {/* Background Theme Swatches */}
         {showBgPicker && (
-          <div className="p-2.5 rounded-xl border border-slate-700 bg-slate-900/90 shadow-xl space-y-1.5 animate-in fade-in duration-150">
-            <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-              <span>Select post background theme</span>
-              <button
-                type="button"
-                onClick={() => setShowBgPicker(false)}
-                className="text-slate-400 hover:text-white"
-              >
-                <X size={12} />
-              </button>
-            </div>
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {BG_THEMES.map((theme) => (
-                <button
-                  key={theme.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedBg(theme.id);
-                  }}
-                  className={`w-8 h-8 rounded-lg ${theme.class} shrink-0 transition-transform cursor-pointer ${
-                    selectedBg === theme.id ? "scale-110 ring-2 ring-white ring-offset-2 ring-offset-slate-950" : "opacity-80 hover:opacity-100"
-                  }`}
-                  title={theme.label}
-                />
-              ))}
-            </div>
-          </div>
+          <ModalBgThemePicker
+            themes={BG_THEMES}
+            selectedBg={selectedBg}
+            onSelectBg={setSelectedBg}
+            onClose={() => setShowBgPicker(false)}
+          />
         )}
 
         {/* Feeling / Activity Drawer */}
