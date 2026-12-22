@@ -40,6 +40,7 @@ import { EventTopActionBar } from "@/components/features/events/EventTopActionBa
 import { EventMetaHighlights } from "@/components/features/events/EventMetaHighlights";
 import { EventRsvpActionBar } from "@/components/features/events/EventRsvpActionBar";
 import { EventAboutCard } from "@/components/features/events/EventAboutCard";
+import { EventRsvpToast } from "@/components/features/events/EventRsvpToast";
 import {
   Button,
   Badge,
@@ -594,21 +595,11 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
             ) : (
               <div className="space-y-6">
                 {rsvpToast && (
-                  <div
-                    className={`flex items-center justify-between p-3.5 rounded-xl border animate-in fade-in slide-in-from-top-2 duration-200 ${
-                      rsvpToast.type === "success"
-                        ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
-                        : "bg-blue-500/10 border-blue-500/30 text-blue-300"
-                    }`}
-                  >
-                    <span className="text-xs font-semibold">{rsvpToast.message}</span>
-                    <button
-                      onClick={() => setRsvpToast(null)}
-                      className="text-xs text-slate-400 hover:text-white p-1"
-                    >
-                      Dismiss
-                    </button>
-                  </div>
+                  <EventRsvpToast
+                    message={rsvpToast.message}
+                    type={rsvpToast.type}
+                    onDismiss={() => setRsvpToast(null)}
+                  />
                 )}
 
                 {/* Cover Banner Card */}
