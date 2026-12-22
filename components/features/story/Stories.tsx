@@ -10,6 +10,7 @@ import { StoryViewerModal } from "./StoryViewerModal";
 import { StoryCardPreview } from "./StoryCardPreview";
 import { StoryMediaUrlForm } from "./StoryMediaUrlForm";
 import { StoryUploadProgress } from "./StoryUploadProgress";
+import { DeleteStoryDialog } from "./DeleteStoryDialog";
 import { Dialog, Button, Input, Select, Avatar } from "@/components/ui";
 
 const GRADIENT_THEMES = [
@@ -281,40 +282,18 @@ export default function Stories() {
       )}
 
       {/* Delete Story Confirmation Dialog */}
-      <Dialog
+      <DeleteStoryDialog
         isOpen={!!storyToDelete}
+        isDeleting={isDeletingStory}
         onClose={() => setStoryToDelete(null)}
-        title="Delete Story?"
-      >
-        <div className="space-y-4">
-          <p className="text-sm text-slate-300">
-            Are you sure you want to delete this story? It will disappear immediately from your friends' story feeds.
-          </p>
-          <div className="flex justify-end gap-3 pt-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setStoryToDelete(null)}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              loading={isDeletingStory}
-              onClick={async () => {
-                if (!storyToDelete) return;
-                setIsDeletingStory(true);
-                await handleDeleteStory(storyToDelete);
-                setIsDeletingStory(false);
-                setStoryToDelete(null);
-              }}
-            >
-              Delete
-            </Button>
-          </div>
-        </div>
-      </Dialog>
+        onConfirm={async () => {
+          if (!storyToDelete) return;
+          setIsDeletingStory(true);
+          await handleDeleteStory(storyToDelete);
+          setIsDeletingStory(false);
+          setStoryToDelete(null);
+        }}
+      />
 
       {/* CREATE STORY DIALOG */}
       <Dialog
