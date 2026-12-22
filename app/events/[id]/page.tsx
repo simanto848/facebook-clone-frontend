@@ -41,6 +41,7 @@ import { EventMetaHighlights } from "@/components/features/events/EventMetaHighl
 import { EventRsvpActionBar } from "@/components/features/events/EventRsvpActionBar";
 import { EventAboutCard } from "@/components/features/events/EventAboutCard";
 import { EventRsvpToast } from "@/components/features/events/EventRsvpToast";
+import { EventCoverBanner } from "@/components/features/events/EventCoverBanner";
 import {
   Button,
   Badge,
@@ -603,26 +604,15 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
                 )}
 
                 {/* Cover Banner Card */}
-                <div className="relative h-64 md:h-80 w-full rounded-2xl overflow-hidden border border-[#1f2937] shadow-2xl">
-                  <Image
-                    src={
-                      event.coverUrl ||
-                      event.coverImage ||
-                      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200"
-                    }
-                    fill
-                    sizes="(max-width: 768px) 100vw, 768px"
-                    className="object-cover"
-                    alt={event.title}
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/40 to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <Badge variant="glass" className="text-xs px-3 py-1 font-semibold">
-                      {event.category || "Event"}
-                    </Badge>
-                  </div>
-                </div>
+                <EventCoverBanner
+                  src={
+                    event.coverUrl ||
+                    event.coverImage ||
+                    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200"
+                  }
+                  alt={event.title}
+                  category={event.category}
+                />
 
                 {/* Event Heading & RSVP Action Bar */}
                 <Card className="border-[#1f2937] bg-[#111827]/80 backdrop-blur-md">
