@@ -12,6 +12,7 @@ import { StoryMediaUrlForm } from "./StoryMediaUrlForm";
 import { StoryUploadProgress } from "./StoryUploadProgress";
 import { DeleteStoryDialog } from "./DeleteStoryDialog";
 import { StoryGradientSelector } from "./StoryGradientSelector";
+import { StoryTypographyControls } from "./StoryTypographyControls";
 import { Dialog, Button, Input, Select, Avatar } from "@/components/ui";
 
 const GRADIENT_THEMES = [
@@ -345,64 +346,12 @@ export default function Stories() {
               />
 
               {/* Typography & Alignment Controls */}
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                {/* Font Style */}
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-slate-400 block">Font Style</label>
-                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-800/80 border border-slate-700/60">
-                    {(
-                      [
-                        { id: "sans", label: "Sans" },
-                        { id: "serif", label: "Serif" },
-                        { id: "mono", label: "Mono" },
-                      ] as const
-                    ).map((f) => (
-                      <button
-                        key={f.id}
-                        type="button"
-                        onClick={() => setStoryFontStyle(f.id)}
-                        className={`flex-1 py-1 rounded text-xs transition cursor-pointer ${
-                          storyFontStyle === f.id
-                            ? "bg-blue-600 text-white font-bold shadow-xs"
-                            : "text-slate-400 hover:text-white"
-                        }`}
-                      >
-                        {f.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Text Alignment */}
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-slate-400 block">Alignment</label>
-                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-800/80 border border-slate-700/60">
-                    {(
-                      [
-                        { id: "left", icon: AlignLeft },
-                        { id: "center", icon: AlignCenter },
-                        { id: "right", icon: AlignRight },
-                      ] as const
-                    ).map((al) => {
-                      const Icon = al.icon;
-                      return (
-                        <button
-                          key={al.id}
-                          type="button"
-                          onClick={() => setStoryTextAlign(al.id)}
-                          className={`flex-1 py-1 rounded flex items-center justify-center transition cursor-pointer ${
-                            storyTextAlign === al.id
-                              ? "bg-blue-600 text-white shadow-xs"
-                              : "text-slate-400 hover:text-white"
-                          }`}
-                        >
-                          <Icon size={13} />
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+              <StoryTypographyControls
+                fontStyle={storyFontStyle}
+                onFontStyleChange={setStoryFontStyle}
+                textAlign={storyTextAlign}
+                onTextAlignChange={setStoryTextAlign}
+              />
 
               {/* Text Card Live Preview */}
               <StoryCardPreview
