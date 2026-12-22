@@ -11,6 +11,7 @@ import { StoryCardPreview } from "./StoryCardPreview";
 import { StoryMediaUrlForm } from "./StoryMediaUrlForm";
 import { StoryUploadProgress } from "./StoryUploadProgress";
 import { DeleteStoryDialog } from "./DeleteStoryDialog";
+import { StoryGradientSelector } from "./StoryGradientSelector";
 import { Dialog, Button, Input, Select, Avatar } from "@/components/ui";
 
 const GRADIENT_THEMES = [
@@ -337,31 +338,11 @@ export default function Stories() {
               </div>
 
               {/* Gradient Theme Selector */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                  <span>Background Theme</span>
-                  <span className="text-[10px] text-slate-400 capitalize">
-                    {(GRADIENT_THEMES.find((t) => t.id === selectedGradient) || GRADIENT_THEMES[0]).label}
-                  </span>
-                </label>
-                <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                  {GRADIENT_THEMES.map((theme) => (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      onClick={() => setSelectedGradient(theme.id)}
-                      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer border shrink-0 ${
-                        selectedGradient === theme.id
-                          ? "border-blue-500 bg-blue-500/20 text-white shadow-sm ring-1 ring-blue-500/50"
-                          : "border-slate-700 bg-slate-800 text-slate-400 hover:text-white"
-                      }`}
-                    >
-                      <span className={`w-3.5 h-3.5 rounded-full ${theme.preview} shrink-0`} />
-                      <span>{theme.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <StoryGradientSelector
+                themes={GRADIENT_THEMES}
+                selectedId={selectedGradient}
+                onSelect={setSelectedGradient}
+              />
 
               {/* Typography & Alignment Controls */}
               <div className="grid grid-cols-2 gap-3 pt-1">
