@@ -13,8 +13,8 @@ import { TwoFactorSetupModal } from "./TwoFactorSetupModal";
 import { ActiveSessionRow } from "./ActiveSessionRow";
 import { UnrecognizedLoginAlertsCard } from "./UnrecognizedLoginAlertsCard";
 import { LoginPasswordCard } from "./LoginPasswordCard";
-import { TwoFactorBackupCodes } from "./TwoFactorBackupCodes";
 import { ActiveSessionsCard } from "./ActiveSessionsCard";
+import { TwoFactorStatusCard } from "./TwoFactorStatusCard";
 
 export default function SecuritySection() {
   const router = useRouter();
@@ -244,51 +244,22 @@ export default function SecuritySection() {
         />
 
         {/* 2FA Card */}
-        <div className="p-4 rounded-2xl bg-[#111827] border border-[#1f2937] space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-white">Two-Factor Authentication (2FA)</h3>
-                {twoFactor && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                    <ShieldCheck size={11} /> Enabled
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-slate-400">
-                Require an authentication code from your authenticator app when signing in from new devices.
-              </p>
-            </div>
-
-            <Button
-              variant={twoFactor ? "secondary" : "primary"}
-              size="sm"
-              type="button"
-              onClick={() => {
-                if (twoFactor) {
-                  handleDisable2FA();
-                } else {
-                  setIsTwoFactorModalOpen(true);
-                }
-              }}
-              className="shrink-0"
-            >
-              {twoFactor ? "Disable 2FA" : "Enable 2FA"}
-            </Button>
-          </div>
-
-          {/* Backup Codes Section when 2FA is active */}
-          {twoFactor && (
-            <TwoFactorBackupCodes
-              backupCodes={backupCodes}
-              showCodes={showBackupCodes}
-              copiedCodes={copiedCodes}
-              onToggleShow={() => setShowBackupCodes(!showBackupCodes)}
-              onRegenerate={generateNewBackupCodes}
-              onCopyAll={handleCopyBackupCodes}
-            />
-          )}
-        </div>
+        <TwoFactorStatusCard
+          enabled={twoFactor}
+          backupCodes={backupCodes}
+          showBackupCodes={showBackupCodes}
+          copiedCodes={copiedCodes}
+          onToggle2FA={() => {
+            if (twoFactor) {
+              handleDisable2FA();
+            } else {
+              setIsTwoFactorModalOpen(true);
+            }
+          }}
+          onToggleShowCodes={() => setShowBackupCodes(!showBackupCodes)}
+          onRegenerateCodes={generateNewBackupCodes}
+          onCopyAllCodes={handleCopyBackupCodes}
+        />
 
         {/* Where You're Logged In (Active Sessions) */}
         <ActiveSessionsCard
