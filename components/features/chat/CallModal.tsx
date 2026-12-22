@@ -10,6 +10,7 @@ import { CallTelemetryOverlay } from "./CallTelemetryOverlay";
 import { CallActionControls } from "./CallActionControls";
 import { CallRecipientStatus } from "./CallRecipientStatus";
 import { CallHeaderOverlay } from "./CallHeaderOverlay";
+import { CallPipWidget } from "./CallPipWidget";
 
 export interface CallModalProps {
   isOpen: boolean;
@@ -571,60 +572,20 @@ export function CallModal({
   // MINIMIZED DRAGGABLE FLOATING PIP WIDGET (allows browsing site while talking)
   if (isMinimized) {
     return (
-      <div
-        style={{
-          left: pipPos ? `${pipPos.x}px` : undefined,
-          top: pipPos ? `${pipPos.y}px` : undefined,
-        }}
-        className={`fixed z-50 flex items-center justify-between gap-3 w-80 p-3 bg-[#111827] border border-[#1f2937] rounded-2xl shadow-2xl animate-in slide-in-from-bottom-5 duration-200 pointer-events-auto cursor-grab active:cursor-grabbing select-none ${
-          !pipPos ? "bottom-20 right-6" : ""
-        }`}
+      <CallPipWidget
+        pipPos={pipPos}
+        remoteAudioRef={remoteAudioRef}
+        recipientName={recipient.name}
+        recipientAvatar={recipient.avatar}
+        isTargetOnline={isTargetOnline}
+        callStatus={callStatus}
+        durationFormatted={formatDuration(duration)}
+        isMuted={isMuted}
         onMouseDown={handlePipMouseDown}
-      >
-        <audio ref={remoteAudioRef} autoPlay />
-
-        <div className="flex items-center gap-2 min-w-0">
-          <GripVertical size={16} className="text-slate-500 shrink-0 cursor-grab active:cursor-grabbing" />
-          <Avatar src={recipient.avatar} name={recipient.name} size="md" online={isTargetOnline} />
-          <div className="min-w-0">
-            <p className="font-bold text-white text-xs truncate">{recipient.name}</p>
-            <span className="text-[10px] text-green-400 font-semibold block">
-              {callStatus === "connected" ? formatDuration(duration) : "Calling..."}
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 shrink-0" onMouseDown={(e) => e.stopPropagation()}>
-          <button
-            onClick={toggleMute}
-            className={`p-2 rounded-full transition cursor-pointer ${
-              isMuted ? "bg-red-600 text-white" : "bg-[#1f2937] text-slate-300 hover:bg-[#374151]"
-            }`}
-            title={isMuted ? "Unmute" : "Mute"}
-          >
-            {isMuted ? <MicOff size={14} /> : <Mic size={14} />}
-          </button>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsMinimized(false);
-            }}
-            className="p-2 rounded-full bg-[#1f2937] text-slate-300 hover:bg-[#374151] transition cursor-pointer"
-            title="Expand call"
-          >
-            <Maximize2 size={14} />
-          </button>
-
-          <button
-            onClick={handleEndCall}
-            className="p-2 rounded-full bg-red-600 text-white hover:bg-red-500 transition cursor-pointer"
-            title="End call"
-          >
-            <PhoneOff size={14} />
-          </button>
-        </div>
-      </div>
+        onToggleMute={toggleMute}
+        onExpand={() => setIsMinimized(false)}
+        onEndCall={handleEndCall}
+      />
     );
   }
 
