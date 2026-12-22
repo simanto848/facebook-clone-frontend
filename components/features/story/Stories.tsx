@@ -13,6 +13,7 @@ import { StoryUploadProgress } from "./StoryUploadProgress";
 import { DeleteStoryDialog } from "./DeleteStoryDialog";
 import { StoryGradientSelector } from "./StoryGradientSelector";
 import { StoryTypographyControls } from "./StoryTypographyControls";
+import { StoryTextEditor } from "./StoryTextEditor";
 import { Dialog, Button, Input, Select, Avatar } from "@/components/ui";
 
 const GRADIENT_THEMES = [
@@ -323,20 +324,7 @@ export default function Stories() {
 
           {newStoryType === "text" ? (
             <div className="space-y-3.5">
-              <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-slate-300 block">Story Text</label>
-                  <span className="text-[10px] text-slate-400">{newStoryText.length}/200</span>
-                </div>
-                <textarea
-                  placeholder="What is on your mind? Share a thought, announcement, or quote..."
-                  value={newStoryText}
-                  onChange={(e) => setNewStoryText(e.target.value)}
-                  maxLength={200}
-                  className="w-full h-24 rounded-xl border border-[#374151] bg-[#1f2937] p-3 text-xs text-white outline-none resize-none focus:border-blue-500"
-                  required
-                />
-              </div>
+              <StoryTextEditor value={newStoryText} onChange={setNewStoryText} />
 
               {/* Gradient Theme Selector */}
               <StoryGradientSelector
