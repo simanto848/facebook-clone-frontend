@@ -23,6 +23,7 @@ import { PostArticlePreview } from "./PostArticlePreview";
 import { PostSharedPreview } from "./PostSharedPreview";
 import { PostTldrBox } from "./PostTldrBox";
 import { PostContentControls } from "./PostContentControls";
+import { PostContentText } from "./PostContentText";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -460,22 +461,14 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
           </form>
         ) : (
           <div className="space-y-1.5">
-            <p className={`${textSize === "lg" ? "text-base leading-loose" : textSize === "base" ? "text-[15px] leading-relaxed" : "text-sm leading-relaxed"} text-slate-200 whitespace-pre-wrap transition-all duration-150`}>
-              {isTranslated
-                ? getTranslatedContent(post.content)
-                : post.content && post.content.length > 280 && !isExpanded
-                ? post.content.slice(0, 280) + "..."
-                : post.content}
-              {!isTranslated && post.content && post.content.length > 280 && (
-                <button
-                  type="button"
-                  onClick={() => setIsExpanded((prev) => !prev)}
-                  className="ml-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 hover:underline cursor-pointer inline-block"
-                >
-                  {isExpanded ? "See Less" : "See More"}
-                </button>
-              )}
-            </p>
+            <PostContentText
+              content={post.content}
+              translatedContent={isTranslated ? getTranslatedContent(post.content) : undefined}
+              isTranslated={isTranslated}
+              isExpanded={isExpanded}
+              textSize={textSize}
+              onToggleExpand={() => setIsExpanded((prev) => !prev)}
+            />
             {post.content && post.content.trim().length > 10 && (
               <PostContentControls
                 translating={translating}
