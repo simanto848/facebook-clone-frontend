@@ -41,6 +41,7 @@ import { ChatHeaderActions } from "./ChatHeaderActions";
 import { ChatTypingIndicator } from "./ChatTypingIndicator";
 import { ChatScrollBottomButton } from "./ChatScrollBottomButton";
 import { ChatMessageForm } from "./ChatMessageForm";
+import { ChatMessageActions } from "./ChatMessageActions";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -476,46 +477,24 @@ export default function ChatWindow() {
                           </button>
                         )}
 
-                        {/* Reply Action Trigger */}
-                        {isHovered && !msg.isDeleted && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setReplyingTo({
-                                sender: isMe ? "You" : activeConversation.name,
-                                text: msg.text,
-                              });
-                              messageInputRef.current?.focus();
-                            }}
-                            className="p-0.5 text-slate-400 hover:text-blue-400 transition cursor-pointer"
-                            title="Reply to message"
-                          >
-                            <Reply size={12} />
-                          </button>
-                        )}
-
-                        {/* Edit & Delete Action Triggers for Sent Messages */}
-                        {isMe && !msg.isDeleted && isHovered && (
-                          <div className="flex items-center gap-1 ml-1">
-                            <button
-                              onClick={() => {
-                                setEditingMsgIndex(msg.originalIndex);
-                                setEditText(msg.text);
-                              }}
-                              className="p-0.5 text-slate-400 hover:text-blue-400 transition cursor-pointer"
-                              title="Edit message"
-                            >
-                              <Pencil size={12} />
-                            </button>
-                            <button
-                              onClick={() => deleteMessage(activeConversation.id, msg.originalIndex)}
-                              className="p-0.5 text-slate-400 hover:text-red-400 transition cursor-pointer"
-                              title="Delete message"
-                            >
-                              <Trash2 size={12} />
-                            </button>
-                          </div>
-                        )}
+                        {/* Reply, Edit & Delete Action Triggers */}
+                        <ChatMessageActions
+                          isHovered={isHovered}
+                          isMe={isMe}
+                          isDeleted={msg.isDeleted}
+                          onReply={() => {
+                            setReplyingTo({
+                              sender: isMe ? "You" : activeConversation.name,
+                              text: msg.text,
+                            });
+                            messageInputRef.current?.focus();
+                          }}
+                          onEdit={() => {
+                            setEditingMsgIndex(msg.originalIndex);
+                            setEditText(msg.text);
+                          }}
+                          onDelete={() => deleteMessage(activeConversation.id, msg.originalIndex)}
+                        />
                       </div>
                     </div>
                   </div>
