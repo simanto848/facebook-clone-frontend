@@ -24,6 +24,7 @@ import { PostSharedPreview } from "./PostSharedPreview";
 import { PostTldrBox } from "./PostTldrBox";
 import { PostContentControls } from "./PostContentControls";
 import { PostContentText } from "./PostContentText";
+import { PostMediaSection } from "./PostMediaSection";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -491,42 +492,12 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
           </div>
         )}
 
-        {/* 1. Image Post Gallery */}
-        {post.type === "image" && post.images && (
-          <PostGallery
-            images={post.images}
-            onImageClick={(index) => setMediaModalState({ isOpen: true, initialIndex: index })}
-          />
-        )}
-
-        {/* 2. Video Post Player */}
-        {post.type === "video" && post.video && (
-          <PostVideo
-            url={post.video.url}
-            duration={post.video.duration}
-            views={post.video.views}
-          />
-        )}
-
-        {/* 3. Poll Post */}
-        {post.type === "poll" && post.poll && (
-          <PollPost
-            question={post.poll.question}
-            options={post.poll.options}
-            userVotedOptionId={post.poll.userVotedOptionId}
-            onVote={(optionId) => voteInPoll(post.id, optionId)}
-          />
-        )}
-
-        {/* 4. Article Post */}
-        {post.type === "article" && post.article && (
-          <PostArticlePreview article={post.article} />
-        )}
-
-        {/* 5. Shared Post */}
-        {post.type === "shared" && post.sharedPost && (
-          <PostSharedPreview sharedPost={post.sharedPost} />
-        )}
+        {/* Post Media Content (image / video / poll / article / shared) */}
+        <PostMediaSection
+          post={post}
+          onImageClick={(index) => setMediaModalState({ isOpen: true, initialIndex: index })}
+          onVote={(optionId) => voteInPoll(post.id, optionId)}
+        />
       </div>
 
       {/* Reaction / Comment / Share Count Display */}
