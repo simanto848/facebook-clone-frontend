@@ -40,6 +40,7 @@ import { ChatInChatSearchBar } from "./ChatInChatSearchBar";
 import { ChatHeaderActions } from "./ChatHeaderActions";
 import { ChatTypingIndicator } from "./ChatTypingIndicator";
 import { ChatScrollBottomButton } from "./ChatScrollBottomButton";
+import { ChatMessageForm } from "./ChatMessageForm";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -565,76 +566,21 @@ export default function ChatWindow() {
                 onCancel={() => setShowRecorder(false)}
               />
             ) : (
-              <form onSubmit={handleSendMessage} className="flex items-center gap-2 md:gap-3 rounded-2xl bg-[#1f2937] p-2 md:p-3">
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={handleFileChange}
-                  accept="image/*,video/*,audio/*"
-                  className="hidden"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="text-slate-400 transition hover:text-white p-1 cursor-pointer"
-                  title="Attach file"
-                >
-                  <Paperclip size={20} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="text-slate-400 transition hover:text-white p-1 cursor-pointer"
-                  title="Attach photo/video"
-                >
-                  <ImageIcon size={20} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowRecorder(true)}
-                  className="text-slate-400 transition hover:text-blue-400 p-1 cursor-pointer"
-                  title="Record voice note"
-                >
-                  <Mic size={20} />
-                </button>
-
-                <ChatEmojiPickerPopover
-                  isOpen={showEmojiPicker}
-                  onToggle={() => setShowEmojiPicker((prev) => !prev)}
-                  onSelectEmoji={handleSelectEmoji}
-                />
-
-                <input
-                  ref={messageInputRef}
-                  type="text"
-                  value={messageText}
-                  onChange={handleInputChange}
-                  placeholder={replyingTo ? `Replying to ${replyingTo.sender}...` : "Type a message..."}
-                  className="flex-1 bg-transparent text-white outline-none placeholder:text-slate-500 text-sm px-2"
-                />
-
-                {messageText.trim() || attachment ? (
-                  <button
-                    type="submit"
-                    className="rounded-xl p-2 text-white bg-blue-500 hover:bg-blue-600 transition cursor-pointer"
-                    title="Send message"
-                  >
-                    <SendHorizontal size={18} />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleQuickLike}
-                    className="rounded-xl p-2 text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 transition cursor-pointer"
-                    title="Send Like"
-                  >
-                    <ThumbsUp size={18} className="fill-blue-400" />
-                  </button>
-                )}
-              </form>
+              <ChatMessageForm
+                fileInputRef={fileInputRef}
+                messageInputRef={messageInputRef}
+                messageText={messageText}
+                hasAttachment={Boolean(attachment)}
+                replyingToSender={replyingTo?.sender}
+                showEmojiPicker={showEmojiPicker}
+                onFileChange={handleFileChange}
+                onOpenRecorder={() => setShowRecorder(true)}
+                onToggleEmojiPicker={() => setShowEmojiPicker((prev) => !prev)}
+                onSelectEmoji={handleSelectEmoji}
+                onInputChange={handleInputChange}
+                onQuickLike={handleQuickLike}
+                onSubmit={handleSendMessage}
+              />
             )}
           </div>
         </div>
