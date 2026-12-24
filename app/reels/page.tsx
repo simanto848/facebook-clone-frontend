@@ -32,6 +32,7 @@ import ReelCaptionOverlay from "@/components/features/reels/ReelCaptionOverlay";
 import { ReelTopControlsBar } from "@/components/features/reels/ReelTopControlsBar";
 import { ReelNavArrows } from "@/components/features/reels/ReelNavArrows";
 import { ReelPlaybackOverlays } from "@/components/features/reels/ReelPlaybackOverlays";
+import { ReelShareToast } from "@/components/features/reels/ReelShareToast";
 import { postService } from "@/services/postService";
 import { feedService } from "@/services/feedService";
 import { reactionService } from "@/services/reactionService";
@@ -592,11 +593,7 @@ export default function ReelsPage() {
             <ReelNavArrows onPrev={handlePrevReel} onNext={handleNextReel} />
 
             {/* Share Toast */}
-            {shareToast && (
-              <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 px-3 py-1.5 rounded-full bg-emerald-600/90 text-white text-xs font-bold shadow-lg animate-in fade-in">
-                {shareToast}
-              </div>
-            )}
+            {shareToast && <ReelShareToast message={shareToast} />}
 
             {/* Right Action Icons Sidebar */}
             <ReelActionSidebar
