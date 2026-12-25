@@ -14,6 +14,7 @@ import { ExplorePagesTab } from "@/components/features/explore/ExplorePagesTab";
 import { ExplorePostsGrid } from "@/components/features/explore/ExplorePostsGrid";
 import { ExploreSearchControls } from "@/components/features/explore/ExploreSearchControls";
 import { ExploreSearchingState } from "@/components/features/explore/ExploreSearchingState";
+import { ExplorePostsTab } from "@/components/features/explore/ExplorePostsTab";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
 import { Search, Hash, Compass, User, Users, UserPlus, MessageSquare, Loader2, ArrowRight, History, Check, X, Filter, ArrowUpDown, LayoutGrid, List, Clock, Flame } from "lucide-react";
@@ -460,33 +461,20 @@ export default function ExplorePage() {
                   onSelectHashtag={handleSelectHashtag}
                 />
               ) : activeCategory === "posts" ? (
-                <div className="space-y-4">
-                  {/* Filter and Sort Bar */}
-                  <ExplorePostsFilterBar
-                    formatFilter={formatFilter}
-                    onFormatChange={setFormatFilter}
-                    timeframeFilter={timeframeFilter}
-                    onTimeframeChange={setTimeframeFilter}
-                    minEngagement={minEngagement}
-                    onMinEngagementChange={setMinEngagement}
-                    postSort={postSort}
-                    onSortChange={setPostSort}
-                    postLayout={postLayout}
-                    onLayoutChange={setPostLayout}
-                  />
-
-                  <ExplorePostsGrid
-                    posts={filteredPosts}
-                    postLayout={postLayout}
-                    emptyIcon={<MessageSquare size={36} className="text-slate-400" />}
-                    emptyTitle="No posts found"
-                    emptyDescription={
-                      searchQuery
-                        ? `No posts matched your search for "${searchQuery}".`
-                        : "No posts found in this topic."
-                    }
-                  />
-                </div>
+                <ExplorePostsTab
+                  searchQuery={searchQuery}
+                  posts={filteredPosts}
+                  formatFilter={formatFilter}
+                  onFormatChange={setFormatFilter}
+                  timeframeFilter={timeframeFilter}
+                  onTimeframeChange={setTimeframeFilter}
+                  minEngagement={minEngagement}
+                  onMinEngagementChange={setMinEngagement}
+                  postSort={postSort}
+                  onSortChange={setPostSort}
+                  postLayout={postLayout}
+                  onLayoutChange={setPostLayout}
+                />
               ) : (
                 <div className="space-y-6">
                   <ExploreQuickMatches
