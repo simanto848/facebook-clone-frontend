@@ -15,6 +15,7 @@ import { ExplorePostsGrid } from "@/components/features/explore/ExplorePostsGrid
 import { ExploreSearchControls } from "@/components/features/explore/ExploreSearchControls";
 import { ExploreSearchingState } from "@/components/features/explore/ExploreSearchingState";
 import { ExplorePostsTab } from "@/components/features/explore/ExplorePostsTab";
+import { ExploreAllTab } from "@/components/features/explore/ExploreAllTab";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
 import { Search, Hash, Compass, User, Users, UserPlus, MessageSquare, Loader2, ArrowRight, History, Check, X, Filter, ArrowUpDown, LayoutGrid, List, Clock, Flame } from "lucide-react";
@@ -476,23 +477,15 @@ export default function ExplorePage() {
                   onLayoutChange={setPostLayout}
                 />
               ) : (
-                <div className="space-y-6">
-                  <ExploreQuickMatches
-                    searchQuery={searchQuery}
-                    matchedUsers={matchedUsers}
-                    matchedGroups={matchedGroups}
-                    onViewAllPeople={() => setActiveCategory("people")}
-                    onViewAllGroups={() => setActiveCategory("groups")}
-                  />
-
-                  <ExplorePostsGrid
-                    posts={filteredPosts}
-                    postLayout={postLayout}
-                    emptyIcon={<Search size={36} className="text-slate-400" />}
-                    emptyTitle="No matches found"
-                    emptyDescription="Try selecting a different topic tag or adjusting your search phrase."
-                  />
-                </div>
+                <ExploreAllTab
+                  searchQuery={searchQuery}
+                  matchedUsers={matchedUsers}
+                  matchedGroups={matchedGroups}
+                  posts={filteredPosts}
+                  postLayout={postLayout}
+                  onViewAllPeople={() => setActiveCategory("people")}
+                  onViewAllGroups={() => setActiveCategory("groups")}
+                />
               )}
             </div>
           </div>
