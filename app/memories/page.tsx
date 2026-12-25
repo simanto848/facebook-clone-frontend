@@ -28,6 +28,7 @@ import { MemoryHeaderActions } from "@/components/features/memories/MemoryHeader
 import { MemoriesHeroBanner } from "@/components/features/memories/MemoriesHeroBanner";
 import { MemoriesFilterToolbar } from "@/components/features/memories/MemoriesFilterToolbar";
 import { MemoryCardItem, MemoryItem } from "@/components/features/memories/MemoryCardItem";
+import { MemoriesToastBanner } from "@/components/features/memories/MemoriesToastBanner";
 
 const fallbackMemories: MemoryItem[] = [
   {
@@ -397,12 +398,7 @@ export default function MemoriesPage() {
               }
             />
 
-            {toastMessage && (
-              <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-2xl text-xs flex items-center gap-2 animate-in fade-in duration-200">
-                <Check size={16} className="text-emerald-400 shrink-0" />
-                <span>{toastMessage}</span>
-              </div>
-            )}
+            {toastMessage && <MemoriesToastBanner message={toastMessage} />}
 
             {/* Celebratory Banner */}
             <MemoriesHeroBanner />
