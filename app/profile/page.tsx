@@ -21,6 +21,7 @@ import AddFeaturedModal from "@/components/features/profile/AddFeaturedModal";
 import ProfileHeaderToolbar, { ProfileTabItem } from "@/components/features/profile/ProfileHeaderToolbar";
 import { ProfileIdentityHeader } from "@/components/features/profile/ProfileIdentityHeader";
 import { ProfileCoverHeader } from "@/components/features/profile/ProfileCoverHeader";
+import { ProfileTabContent } from "@/components/features/profile/ProfileTabContent";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { userService } from "@/services/userService";
@@ -348,44 +349,14 @@ export default function ProfilePage() {
     else if (activeTab === "saved") list = savedPosts;
     else if (activeTab === "tagged") list = displayedTaggedPosts;
 
-    if (postSearchQuery.trim()) {
-      const q = postSearchQuery.toLowerCase();
-      list = list.filter((p) => p.content?.toLowerCase().includes(q));
-    }
-
-    if (list.length === 0) {
-      return (
-        <EmptyState
-          title={postSearchQuery ? `No posts matching "${postSearchQuery}"` : "No items found in this section"}
-          description={
-            postSearchQuery
-              ? "Try searching for a different keyword or clear the search query."
-              : "Items you post or interact with will display here."
-          }
-        />
-      );
-    }
-
-    if (activeTab === "media") {
-      return <MediaGrid posts={mediaPosts} />;
-    }
-
-    if (postLayout === "grid") {
-      return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {list.map((post) => (
-            <PostGridCard key={post.id} post={post} />
-          ))}
-        </div>
-      );
-    }
-
     return (
-      <div className="space-y-6">
-        {list.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
-      </div>
+      <ProfileTabContent
+        activeTab={activeTab}
+        posts={list}
+        mediaPosts={mediaPosts}
+        searchQuery={postSearchQuery}
+        postLayout={postLayout}
+      />
     );
   };
 
