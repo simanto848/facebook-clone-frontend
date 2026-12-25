@@ -20,6 +20,7 @@ import UpdateCoverModal from "@/components/features/profile/UpdateCoverModal";
 import AddFeaturedModal from "@/components/features/profile/AddFeaturedModal";
 import ProfileHeaderToolbar, { ProfileTabItem } from "@/components/features/profile/ProfileHeaderToolbar";
 import { ProfileIdentityHeader } from "@/components/features/profile/ProfileIdentityHeader";
+import { ProfileCoverHeader } from "@/components/features/profile/ProfileCoverHeader";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { userService } from "@/services/userService";
@@ -406,25 +407,13 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-[#0f172a] text-white">
       {/* COVER + PROFILE HEADER */}
-      <div className="relative">
-        {/* Cover */}
-        <ProfileCover
-          src={coverPhoto}
-          alt="Cover"
-          heightClassName="h-72"
-          onEditCover={() => setIsCoverModalOpen(true)}
-        />
-
-        {/* Avatar */}
-        <div className="absolute left-12 -bottom-16">
-          <ProfileAvatar
-            src={avatarUrl}
-            alt={displayName}
-            size="xl"
-            onEditAvatar={() => setIsAvatarModalOpen(true)}
-          />
-        </div>
-      </div>
+      <ProfileCoverHeader
+        coverPhoto={coverPhoto}
+        avatarUrl={avatarUrl}
+        displayName={displayName}
+        onEditCover={() => setIsCoverModalOpen(true)}
+        onEditAvatar={() => setIsAvatarModalOpen(true)}
+      />
 
       {/* User Info */}
       <ProfileIdentityHeader
