@@ -9,6 +9,7 @@ import Image from "next/image";
 import { eventService } from "@/services/eventService";
 import CreateEventModal, { CreateEventFormData } from "@/components/features/events/CreateEventModal";
 import EventListCard from "@/components/features/events/EventListCard";
+import { EventsListSection } from "@/components/features/events/EventsListSection";
 import EventTimeframeTabs from "@/components/features/events/EventTimeframeTabs";
 import EventCategoryFilterBar from "@/components/features/events/EventCategoryFilterBar";
 import EventSortBar from "@/components/features/events/EventSortBar";
@@ -453,35 +454,19 @@ export default function EventsPage() {
             />
 
             {/* Events List Grid */}
-            <div className="space-y-6 pt-2">
-              {loading ? (
-                <div className="py-16 text-center">
-                  <Loader label="Loading tech events..." />
-                </div>
-              ) : filteredEvents.length === 0 ? (
-                <EmptyState
-                  icon={<Calendar size={36} className="text-slate-400" />}
-                  title="No events found"
-                  description="Try selecting a different filter category or search term."
-                />
-              ) : (
-                filteredEvents.map((event) => (
-                  <EventListCard
-                    key={event.id}
-                    event={event}
-                    rsvpStatus={rsvps[event.id]}
-                    isPast={isEventPast(event.date)}
-                    hasReminder={Boolean(reminders[event.id])}
-                    isCopied={copiedEventId === event.id}
-                    onRsvp={handleRsvp}
-                    onToggleReminder={handleToggleReminder}
-                    onAddToGoogleCalendar={handleAddToGoogleCalendar}
-                    onShare={handleShareEvent}
-                    onDelete={handleDeleteEvent}
-                  />
-                ))
-              )}
-            </div>
+            <EventsListSection
+              loading={loading}
+              events={filteredEvents}
+              rsvps={rsvps}
+              reminders={reminders}
+              copiedEventId={copiedEventId}
+              isEventPast={isEventPast}
+              onRsvp={handleRsvp}
+              onToggleReminder={handleToggleReminder}
+              onAddToGoogleCalendar={handleAddToGoogleCalendar}
+              onShare={handleShareEvent}
+              onDelete={handleDeleteEvent}
+            />
           </div>
         </main>
 
