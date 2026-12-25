@@ -29,6 +29,7 @@ import { MemoriesHeroBanner } from "@/components/features/memories/MemoriesHeroB
 import { MemoriesFilterToolbar } from "@/components/features/memories/MemoriesFilterToolbar";
 import { MemoryCardItem, MemoryItem } from "@/components/features/memories/MemoryCardItem";
 import { MemoriesToastBanner } from "@/components/features/memories/MemoriesToastBanner";
+import { MemoriesListSection } from "@/components/features/memories/MemoriesListSection";
 
 const fallbackMemories: MemoryItem[] = [
   {
@@ -419,40 +420,19 @@ export default function MemoriesPage() {
               variant="line"
             />
 
-            {loading ? (
-              <div className="py-16 text-center">
-                <Loader label="Looking up memories..." />
-              </div>
-            ) : filteredMemories.length === 0 ? (
-              <EmptyState
-                icon={<Sparkles size={36} className="text-purple-400" />}
-                title="No memories in this view"
-                description={
-                  searchQuery.trim() || selectedYear !== "all"
-                    ? `No memories match your filter${searchQuery ? ` for "${searchQuery}"` : ""}${selectedYear !== "all" ? ` in year ${selectedYear}` : ""}.`
-                    : activeFilter === "friendships"
-                    ? "No friendship anniversaries recorded on this day yet."
-                    : activeFilter === "all"
-                    ? "Check back tomorrow to see your past activity and timeline posts!"
-                    : "No memories found for this specific time period."
-                }
-              />
-            ) : (
-              <div className="space-y-6">
-                {filteredMemories.map((m) => (
-                  <MemoryCardItem
-                    key={m.id}
-                    memory={m}
-                    isCopied={copiedMemoryId === m.id}
-                    isFavorited={favoriteIds.has(m.id)}
-                    isShared={Boolean(sharedMap[m.id])}
-                    onCopy={handleCopyMemoryText}
-                    onToggleFavorite={toggleFavorite}
-                    onShare={setActiveShareMemory}
-                  />
-                ))}
-              </div>
-            )}
+            <MemoriesListSection
+              loading={loading}
+              memories={filteredMemories}
+              searchQuery={searchQuery}
+              selectedYear={selectedYear}
+              activeFilter={activeFilter}
+              copiedMemoryId={copiedMemoryId}
+              favoriteIds={favoriteIds}
+              sharedMap={sharedMap}
+              onCopy={handleCopyMemoryText}
+              onToggleFavorite={toggleFavorite}
+              onShare={setActiveShareMemory}
+            />
           </div>
         </main>
 
