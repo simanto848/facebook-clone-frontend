@@ -16,6 +16,7 @@ import SavedPostsFilterBar from "@/components/features/saved/SavedPostsFilterBar
 import { SavedGridCard } from "@/components/features/saved/SavedGridCard";
 import { SavedListCard } from "@/components/features/saved/SavedListCard";
 import { SavedSearchAndFiltersBar } from "@/components/features/saved/SavedSearchAndFiltersBar";
+import { SavedHeaderActions } from "@/components/features/saved/SavedHeaderActions";
 
 export default function SavedPostsPage() {
   const [savedPosts, setSavedPosts] = useState<(PostType & { bookmarkId?: string; category?: string })[]>([]);
@@ -341,56 +342,18 @@ export default function SavedPostsPage() {
               description="Access your bookmarked articles, discussions, and saved timeline posts."
               icon={<Bookmark size={22} className="fill-yellow-400 text-yellow-400" />}
               badge={
-                <div className="flex items-center gap-2">
-                  <Badge variant="warning">{savedPosts.length} Saved</Badge>
-                  {savedPosts.length > 0 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsBatchMode(!isBatchMode);
-                          setSelectedIds(new Set());
-                        }}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                          isBatchMode
-                            ? "bg-blue-600 border-blue-500 text-white"
-                            : "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"
-                        }`}
-                        title="Toggle batch selection"
-                      >
-                        <CheckSquare size={13} />
-                        <span>{isBatchMode ? "Exit Select" : "Select"}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleExportBookmarks}
-                        className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-                        title="Export bookmarks as JSON"
-                      >
-                        {copiedExport ? <Check size={13} className="text-emerald-400" /> : <Download size={13} />}
-                        <span>Export JSON</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleExportCSV}
-                        className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-                        title="Export bookmarks as CSV spreadsheet"
-                      >
-                        <FileSpreadsheet size={13} className="text-emerald-400" />
-                        <span>Export CSV</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setShowClearConfirm(true)}
-                        className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition cursor-pointer"
-                        title="Clear all saved bookmarks"
-                      >
-                        <Trash2 size={13} />
-                        <span>Clear All</span>
-                      </button>
-                    </>
-                  )}
-                </div>
+                <SavedHeaderActions
+                  savedCount={savedPosts.length}
+                  isBatchMode={isBatchMode}
+                  copiedExport={copiedExport}
+                  onToggleBatchMode={() => {
+                    setIsBatchMode(!isBatchMode);
+                    setSelectedIds(new Set());
+                  }}
+                  onExportJson={handleExportBookmarks}
+                  onExportCsv={handleExportCSV}
+                  onClearAll={() => setShowClearConfirm(true)}
+                />
               }
             />
 
