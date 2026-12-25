@@ -13,6 +13,7 @@ import { ExplorePeopleTab } from "@/components/features/explore/ExplorePeopleTab
 import { ExplorePagesTab } from "@/components/features/explore/ExplorePagesTab";
 import { ExplorePostsGrid } from "@/components/features/explore/ExplorePostsGrid";
 import { ExploreSearchControls } from "@/components/features/explore/ExploreSearchControls";
+import { ExploreSearchingState } from "@/components/features/explore/ExploreSearchingState";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
 import { Search, Hash, Compass, User, Users, UserPlus, MessageSquare, Loader2, ArrowRight, History, Check, X, Filter, ArrowUpDown, LayoutGrid, List, Clock, Flame } from "lucide-react";
@@ -424,10 +425,7 @@ export default function ExplorePage() {
             {/* Posts & Search Results Feed */}
             <div className="space-y-4">
               {searching ? (
-                <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-400">
-                  <Loader2 size={32} className="animate-spin text-blue-500" />
-                  <span className="text-xs">Searching community for "{searchQuery}"...</span>
-                </div>
+                <ExploreSearchingState query={searchQuery} />
               ) : activeCategory === "people" ? (
                 <ExplorePeopleTab
                   searchQuery={searchQuery}
