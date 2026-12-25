@@ -17,6 +17,7 @@ import { SavedGridCard } from "@/components/features/saved/SavedGridCard";
 import { SavedListCard } from "@/components/features/saved/SavedListCard";
 import { SavedSearchAndFiltersBar } from "@/components/features/saved/SavedSearchAndFiltersBar";
 import { SavedHeaderActions } from "@/components/features/saved/SavedHeaderActions";
+import { SavedPostsResults } from "@/components/features/saved/SavedPostsResults";
 
 export default function SavedPostsPage() {
   const [savedPosts, setSavedPosts] = useState<(PostType & { bookmarkId?: string; category?: string })[]>([]);
@@ -410,51 +411,19 @@ export default function SavedPostsPage() {
               />
             )}
 
-            {loading ? (
-              <div className="py-16 text-center">
-                <Loader label="Loading bookmarked posts..." />
-              </div>
-            ) : sortedPosts.length === 0 ? (
-              <EmptyState
-                icon={<Bookmark size={36} className="text-yellow-400 fill-yellow-400/20" />}
-                title={searchQuery ? "No matching saved posts found" : "No bookmarked posts found"}
-                description={
-                  searchQuery
-                    ? `No saved items match "${searchQuery}". Try searching for another keyword or author.`
-                    : selectedCategory === "all"
-                    ? "Save posts from your main feed or community channels to access them quickly anytime."
-                    : `No saved posts match the "${selectedCategory}" category filter.`
-                }
-              />
-            ) : viewMode === "grid" ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {sortedPosts.map((post) => (
-                  <SavedGridCard
-                    key={post.id}
-                    post={post}
-                    isBatchMode={isBatchMode}
-                    isSelected={selectedIds.has(post.id)}
-                    onToggleSelect={toggleSelectPost}
-                    onUnbookmark={handleUnbookmark}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-6">
-                {sortedPosts.map((post) => (
-                  <SavedListCard
-                    key={post.id}
-                    post={post}
-                    isBatchMode={isBatchMode}
-                    isSelected={selectedIds.has(post.id)}
-                    customCollections={customCollections}
-                    onToggleSelect={toggleSelectPost}
-                    onAssignCategory={handleAssignCategory}
-                    onUnbookmark={handleUnbookmark}
-                  />
-                ))}
-              </div>
-            )}
+            <SavedPostsResults
+              loading={loading}
+              posts={sortedPosts}
+              viewMode={viewMode}
+              searchQuery={searchQuery}
+              selectedCategory={selectedCategory}
+              isBatchMode={isBatchMode}
+              selectedIds={selectedIds}
+              customCollections={customCollections}
+              onToggleSelect={toggleSelectPost}
+              onAssignCategory={handleAssignCategory}
+              onUnbookmark={handleUnbookmark}
+            />
           </div>
         </main>
 
