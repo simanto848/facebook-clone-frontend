@@ -24,6 +24,7 @@ import { GroupNavigationTabs } from "@/components/features/group/GroupNavigation
 import { GroupFeedList } from "@/components/features/group/GroupFeedList";
 import { LeaveGroupModal } from "@/components/features/group/LeaveGroupModal";
 import { GroupNotFoundState } from "@/components/features/group/GroupNotFoundState";
+import { GroupFeedHeader } from "@/components/features/group/GroupFeedHeader";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -385,17 +386,7 @@ export default function GroupDetailPage({ params }: PageProps) {
                 {/* Tab: Feed */}
                 {activeTab === "feed" && (
                   <div className="space-y-6">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <h3 className="font-bold text-sm text-white">Group Feed</h3>
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        leftIcon={<Plus size={14} />}
-                        onClick={() => setIsCreateOpen(true)}
-                      >
-                        New Post
-                      </Button>
-                    </div>
+                    <GroupFeedHeader onCreatePost={() => setIsCreateOpen(true)} />
 
                     {/* Pinned Announcement Banner */}
                     <GroupPinnedAnnouncement
