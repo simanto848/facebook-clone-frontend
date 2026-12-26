@@ -10,6 +10,7 @@ import { userService } from "@/services/userService";
 import { Check, AlertCircle, AlertTriangle, Trash2, Globe, PauseCircle } from "lucide-react";
 import { AccountDangerZone } from "./AccountDangerZone";
 import { DeleteAccountConfirmModal } from "./DeleteAccountConfirmModal";
+import { DeactivateAccountModal } from "./DeactivateAccountModal";
 
 const MAX_BIO_LENGTH = 200;
 
@@ -236,80 +237,18 @@ export default function AccountSection() {
       />
 
       {/* DEACTIVATE ACCOUNT CONFIRMATION MODAL */}
-      <Dialog
+      <DeactivateAccountModal
         isOpen={isDeactivateModalOpen}
         onClose={() => setIsDeactivateModalOpen(false)}
-        title="Deactivate Account"
-        description="Your profile will be hidden and your posts will be archived until you log back in."
-        size="md"
-      >
-        <div className="space-y-4 pt-2">
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300">Why are you taking a break?</label>
-            <div className="space-y-1.5">
-              {[
-                "This is temporary. I'll be back.",
-                "I spend too much time using the app.",
-                "I have privacy or distraction concerns.",
-                "Other reason",
-              ].map((reason) => (
-                <label
-                  key={reason}
-                  className="flex items-center gap-2.5 p-2 rounded-xl bg-[#0f172a] border border-[#1f2937] text-xs text-slate-300 cursor-pointer hover:border-slate-600 transition"
-                >
-                  <input
-                    type="radio"
-                    name="deactivate_reason"
-                    checked={deactivateReason === reason}
-                    onChange={() => setDeactivateReason(reason)}
-                    className="accent-amber-500"
-                  />
-                  <span>{reason}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {deactivateError && (
-            <div className="p-2.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs">
-              {deactivateError}
-            </div>
-          )}
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-300">
-              Type your username <span className="text-white font-mono font-bold">{user?.username || "your username"}</span> to confirm
-            </label>
-            <Input
-              value={deactivateChallengeText}
-              onChange={(e) => setDeactivateChallengeText(e.target.value)}
-              placeholder={user?.username || "username"}
-              className="bg-[#111827] border-[#1f2937]"
-            />
-          </div>
-
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#1f2937]">
-            <Button
-              variant="secondary"
-              type="button"
-              onClick={() => setIsDeactivateModalOpen(false)}
-              disabled={deactivatingAccount}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="secondary"
-              type="button"
-              loading={deactivatingAccount}
-              disabled={deactivateChallengeText.trim().toLowerCase() !== (user?.username || "").toLowerCase()}
-              onClick={handleDeactivateAccount}
-              className="bg-amber-600 hover:bg-amber-500 text-white border-none"
-            >
-              Deactivate Account
-            </Button>
-          </div>
-        </div>
-      </Dialog>
+        username={user?.username}
+        reason={deactivateReason}
+        onReasonChange={setDeactivateReason}
+        challengeText={deactivateChallengeText}
+        onChallengeTextChange={setDeactivateChallengeText}
+        error={deactivateError}
+        deactivating={deactivatingAccount}
+        onConfirm={handleDeactivateAccount}
+      />
     </SettingsSection>
   );
 }
