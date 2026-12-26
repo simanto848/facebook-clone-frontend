@@ -23,6 +23,7 @@ import { GroupCoverBanner } from "@/components/features/group/GroupCoverBanner";
 import { GroupNavigationTabs } from "@/components/features/group/GroupNavigationTabs";
 import { GroupFeedList } from "@/components/features/group/GroupFeedList";
 import { LeaveGroupModal } from "@/components/features/group/LeaveGroupModal";
+import { GroupNotFoundState } from "@/components/features/group/GroupNotFoundState";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { useChatStore } from "@/store/chatStore";
@@ -541,13 +542,7 @@ export default function GroupDetailPage({ params }: PageProps) {
                 />
               </div>
             ) : (
-              <div className="py-20 text-center space-y-3">
-                <Users size={40} className="mx-auto text-slate-500" />
-                <h3 className="text-lg font-bold text-white">Group Not Found</h3>
-                <Button variant="secondary" onClick={() => router.push("/groups")}>
-                  Return to Groups Hub
-                </Button>
-              </div>
+              <GroupNotFoundState onReturn={() => router.push("/groups")} />
             )}
           </div>
         </main>
