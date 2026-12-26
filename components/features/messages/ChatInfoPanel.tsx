@@ -8,6 +8,7 @@ import { Dialog, Button } from "@/components/ui";
 import { ClearChatConfirmModal } from "./ClearChatConfirmModal";
 import { ChatInfoImagesTab } from "./ChatInfoImagesTab";
 import { ChatInfoVideosTab } from "./ChatInfoVideosTab";
+import { ChatInfoLinksTab } from "./ChatInfoLinksTab";
 import { ChatOptionsPanel } from "./ChatOptionsPanel";
 
 type Props = {
@@ -216,26 +217,7 @@ export default function ChatInfoPanel({ onClose }: Props) {
 
         {activeTab === "videos" && <ChatInfoVideosTab />}
 
-        {activeTab === "links" && (
-          <div className="space-y-3">
-            {[
-              "https://github.com/facebook/react",
-              "https://nextjs.org/docs",
-              "https://tailwindcss.com"
-            ].map((link) => (
-              <a
-                key={link}
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 rounded-lg bg-[#1f2937]/50 border border-[#374151]/30 text-xs text-blue-400 hover:text-blue-300 hover:bg-[#1f2937] transition group cursor-pointer"
-              >
-                <span className="truncate mr-2">{link}</span>
-                <ExternalLink size={13} className="shrink-0 text-slate-400 group-hover:text-blue-300" />
-              </a>
-            ))}
-          </div>
-        )}
+        {activeTab === "links" && <ChatInfoLinksTab />}
 
         {activeTab === "pinned" && (
           <div className="space-y-3">
