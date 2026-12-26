@@ -7,6 +7,7 @@ import { useChatStore } from "@/store/chatStore";
 import { Dialog, Button } from "@/components/ui";
 import { ClearChatConfirmModal } from "./ClearChatConfirmModal";
 import { ChatInfoImagesTab } from "./ChatInfoImagesTab";
+import { ChatInfoVideosTab } from "./ChatInfoVideosTab";
 import { ChatOptionsPanel } from "./ChatOptionsPanel";
 
 type Props = {
@@ -213,15 +214,7 @@ export default function ChatInfoPanel({ onClose }: Props) {
       <div className="p-4 overflow-y-auto flex-1">
         {activeTab === "images" && <ChatInfoImagesTab />}
 
-        {activeTab === "videos" && (
-          <div className="space-y-3">
-            {[1, 2, 3].map((item) => (
-              <div key={item} className="h-24 rounded-lg bg-[#1f2937]/50 border border-[#374151]/30 flex items-center justify-center text-slate-500 hover:text-slate-400 transition cursor-pointer">
-                <span className="text-xs">Mock Video Preview {item}</span>
-              </div>
-            ))}
-          </div>
-        )}
+        {activeTab === "videos" && <ChatInfoVideosTab />}
 
         {activeTab === "links" && (
           <div className="space-y-3">
