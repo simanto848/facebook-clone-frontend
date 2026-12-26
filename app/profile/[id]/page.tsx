@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import LeftSidebar from "@/components/layout/LeftSidebar";
 import { PublicProfileTabs } from "@/components/features/profile/PublicProfileTabs";
+import { PublicProfileBackBar } from "@/components/features/profile/PublicProfileBackBar";
 import RightSidebar from "@/components/layout/RightSidebar";
 import PostCard from "@/components/features/post/PostCard";
 import MediaGrid from "@/components/features/profile/MediaGrid";
@@ -279,17 +280,7 @@ export default function UserProfileDetailPage({ params }: ProfilePageProps) {
         <main className="flex-1 flex justify-center pb-12">
           <div className="w-full max-w-4xl px-6 py-6 space-y-6">
             {/* Top Navigation */}
-            <div className="flex items-center justify-between">
-              <Button
-                variant="ghost"
-                size="sm"
-                leftIcon={<ArrowLeft size={16} />}
-                onClick={() => router.back()}
-                className="text-slate-400 hover:text-white"
-              >
-                Back
-              </Button>
-            </div>
+            <PublicProfileBackBar onBack={() => router.back()} />
 
             {/* Profile Header Banner */}
             <div className="relative rounded-2xl overflow-hidden border border-[#1f2937] bg-[#111827] shadow-2xl">
