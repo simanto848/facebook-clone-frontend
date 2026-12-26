@@ -31,6 +31,7 @@ import { PublicProfileTabs } from "@/components/features/profile/PublicProfileTa
 import { PublicProfileBackBar } from "@/components/features/profile/PublicProfileBackBar";
 import { PublicProfileMediaTab } from "@/components/features/profile/PublicProfileMediaTab";
 import { PublicProfilePostsTab } from "@/components/features/profile/PublicProfilePostsTab";
+import { PublicProfileHeaderBanner } from "@/components/features/profile/PublicProfileHeaderBanner";
 import RightSidebar from "@/components/layout/RightSidebar";
 import PostCard from "@/components/features/post/PostCard";
 import MediaGrid from "@/components/features/profile/MediaGrid";
@@ -285,64 +286,33 @@ export default function UserProfileDetailPage({ params }: ProfilePageProps) {
             <PublicProfileBackBar onBack={() => router.back()} />
 
             {/* Profile Header Banner */}
-            <div className="relative rounded-2xl overflow-hidden border border-[#1f2937] bg-[#111827] shadow-2xl">
-              {/* Cover Photo */}
-              <ProfileCover
-                src={coverPhoto}
-                alt={displayName}
-                heightClassName="h-60"
-              />
-
-              {/* Profile Details Bar */}
-              <div className="relative px-6 pb-6 pt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
-                {/* Avatar overlapping */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4 -mt-16 sm:-mt-20">
-                  <ProfileAvatar
-                    src={avatarUrl}
-                    alt={displayName}
-                    size="lg"
-                    isOnline={isOnline}
-                  />
-                  <div className="space-y-1">
-                    <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
-                      {displayName}
-                    </h1>
-                    <p className="text-xs sm:text-sm text-slate-400">@{user.username}</p>
-                    {user.bio && (
-                      <p className="text-xs text-slate-300 max-w-md pt-1 leading-relaxed">{user.bio}</p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Actions */}
-                {!isCurrentUser && (
-                  <UserProfileActionButtons
-                    friendStatus={friendStatus}
-                    isFollowing={isFollowing}
-                    actionLoading={actionLoading}
-                    onFriendAction={handleFriendAction}
-                    onFollowToggle={handleFollowToggle}
-                    onMessage={() =>
-                      openChat({
-                        id: user.id,
-                        name: `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.username || "User",
-                        avatar: user.avatar || user.profilePicture || "",
-                      })
-                    }
-                    onBlock={() => setShowBlockModal(true)}
-                    onReport={() => setShowReportModal(true)}
-                    onShowQr={() => setShowQrModal(true)}
-                  />
-                )}
-              </div>
-
-              {/* Stats Bar */}
-              <ProfileStatsBar
-                postsCount={userPosts.length}
-                followersCount={user.followersCount || user._count?.followers || 0}
-                followingCount={user.followingCount || user._count?.following || 0}
-              />
-            </div>
+            <PublicProfileHeaderBanner
+              coverPhoto={coverPhoto}
+              avatarUrl={avatarUrl}
+              displayName={displayName}
+              username={user.username}
+              bio={user.bio}
+              isOnline={isOnline}
+              isCurrentUser={isCurrentUser}
+              friendStatus={friendStatus}
+              isFollowing={isFollowing}
+              actionLoading={actionLoading}
+              postsCount={userPosts.length}
+              followersCount={user.followersCount || user._count?.followers || 0}
+              followingCount={user.followingCount || user._count?.following || 0}
+              onFriendAction={handleFriendAction}
+              onFollowToggle={handleFollowToggle}
+              onMessage={() =>
+                openChat({
+                  id: user.id,
+                  name: `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.username || "User",
+                  avatar: user.avatar || user.profilePicture || "",
+                })
+              }
+              onBlock={() => setShowBlockModal(true)}
+              onReport={() => setShowReportModal(true)}
+              onShowQr={() => setShowQrModal(true)}
+            />
 
             {/* Blocked State Banner */}
             {isBlocked && (
