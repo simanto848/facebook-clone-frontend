@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { userService } from "@/services/userService";
 import { Check, AlertCircle, AlertTriangle, Trash2, Globe, PauseCircle } from "lucide-react";
 import { AccountDangerZone } from "./AccountDangerZone";
+import { DeleteAccountConfirmModal } from "./DeleteAccountConfirmModal";
 
 const MAX_BIO_LENGTH = 200;
 
@@ -224,58 +225,15 @@ export default function AccountSection() {
       />
 
       {/* DELETE ACCOUNT CONFIRMATION MODAL */}
-      <Dialog
+      <DeleteAccountConfirmModal
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
-        title="Delete Account Permanently"
-        description="This action cannot be undone. All your posts, bookmarks, friendships, and messages will be permanently erased."
-        size="md"
-      >
-        <div className="space-y-4 pt-2">
-          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-start gap-2.5">
-            <AlertTriangle size={18} className="shrink-0 text-rose-400 mt-0.5" />
-            <p>
-              Please be aware that your account will be immediately deleted from the database. Type <strong className="text-white">DELETE</strong> below to confirm.
-            </p>
-          </div>
-
-          {deleteError && (
-            <div className="p-2.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs">
-              {deleteError}
-            </div>
-          )}
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-300">Type DELETE to confirm</label>
-            <Input
-              value={deleteConfirmationText}
-              onChange={(e) => setDeleteConfirmationText(e.target.value)}
-              placeholder="DELETE"
-              className="bg-[#111827] border-[#1f2937]"
-            />
-          </div>
-
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#1f2937]">
-            <Button
-              variant="secondary"
-              type="button"
-              onClick={() => setIsDeleteModalOpen(false)}
-              disabled={deletingAccount}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="danger"
-              type="button"
-              loading={deletingAccount}
-              disabled={deleteConfirmationText.trim() !== "DELETE"}
-              onClick={handleDeleteAccount}
-            >
-              Confirm Permanent Deletion
-            </Button>
-          </div>
-        </div>
-      </Dialog>
+        confirmationText={deleteConfirmationText}
+        onConfirmationTextChange={setDeleteConfirmationText}
+        error={deleteError}
+        deleting={deletingAccount}
+        onConfirm={handleDeleteAccount}
+      />
 
       {/* DEACTIVATE ACCOUNT CONFIRMATION MODAL */}
       <Dialog
