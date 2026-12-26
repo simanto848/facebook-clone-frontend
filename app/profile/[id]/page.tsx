@@ -29,6 +29,7 @@ import {
 import LeftSidebar from "@/components/layout/LeftSidebar";
 import { PublicProfileTabs } from "@/components/features/profile/PublicProfileTabs";
 import { PublicProfileBackBar } from "@/components/features/profile/PublicProfileBackBar";
+import { PublicProfileMediaTab } from "@/components/features/profile/PublicProfileMediaTab";
 import RightSidebar from "@/components/layout/RightSidebar";
 import PostCard from "@/components/features/post/PostCard";
 import MediaGrid from "@/components/features/profile/MediaGrid";
@@ -400,17 +401,10 @@ export default function UserProfileDetailPage({ params }: ProfilePageProps) {
             )}
 
             {activeTab === "media" && (
-              <div>
-                {mediaPosts.length === 0 ? (
-                  <EmptyState
-                    icon={<ImageIcon size={36} className="text-slate-500" />}
-                    title="No media posts"
-                    description={`${displayName} has not shared any photos or videos.`}
-                  />
-                ) : (
-                  <MediaGrid posts={mediaPosts} />
-                )}
-              </div>
+              <PublicProfileMediaTab
+                displayName={displayName}
+                mediaPosts={mediaPosts}
+              />
             )}
 
             {activeTab === "connections" && (
