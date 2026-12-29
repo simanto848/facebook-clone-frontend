@@ -26,6 +26,7 @@ import { PostContentControls } from "./PostContentControls";
 import { PostContentText } from "./PostContentText";
 import { PostMediaSection } from "./PostMediaSection";
 import { PostHiddenBanner } from "./PostHiddenBanner";
+import { PostPinnedBanner } from "./PostPinnedBanner";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -280,11 +281,7 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
       `}
     >
       {/* Pinned Post Indicator */}
-      {post.pinned && (
-        <div className="bg-blue-600/10 px-5 py-2 flex items-center gap-2 border-b border-blue-500/15">
-          <span className="text-[10px] font-bold tracking-wider uppercase text-blue-400">Pinned Post</span>
-        </div>
-      )}
+      {post.pinned && <PostPinnedBanner />}
 
       {/* Header */}
       <div className="flex items-center justify-between p-5">
