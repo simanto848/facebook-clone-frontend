@@ -27,6 +27,7 @@ import { PostContentText } from "./PostContentText";
 import { PostMediaSection } from "./PostMediaSection";
 import { PostHiddenBanner } from "./PostHiddenBanner";
 import { PostPinnedBanner } from "./PostPinnedBanner";
+import { PostEditForm } from "./PostEditForm";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -416,28 +417,12 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
       {/* Content */}
       <div className="px-5 space-y-3">
         {isEditing ? (
-          <form onSubmit={handleEditSubmit} className="space-y-3">
-            <textarea
-              value={editText}
-              onChange={(e) => setEditText(e.target.value)}
-              className="w-full min-h-20 rounded-xl border border-[#1f2937] bg-[#0f172a] p-3 text-sm text-white outline-none resize-none"
-            />
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setIsEditing(false)}
-                className="px-3 py-1.5 rounded-lg border border-[#1f2937] text-xs font-semibold text-slate-400 hover:text-white"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white"
-              >
-                Save
-              </button>
-            </div>
-          </form>
+          <PostEditForm
+            value={editText}
+            onChange={setEditText}
+            onCancel={() => setIsEditing(false)}
+            onSubmit={handleEditSubmit}
+          />
         ) : (
           <div className="space-y-1.5">
             <PostContentText
