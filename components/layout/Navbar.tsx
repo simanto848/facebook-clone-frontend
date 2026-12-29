@@ -34,6 +34,7 @@ import { NavbarMessagesDropdown } from "./NavbarMessagesDropdown";
 import { NavbarNotificationsDropdown } from "./NavbarNotificationsDropdown";
 import { NavbarThemeDropdown } from "./NavbarThemeDropdown";
 import { NavbarSearchSuggestions } from "./NavbarSearchSuggestions";
+import { NavbarQuickThemeToggle } from "./NavbarQuickThemeToggle";
 
 export default function Navbar() {
   const router = useRouter();
@@ -360,18 +361,10 @@ export default function Navbar() {
         {/* Actions Dropdown Group */}
         <div className="flex items-center gap-3" ref={containerRef}>
           {/* Quick Dark/Light Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleQuickTheme}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1f2937] text-slate-300 hover:bg-[#2a3447] transition cursor-pointer"
-            title={currentTheme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
-          >
-            {currentTheme === "light" ? (
-              <Moon size={18} className="text-blue-400" />
-            ) : (
-              <Sun size={18} className="text-amber-400" />
-            )}
-          </button>
+          <NavbarQuickThemeToggle
+            currentTheme={currentTheme}
+            onToggle={toggleQuickTheme}
+          />
 
           {/* Theme Dropdown */}
           <NavbarThemeDropdown
