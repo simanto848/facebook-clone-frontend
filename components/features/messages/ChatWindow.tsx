@@ -44,6 +44,7 @@ import { ChatMessageForm } from "./ChatMessageForm";
 import { ChatMessageActions } from "./ChatMessageActions";
 import { ChatDateSeparator } from "./ChatDateSeparator";
 import { ChatEmptySearchState } from "./ChatEmptySearchState";
+import { ChatCallMessageBadge } from "./ChatCallMessageBadge";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -334,14 +335,7 @@ export default function ChatWindow() {
                   msg.text.toLowerCase().includes("call");
 
                 if (isCallMsg) {
-                  return (
-                    <div key={index} className="flex flex-col items-center justify-center my-2">
-                      <div className="flex items-center gap-2 rounded-full bg-[#1f2937]/80 border border-[#374151]/50 px-4 py-1.5 text-xs text-slate-300 shadow-xs">
-                        <span>{msg.text}</span>
-                        <span className="text-[10px] text-slate-500">• {msg.time}</span>
-                      </div>
-                    </div>
-                  );
+                  return <ChatCallMessageBadge key={index} text={msg.text} time={msg.time} />;
                 }
 
                 const isHovered = hoveredMsgIndex === msg.originalIndex;
