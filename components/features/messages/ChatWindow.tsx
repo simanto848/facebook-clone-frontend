@@ -42,6 +42,7 @@ import { ChatTypingIndicator } from "./ChatTypingIndicator";
 import { ChatScrollBottomButton } from "./ChatScrollBottomButton";
 import { ChatMessageForm } from "./ChatMessageForm";
 import { ChatMessageActions } from "./ChatMessageActions";
+import { ChatDateSeparator } from "./ChatDateSeparator";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -317,11 +318,7 @@ export default function ChatWindow() {
           {/* MESSAGES */}
           <div className="flex-1 overflow-y-auto px-4 md:px-6 py-6 space-y-4" onScroll={handleMessagesScroll}>
             {/* Date separator */}
-            <div className="mb-6 flex justify-center">
-              <span className="rounded-full bg-[#1f2937]/50 border border-[#374151]/30 px-4 py-1 text-xs text-slate-400">
-                Active Thread
-              </span>
-            </div>
+            <ChatDateSeparator />
 
             {displayedMessages.length === 0 && inChatSearchQuery.trim() && (
               <div className="py-12 text-center text-xs text-slate-400">
