@@ -25,6 +25,7 @@ import { PostTldrBox } from "./PostTldrBox";
 import { PostContentControls } from "./PostContentControls";
 import { PostContentText } from "./PostContentText";
 import { PostMediaSection } from "./PostMediaSection";
+import { PostHiddenBanner } from "./PostHiddenBanner";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -265,27 +266,7 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
   };
 
   if (isHidden) {
-    return (
-      <div className="flex items-center justify-between rounded-2xl border border-[#1f2937] bg-[#111827]/60 p-4 text-slate-300 transition-all">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-slate-800 text-slate-400">
-            <EyeOff size={18} />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-white">Post hidden</p>
-            <p className="text-xs text-slate-400">This post will not appear in your feed.</p>
-          </div>
-        </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setIsHidden(false)}
-          className="text-xs border-slate-700 hover:bg-slate-800 text-blue-400"
-        >
-          Undo
-        </Button>
-      </div>
-    );
+    return <PostHiddenBanner onUndo={() => setIsHidden(false)} />;
   }
 
   const wordCount = post.content ? post.content.trim().split(/\s+/).filter(Boolean).length : 0;
