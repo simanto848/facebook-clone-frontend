@@ -45,6 +45,7 @@ import { ChatMessageActions } from "./ChatMessageActions";
 import { ChatDateSeparator } from "./ChatDateSeparator";
 import { ChatEmptySearchState } from "./ChatEmptySearchState";
 import { ChatCallMessageBadge } from "./ChatCallMessageBadge";
+import { ChatMessageReactions } from "./ChatMessageReactions";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -433,17 +434,7 @@ export default function ChatWindow() {
 
                       {/* Reaction Badges */}
                       {msg.reactions && Object.keys(msg.reactions).length > 0 && (
-                        <div className={`flex items-center gap-1 mt-0.5 ${isMe ? "justify-end" : "justify-start"}`}>
-                          {Object.entries(msg.reactions).map(([emoji, count]) => (
-                            <span
-                              key={emoji}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#1f2937] border border-blue-500/30 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs"
-                            >
-                              <span>{emoji}</span>
-                              <span className="text-[9px] text-blue-400">{count}</span>
-                            </span>
-                          ))}
-                        </div>
+                        <ChatMessageReactions reactions={msg.reactions} isMe={isMe} />
                       )}
 
                       {/* Time & Edit Status */}
