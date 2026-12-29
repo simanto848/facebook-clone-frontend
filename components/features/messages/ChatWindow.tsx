@@ -43,6 +43,7 @@ import { ChatScrollBottomButton } from "./ChatScrollBottomButton";
 import { ChatMessageForm } from "./ChatMessageForm";
 import { ChatMessageActions } from "./ChatMessageActions";
 import { ChatDateSeparator } from "./ChatDateSeparator";
+import { ChatEmptySearchState } from "./ChatEmptySearchState";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -321,9 +322,7 @@ export default function ChatWindow() {
             <ChatDateSeparator />
 
             {displayedMessages.length === 0 && inChatSearchQuery.trim() && (
-              <div className="py-12 text-center text-xs text-slate-400">
-                No messages found matching &quot;{inChatSearchQuery}&quot;
-              </div>
+              <ChatEmptySearchState query={inChatSearchQuery} />
             )}
 
             <div className="space-y-4">
