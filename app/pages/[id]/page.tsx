@@ -17,6 +17,7 @@ import { PageNavigationTabs } from "@/components/features/page/PageNavigationTab
 import { PageCoverBanner } from "@/components/features/page/PageCoverBanner";
 import { PagePostComposer } from "@/components/features/page/PagePostComposer";
 import { PageTimelineSection } from "@/components/features/page/PageTimelineSection";
+import { PageNotFoundState } from "@/components/features/page/PageNotFoundState";
 import { pageService } from "@/services/pageService";
 import { mapBackendPostToPostType, PostType, usePostStore } from "@/store/postStore";
 import { useChatStore } from "@/store/chatStore";
@@ -267,19 +268,7 @@ export default function BrandPageDetailPage({ params }: PageProps) {
                 <Loader label="Loading Page details..." />
               </div>
             ) : !page ? (
-              <div className="space-y-4">
-                <button
-                  onClick={() => router.back()}
-                  className="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition"
-                >
-                  <ArrowLeft size={16} /> Back
-                </button>
-                <EmptyState
-                  icon={<Flag size={36} className="text-slate-400" />}
-                  title="Page Not Found"
-                  description="This official page or brand community does not exist or has been removed."
-                />
-              </div>
+              <PageNotFoundState onBack={() => router.back()} />
             ) : (
               <>
                 {/* Header Back Button */}
