@@ -16,6 +16,7 @@ import { StoryTypographyControls } from "./StoryTypographyControls";
 import { StoryTextEditor } from "./StoryTextEditor";
 import { StoriesScrollButtons } from "./StoriesScrollButtons";
 import { CreateStoryCard } from "./CreateStoryCard";
+import { StoryPreviewTile } from "./StoryPreviewTile";
 import { Dialog, Button, Input, Select, Avatar } from "@/components/ui";
 
 const GRADIENT_THEMES = [
@@ -199,45 +200,17 @@ export default function Stories() {
 
         {/* Stories List Cards */}
         {stories.map((story, index) => (
-          <div
+          <StoryPreviewTile
             key={story.id}
+            type={story.type}
+            content={story.content}
+            authorName={story.author.name}
+            authorAvatar={story.author.avatar}
             onClick={() => {
               setActiveStoryIndex(index);
               viewStory(story.id);
             }}
-            className="relative h-44 w-28 shrink-0 rounded-2xl border border-[#1f2937] bg-[#111827] overflow-hidden cursor-pointer hover:border-blue-500 hover:scale-[1.02] transition-all group shadow-md"
-          >
-            {story.type === "text" ? (
-              <div className="h-full w-full bg-linear-to-br from-indigo-900 via-purple-900 to-slate-900 p-3 flex items-center justify-center text-center">
-                <p className="text-xs font-bold text-white line-clamp-4">{story.content}</p>
-              </div>
-            ) : story.type === "video" ? (
-              <div className="relative h-full w-full bg-black">
-                <video src={story.content} className="h-full w-full object-cover" />
-              </div>
-            ) : (
-              <Image
-                src={story.content}
-                fill
-                sizes="112px"
-                className="object-cover group-hover:scale-105 transition duration-300"
-                alt={story.author.name}
-              />
-            )}
-
-            <div className="absolute inset-0 bg-linear-to-b from-black/50 via-transparent to-black/70 pointer-events-none" />
-
-            {/* Author Avatar with Ring */}
-            <div className="absolute top-2.5 left-2.5 z-10 ring-2 ring-blue-500 rounded-full">
-              <Avatar src={story.author.avatar} name={story.author.name} size="xs" />
-            </div>
-
-            <div className="absolute bottom-2.5 left-2 right-2 z-10">
-              <p className="text-[10px] font-bold text-white truncate drop-shadow-md">
-                {story.author.name}
-              </p>
-            </div>
-          </div>
+          />
         ))}
       </div>
 
