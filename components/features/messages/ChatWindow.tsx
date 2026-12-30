@@ -47,6 +47,7 @@ import { ChatEmptySearchState } from "./ChatEmptySearchState";
 import { ChatCallMessageBadge } from "./ChatCallMessageBadge";
 import { ChatMessageReactions } from "./ChatMessageReactions";
 import { ChatEmptySelection } from "./ChatEmptySelection";
+import { ChatHeaderUser } from "./ChatHeaderUser";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -222,38 +223,13 @@ export default function ChatWindow() {
         <div className="flex flex-1 flex-col h-full overflow-hidden relative">
           {/* HEADER */}
           <div className="flex items-center justify-between border-b border-[#1f2937] px-4 md:px-6 py-4 shrink-0">
-            <div className="flex items-center gap-3 md:gap-4">
-              {/* Mobile Back Button */}
-              <button
-                onClick={() => setActiveConversationId(null)}
-                className="md:hidden flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f2937] text-slate-400 hover:text-white transition"
-              >
-                <ArrowLeft size={20} />
-              </button>
-
-              {/* Avatar */}
-              <div className="relative h-11 w-11 overflow-hidden rounded-full">
-                <Image
-                  src={activeConversation.avatar}
-                  alt={activeConversation.name}
-                  fill
-                  sizes="44px"
-                  className="object-cover"
-                />
-
-                {activeConversation.online && (
-                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#111827] bg-green-500" />
-                )}
-              </div>
-
-              {/* User Info */}
-              <div>
-                <h2 className="font-semibold text-white text-sm md:text-base">{activeConversation.name}</h2>
-                <p className="text-xs text-green-400">
-                  {isRecipientTyping ? "Typing..." : activeConversation.online ? "Active now" : "Offline"}
-                </p>
-              </div>
-            </div>
+            <ChatHeaderUser
+              name={activeConversation.name}
+              avatar={activeConversation.avatar}
+              online={activeConversation.online}
+              isTyping={isRecipientTyping}
+              onBack={() => setActiveConversationId(null)}
+            />
 
             {/* Actions */}
             <ChatHeaderActions
