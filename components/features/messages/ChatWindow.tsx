@@ -48,6 +48,7 @@ import { ChatCallMessageBadge } from "./ChatCallMessageBadge";
 import { ChatMessageReactions } from "./ChatMessageReactions";
 import { ChatEmptySelection } from "./ChatEmptySelection";
 import { ChatHeaderUser } from "./ChatHeaderUser";
+import { ChatDeletedBubble } from "./ChatDeletedBubble";
 
 export default function ChatWindow() {
   const [showInfoPanel, setShowInfoPanel] = useState(false);
@@ -360,9 +361,7 @@ export default function ChatWindow() {
                           onCancel={() => setEditingMsgIndex(null)}
                         />
                       ) : msg.isDeleted ? (
-                        <div className="rounded-2xl px-4 py-2.5 text-xs italic text-slate-400 bg-[#1f2937]/50 border border-slate-700/40">
-                          This message was deleted
-                        </div>
+                        <ChatDeletedBubble />
                       ) : msg.text.startsWith("data:audio/") || msg.text.includes(".webm") || msg.text.includes("[Voice Note]") ? (
                         <AudioPlayer src={msg.text} isMe={isMe} />
                       ) : msg.text.startsWith("data:image/") || msg.text.match(/\.(png|jpg|jpeg|webp|gif)$/i) ? (
