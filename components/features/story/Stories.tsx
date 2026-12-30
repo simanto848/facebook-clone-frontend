@@ -14,6 +14,7 @@ import { DeleteStoryDialog } from "./DeleteStoryDialog";
 import { StoryGradientSelector } from "./StoryGradientSelector";
 import { StoryTypographyControls } from "./StoryTypographyControls";
 import { StoryTextEditor } from "./StoryTextEditor";
+import { StoriesScrollButtons } from "./StoriesScrollButtons";
 import { Dialog, Button, Input, Select, Avatar } from "@/components/ui";
 
 const GRADIENT_THEMES = [
@@ -175,29 +176,13 @@ export default function Stories() {
 
   return (
     <div className="relative w-full group/stories">
-      {/* Scroll Left Button */}
-      {canScrollLeft && (
-        <button
-          type="button"
-          onClick={handleScrollLeft}
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 h-9 w-9 rounded-full bg-slate-900/90 border border-slate-700 text-white flex items-center justify-center hover:bg-blue-600 hover:border-blue-500 shadow-xl transition opacity-90 hover:opacity-100"
-          aria-label="Scroll left"
-        >
-          <ChevronLeft size={20} />
-        </button>
-      )}
-
-      {/* Scroll Right Button */}
-      {canScrollRight && stories.length > 2 && (
-        <button
-          type="button"
-          onClick={handleScrollRight}
-          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 h-9 w-9 rounded-full bg-slate-900/90 border border-slate-700 text-white flex items-center justify-center hover:bg-blue-600 hover:border-blue-500 shadow-xl transition opacity-90 hover:opacity-100"
-          aria-label="Scroll right"
-        >
-          <ChevronRight size={20} />
-        </button>
-      )}
+      {/* Scroll Buttons */}
+      <StoriesScrollButtons
+        canScrollLeft={canScrollLeft}
+        canScrollRight={canScrollRight && stories.length > 2}
+        onScrollLeft={handleScrollLeft}
+        onScrollRight={handleScrollRight}
+      />
 
       <div
         ref={scrollContainerRef}
