@@ -29,6 +29,7 @@ import { PostHiddenBanner } from "./PostHiddenBanner";
 import { PostPinnedBanner } from "./PostPinnedBanner";
 import { PostEditForm } from "./PostEditForm";
 import { PostHeaderMetaBar } from "./PostHeaderMetaBar";
+import { PostAuthorInfo } from "./PostAuthorInfo";
 import { Dialog, Button } from "@/components/ui";
 import { reactionService } from "@/services/reactionService";
 import { bookmarkService } from "@/services/bookmarkService";
@@ -287,33 +288,12 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
 
       {/* Header */}
       <div className="flex items-center justify-between p-5">
-        <div className="flex items-center gap-3">
-          <Link
-            href={post.author.username === "alex" ? "/profile" : `/profile/${post.author.username}`}
-            className="relative h-11 w-11 overflow-hidden rounded-full border border-[#1f2937] hover:opacity-85 transition shrink-0"
-          >
-            <Image
-              src={post.author.avatar}
-              alt={post.author.name}
-              fill
-              sizes="44px"
-              className="object-cover"
-            />
-          </Link>
-
-          <div>
-            <div className="flex items-center gap-2">
-              <Link
-                href={post.author.username === "alex" ? "/profile" : `/profile/${post.author.username}`}
-                className="font-semibold text-white text-sm hover:underline hover:cursor-pointer"
-              >
-                {post.author.name}
-              </Link>
-              {post.type === "shared" && (
-                <span className="text-xs text-slate-500 font-medium">shared a post</span>
-              )}
-            </div>
-
+        <PostAuthorInfo
+          username={post.author.username}
+          name={post.author.name}
+          avatar={post.author.avatar}
+          isShared={post.type === "shared"}
+          metaBar={
             <PostHeaderMetaBar
               createdAt={post.createdAt}
               visibilityIcon={getVisibilityIcon(post.visibility)}
@@ -331,8 +311,8 @@ export default function PostCard({ post, defaultShowComments = false }: Props) {
               onCopyText={handleCopyPostText}
               onCycleTextSize={cycleTextSize}
             />
-          </div>
-        </div>
+          }
+        />
 
         <PostDropdown
           postId={post.id}
