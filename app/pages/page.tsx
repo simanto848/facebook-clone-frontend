@@ -11,6 +11,7 @@ import BrandPageCard from "@/components/features/page/BrandPageCard";
 import CreatePageModal, { CreatePageFormData } from "@/components/features/page/CreatePageModal";
 import { PagesFilterBar } from "@/components/features/page/PagesFilterBar";
 import { PagesEmptyState } from "@/components/features/page/PagesEmptyState";
+import { PagesSearchInput } from "@/components/features/page/PagesSearchInput";
 import {
   PageHeader,
   Card,
@@ -287,16 +288,7 @@ export default function PagesHubPage() {
             />
 
             {/* Search filter input */}
-            <div className="relative">
-              <Input
-                placeholder="Search pages by name, category, or description..."
-                leftIcon={<Search size={16} />}
-                clearable
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-[#111827] border-[#1f2937] text-sm py-2.5"
-              />
-            </div>
+            <PagesSearchInput value={searchQuery} onChange={setSearchQuery} />
 
             <Tabs
               tabs={pageTabs}
