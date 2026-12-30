@@ -15,6 +15,7 @@ import { StoryGradientSelector } from "./StoryGradientSelector";
 import { StoryTypographyControls } from "./StoryTypographyControls";
 import { StoryTextEditor } from "./StoryTextEditor";
 import { StoriesScrollButtons } from "./StoriesScrollButtons";
+import { CreateStoryCard } from "./CreateStoryCard";
 import { Dialog, Button, Input, Select, Avatar } from "@/components/ui";
 
 const GRADIENT_THEMES = [
@@ -190,27 +191,11 @@ export default function Stories() {
         className="flex gap-3 overflow-x-auto custom-scrollbar pb-2 pt-1 select-none scroll-smooth"
       >
         {/* Create Story Card */}
-        <div
+        <CreateStoryCard
+          avatarUrl={authUser?.avatar || "https://images.unsplash.com/photo-1779040622687-42bb00790c67?w=500"}
+          alt={authUser?.displayName || "My Avatar"}
           onClick={() => setShowCreateModal(true)}
-          className="relative h-44 w-28 shrink-0 rounded-2xl border border-[#1f2937] bg-[#111827] overflow-hidden cursor-pointer hover:border-blue-500/50 hover:scale-[1.02] transition-all group"
-        >
-          <div className="relative h-32 w-full bg-[#1f2937]">
-            <Image
-              src={authUser?.avatar || "https://images.unsplash.com/photo-1779040622687-42bb00790c67?w=500"}
-              fill
-              sizes="112px"
-              className="object-cover group-hover:scale-105 transition duration-300"
-              alt={authUser?.displayName || "My Avatar"}
-            />
-            <div className="absolute inset-0 bg-black/20" />
-          </div>
-          <div className="absolute top-26 left-1/2 -translate-x-1/2 h-8 w-8 rounded-full bg-blue-600 border-2 border-[#111827] flex items-center justify-center text-white shadow-lg">
-            <Plus size={18} />
-          </div>
-          <div className="h-12 pt-4 text-center">
-            <p className="text-[11px] font-bold text-white leading-tight">Create Story</p>
-          </div>
-        </div>
+        />
 
         {/* Stories List Cards */}
         {stories.map((story, index) => (
