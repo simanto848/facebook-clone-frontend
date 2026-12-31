@@ -10,6 +10,7 @@ import { ClearNotificationsModal } from "@/components/features/notification/Clea
 import { NotificationsHeader } from "@/components/features/notification/NotificationsHeader";
 import { NotificationsFilterBar } from "@/components/features/notification/NotificationsFilterBar";
 import { NotificationRowItem } from "@/components/features/notification/NotificationRowItem";
+import { NotificationsToastBanner } from "@/components/features/notification/NotificationsToastBanner";
 import { notificationService } from "@/services/notificationService";
 import { friendshipService } from "@/services/friendshipService";
 
@@ -305,12 +306,7 @@ export default function NotificationsPage() {
         onMarkAllAsRead={handleMarkAllAsRead}
       />
 
-      {readBanner && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-xl text-xs flex items-center gap-2 animate-in fade-in duration-200">
-          <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
-          <span>{readBanner}</span>
-        </div>
-      )}
+      {readBanner && <NotificationsToastBanner message={readBanner} />}
 
       {/* Controls & Filters */}
       <NotificationsFilterBar
