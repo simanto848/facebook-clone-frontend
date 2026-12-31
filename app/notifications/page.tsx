@@ -11,7 +11,7 @@ import { NotificationsHeader } from "@/components/features/notification/Notifica
 import { NotificationsFilterBar } from "@/components/features/notification/NotificationsFilterBar";
 import { NotificationRowItem } from "@/components/features/notification/NotificationRowItem";
 import { NotificationsToastBanner } from "@/components/features/notification/NotificationsToastBanner";
-import { NotificationsEmptyState } from "@/components/features/notification/NotificationsEmptyState";
+import { NotificationsListSection } from "@/components/features/notification/NotificationsListSection";
 import { notificationService } from "@/services/notificationService";
 import { friendshipService } from "@/services/friendshipService";
 
@@ -322,23 +322,16 @@ export default function NotificationsPage() {
       />
 
       {/* Notifications List */}
-      <div className="bg-card border border-border/40 rounded-2xl shadow-sm divide-y divide-border/30 overflow-hidden">
-        {filteredNotifications.length === 0 ? (
-          <NotificationsEmptyState searchQuery={searchQuery} activeTab={activeTab} />
-        ) : (
-          filteredNotifications.map((item) => (
-            <NotificationRowItem
-              key={item.id}
-              item={item}
-              requestStatus={requestStatus[item.id]}
-              onAcceptRequest={handleAcceptRequest}
-              onDeclineRequest={handleDeclineRequest}
-              onMarkSingleAsRead={handleMarkSingleAsRead}
-              onDeleteNotification={handleDeleteNotification}
-            />
-          ))
-        )}
-      </div>
+      <NotificationsListSection
+        notifications={filteredNotifications}
+        searchQuery={searchQuery}
+        activeTab={activeTab}
+        requestStatus={requestStatus}
+        onAcceptRequest={handleAcceptRequest}
+        onDeclineRequest={handleDeclineRequest}
+        onMarkSingleAsRead={handleMarkSingleAsRead}
+        onDeleteNotification={handleDeleteNotification}
+      />
 
       {/* Clear All Confirmation Dialog */}
       <ClearNotificationsModal
