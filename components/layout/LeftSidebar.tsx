@@ -9,6 +9,7 @@ import { usePostStore } from "@/store/postStore";
 import { useAuthStore } from "@/store/authStore";
 import { callService } from "@/services/callService";
 import { User, LogIn, ChevronDown, ChevronUp, Pin, X, RotateCcw, Plus } from "lucide-react";
+import { LeftSidebarUserCard } from "./LeftSidebarUserCard";
 
 interface ShortcutItem {
   id: string;
@@ -112,27 +113,11 @@ const LeftSidebar = () => {
     <aside className="w-72 min-h-screen bg-[#111827] border-r border-[#1f2937] p-5 flex flex-col justify-between">
       <div>
         {user ? (
-          <Link href="/profile" className="flex items-center gap-3 mb-8 group cursor-pointer">
-            <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 bg-linear-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
-              {user.avatar ? (
-                <Image
-                  src={user.avatar}
-                  alt={user.displayName || user.username}
-                  fill
-                  sizes="48px"
-                  className="object-cover group-hover:scale-105 transition"
-                />
-              ) : (
-                <User size={24} className="text-white" />
-              )}
-              <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-[#111827] bg-emerald-500 shadow-xs" />
-            </div>
-
-            <div className="overflow-hidden">
-              <h2 className="font-semibold text-white group-hover:text-blue-400 transition truncate">{user.displayName || user.username}</h2>
-              <p className="text-sm text-slate-400 truncate">@{user.username}</p>
-            </div>
-          </Link>
+          <LeftSidebarUserCard
+            avatar={user.avatar}
+            displayName={user.displayName}
+            username={user.username}
+          />
         ) : (
           <div className="mb-8 p-4 rounded-2xl border border-[#1f2937] bg-[#1f2937]/30 space-y-3">
             <div>
