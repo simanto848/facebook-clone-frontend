@@ -11,6 +11,7 @@ import { NotificationsHeader } from "@/components/features/notification/Notifica
 import { NotificationsFilterBar } from "@/components/features/notification/NotificationsFilterBar";
 import { NotificationRowItem } from "@/components/features/notification/NotificationRowItem";
 import { NotificationsToastBanner } from "@/components/features/notification/NotificationsToastBanner";
+import { NotificationsEmptyState } from "@/components/features/notification/NotificationsEmptyState";
 import { notificationService } from "@/services/notificationService";
 import { friendshipService } from "@/services/friendshipService";
 
@@ -323,19 +324,7 @@ export default function NotificationsPage() {
       {/* Notifications List */}
       <div className="bg-card border border-border/40 rounded-2xl shadow-sm divide-y divide-border/30 overflow-hidden">
         {filteredNotifications.length === 0 ? (
-          <div className="p-8">
-            <EmptyState
-              icon={<Bell className="w-10 h-10 text-muted-foreground" />}
-              title="No notifications found"
-              description={
-                searchQuery
-                  ? "No notifications match your search query."
-                  : activeTab === "unread"
-                  ? "You are all caught up! No unread notifications."
-                  : "You don't have any notifications at the moment."
-              }
-            />
-          </div>
+          <NotificationsEmptyState searchQuery={searchQuery} activeTab={activeTab} />
         ) : (
           filteredNotifications.map((item) => (
             <NotificationRowItem
