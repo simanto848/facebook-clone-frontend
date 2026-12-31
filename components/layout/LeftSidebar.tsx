@@ -12,6 +12,7 @@ import { User, LogIn, ChevronDown, ChevronUp, Pin, X, RotateCcw, Plus } from "lu
 import { LeftSidebarUserCard } from "./LeftSidebarUserCard";
 import { LeftSidebarGuestCard } from "./LeftSidebarGuestCard";
 import { LeftSidebarShortcutsSection, type ShortcutItem } from "./LeftSidebarShortcutsSection";
+import { LeftSidebarNavList } from "./LeftSidebarNavList";
 
 const DEFAULT_SHORTCUTS: ShortcutItem[] = [
   { id: "sc-1", name: "Next.js Developers", href: "/groups", emoji: "⚡" },
@@ -118,34 +119,12 @@ const LeftSidebar = () => {
         )}
 
         {/* Navigation */}
-        <nav className="space-y-1">
-          {(isExpanded ? LeftSidebarItems : LeftSidebarItems.slice(0, 6)).map((item) => {
-            const isConnections = item.label === "Connections";
-            const badgeValue = isConnections ? connectionRequests.length : undefined;
-            return (
-              <Sidebaritem
-                key={item.label}
-                icon={item.icon}
-                label={item.label}
-                href={item.href}
-                badge={badgeValue}
-              />
-            );
-          })}
-
-          {LeftSidebarItems.length > 6 && (
-            <button
-              type="button"
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="flex items-center gap-3 w-full p-3 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition cursor-pointer text-sm font-semibold"
-            >
-              <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300">
-                {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-              </div>
-              <span>{isExpanded ? "See Less" : `See More (${LeftSidebarItems.length - 6})`}</span>
-            </button>
-          )}
-        </nav>
+        <LeftSidebarNavList
+          items={LeftSidebarItems}
+          isExpanded={isExpanded}
+          onToggleExpand={() => setIsExpanded(!isExpanded)}
+          connectionsBadgeCount={connectionRequests.length}
+        />
 
         {/* Your Shortcuts Section */}
         <LeftSidebarShortcutsSection
