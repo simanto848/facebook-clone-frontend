@@ -7,6 +7,7 @@ import { useChatStore } from "@/store/chatStore";
 import { CreateGroupModal } from "../chat/CreateGroupModal";
 import { ConversationListHeader } from "./ConversationListHeader";
 import { ConversationListSearch } from "./ConversationListSearch";
+import { ConversationFilterPills } from "./ConversationFilterPills";
 
 export default function ConversationList() {
   const { conversations, activeConversationId, setActiveConversationId, fetchConversations, markConversationAsRead } = useChatStore();
@@ -131,55 +132,19 @@ export default function ConversationList() {
         />
 
         {/* Filter Pills */}
-        <div className="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-1.5">
-            {[
-              { id: "all" as const, label: "All", count: activeNonArchived.length },
-              { id: "unread" as const, label: "Unread", count: unreadCount },
-              { id: "online" as const, label: "Online", count: onlineCount },
-              { id: "groups" as const, label: "Groups", count: groupsCount },
-              { id: "muted" as const, label: "Muted", count: mutedCount },
-              { id: "archived" as const, label: "Archived", count: archivedCount },
-            ].map((tab) => {
-              const isActive = filterTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilterTab(tab.id)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
-                    isActive
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "bg-[#1f2937]/70 text-slate-400 hover:text-white hover:bg-[#1f2937]"
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  {tab.count > 0 && (
-                    <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                        isActive ? "bg-white/20 text-white" : "bg-slate-700 text-slate-400"
-                      }`}
-                    >
-                      {tab.count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {unreadCount > 0 && (
-            <button
-              type="button"
-              onClick={handleMarkAllAsRead}
-              className="flex items-center gap-1 text-[11px] text-blue-400 hover:text-blue-300 transition font-medium whitespace-nowrap px-1 cursor-pointer"
-              title="Mark all conversations as read"
-            >
-              <CheckCheck size={13} />
-              <span>Read all</span>
-            </button>
-          )}
-        </div>
+        <ConversationFilterPills
+          activeTab={filterTab}
+          onSelectTab={setFilterTab}
+          counts={{
+            all: activeNonArchived.length,
+            unread: unreadCount,
+            online: onlineCount,
+            groups: groupsCount,
+            muted: mutedCount,
+            archived: archivedCount,
+          }}
+          onMarkAllRead={handleMarkAllAsRead}
+        />
       </div>
 
       <CreateGroupModal
