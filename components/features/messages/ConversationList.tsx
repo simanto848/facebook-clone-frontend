@@ -5,6 +5,7 @@ import { Search, Users, X, CheckCheck, MessageSquare, Pin, BellOff, Bell, Archiv
 import Image from "next/image";
 import { useChatStore } from "@/store/chatStore";
 import { CreateGroupModal } from "../chat/CreateGroupModal";
+import { ConversationListHeader } from "./ConversationListHeader";
 
 export default function ConversationList() {
   const { conversations, activeConversationId, setActiveConversationId, fetchConversations, markConversationAsRead } = useChatStore();
@@ -119,18 +120,7 @@ export default function ConversationList() {
   return (
     <div className="h-full">
       <div className="p-5 space-y-4">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-white">Messages</h1>
-
-          <button
-            onClick={() => setIsGroupModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white border border-blue-500/30 transition text-xs font-bold cursor-pointer"
-            title="Create new group chat"
-          >
-            <Users size={14} />
-            <span>+ Group</span>
-          </button>
-        </div>
+        <ConversationListHeader onCreateGroup={() => setIsGroupModalOpen(true)} />
 
         {/* Search input with clear button */}
         <div className="flex items-center rounded-xl bg-[#1f2937] px-4 relative">
