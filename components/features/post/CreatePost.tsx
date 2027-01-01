@@ -15,6 +15,7 @@ import { CreatePostImageGallery } from "./CreatePostImageGallery";
 import { CreatePostFormatToolbar } from "./CreatePostFormatToolbar";
 import { CreatePostQuickChips } from "./CreatePostQuickChips";
 import { CreatePostVideoField } from "./CreatePostVideoField";
+import { CreatePostFeelingBadge } from "./CreatePostFeelingBadge";
 
 export default function CreatePost() {
   const { createPost } = usePostStore();
@@ -178,19 +179,12 @@ export default function CreatePost() {
 
           <div className="flex-1 space-y-3">
             {feeling && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium">
-                <span>
-                  {feeling.type === "activity" ? `${feeling.emoji} ${feeling.label}` : `is feeling ${feeling.emoji} ${feeling.label}`}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setFeeling(null)}
-                  className="hover:text-white transition ml-0.5 cursor-pointer"
-                  title="Remove feeling"
-                >
-                  <X size={12} />
-                </button>
-              </div>
+              <CreatePostFeelingBadge
+                emoji={feeling.emoji}
+                label={feeling.label}
+                type={feeling.type}
+                onRemove={() => setFeeling(null)}
+              />
             )}
 
             {/* Markdown Text Formatting Toolbar */}
