@@ -14,6 +14,7 @@ import { CreatePostArticleFields } from "./CreatePostArticleFields";
 import { CreatePostImageGallery } from "./CreatePostImageGallery";
 import { CreatePostFormatToolbar } from "./CreatePostFormatToolbar";
 import { CreatePostQuickChips } from "./CreatePostQuickChips";
+import { CreatePostVideoField } from "./CreatePostVideoField";
 
 export default function CreatePost() {
   const { createPost } = usePostStore();
@@ -225,16 +226,7 @@ export default function CreatePost() {
             )}
 
             {type === "video" && (
-              <div className="rounded-xl border border-[#1f2937] bg-[#0f172a]/50 p-4 space-y-3">
-                <span className="text-xs font-bold text-slate-300">Video Upload</span>
-                <input
-                  type="text"
-                  placeholder="Paste mp4 video URL (or leave blank for mock video)..."
-                  value={videoUrl}
-                  onChange={(e) => setVideoUrl(e.target.value)}
-                  className="w-full rounded-lg border border-[#1f2937] bg-[#111827] px-3 py-2 text-xs text-white outline-none focus:border-blue-500"
-                />
-              </div>
+              <CreatePostVideoField videoUrl={videoUrl} onChange={setVideoUrl} />
             )}
 
             {type === "poll" && (
