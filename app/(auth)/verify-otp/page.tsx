@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ShieldCheck, Loader2 } from "lucide-react";
 import { verifyOtpAction } from "./actions";
 import { VerifyOtpHeroPanel } from "@/components/features/auth/VerifyOtpHeroPanel";
+import { VerifyOtpAlerts } from "@/components/features/auth/VerifyOtpAlerts";
 
 function VerifyOtpContent() {
   const router = useRouter();
@@ -157,24 +158,11 @@ function VerifyOtpContent() {
 
           <p className="mt-2 text-slate-400">Enter the 6-digit code sent to your email.</p>
 
-          {errorMsg && (
-            <div className="mt-6 p-4 text-sm text-red-400 bg-red-950/30 border border-red-500/30 rounded-xl">
-              {errorMsg}
-            </div>
-          )}
-
-          {successMsg && (
-            <div className="mt-6 p-4 text-sm text-green-400 bg-green-950/30 border border-green-500/30 rounded-xl">
-              {successMsg}
-            </div>
-          )}
-
-          {tokenFromUrl && loading && (
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 text-slate-400">
-              <Loader2 className="animate-spin text-blue-500" size={32} />
-              <p>Verifying link automatically...</p>
-            </div>
-          )}
+          <VerifyOtpAlerts
+            errorMsg={errorMsg}
+            successMsg={successMsg}
+            isAutoVerifying={Boolean(tokenFromUrl && loading)}
+          />
 
           {!tokenFromUrl && (
             <form onSubmit={handleSubmit}>
