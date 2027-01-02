@@ -16,6 +16,7 @@ import { CreatePostFormatToolbar } from "./CreatePostFormatToolbar";
 import { CreatePostQuickChips } from "./CreatePostQuickChips";
 import { CreatePostVideoField } from "./CreatePostVideoField";
 import { CreatePostFeelingBadge } from "./CreatePostFeelingBadge";
+import { CreatePostTypeTabs } from "./CreatePostTypeTabs";
 
 export default function CreatePost() {
   const { createPost } = usePostStore();
@@ -253,53 +254,13 @@ export default function CreatePost() {
 
         <div className="flex items-center justify-between p-4 bg-[#111827]/10">
           {/* Post Type Selector Tabs */}
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:bg-[#1f2937] transition"
-            >
-              <Images className="w-4 h-4 text-[#7aa2ff]" />
-              <span>Gallery</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:bg-[#1f2937] transition"
-            >
-              <Video className="w-4 h-4 text-[#ffb088]" />
-              <span>Video</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setType("poll")}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition ${
-                type === "poll" ? "bg-green-500/20 text-green-400" : "text-slate-400 hover:bg-[#1f2937]"
-              }`}
-            >
-              <BarChart2 className="w-4 h-4 text-green-400" />
-              <span>Poll</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setType("article")}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition ${
-                type === "article" ? "bg-purple-500/20 text-purple-400" : "text-slate-400 hover:bg-[#1f2937]"
-              }`}
-            >
-              <BookOpen className="w-4 h-4 text-purple-400" />
-              <span>Article</span>
-            </button>
-
-            {/* Feeling / Mood Picker */}
-            <CreatePostFeelingPicker
-              feeling={feeling}
-              onSelectFeeling={setFeeling}
-            />
-          </div>
+          <CreatePostTypeTabs
+            activeType={type}
+            feeling={feeling}
+            onOpenModal={() => setIsModalOpen(true)}
+            onSelectType={setType}
+            onSelectFeeling={setFeeling}
+          />
 
           <div className="flex items-center gap-3">
             {content.trim().length > 0 && (
