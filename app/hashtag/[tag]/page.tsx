@@ -13,6 +13,7 @@ import { HashtagHeaderActions } from "@/components/features/hashtag/HashtagHeade
 import { TrendingTopicsBar } from "@/components/features/hashtag/TrendingTopicsBar";
 import { HashtagPostComposer } from "@/components/features/hashtag/HashtagPostComposer";
 import { HashtagPostsFeed } from "@/components/features/hashtag/HashtagPostsFeed";
+import { HashtagFollowToast } from "@/components/features/hashtag/HashtagFollowToast";
 import Image from "next/image";
 import { Hash, Flame, Bell, Loader2, Sparkles, TrendingUp, Check, Send, Plus, Clock, Image as ImageIcon, FileText, Filter, Share2, Search, X, LayoutGrid, List, MessageCircle, Heart } from "lucide-react";
 import { usePostStore, mapBackendPostToPostType, PostType } from "@/store/postStore";
@@ -297,12 +298,7 @@ export default function HashtagPage() {
               }
             />
 
-            {followFeedback && (
-              <div className="p-3 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-xl text-xs flex items-center gap-2 animate-in fade-in duration-200">
-                <Check size={14} className="text-blue-400 shrink-0" />
-                <span>{followFeedback}</span>
-              </div>
-            )}
+            {followFeedback && <HashtagFollowToast message={followFeedback} />}
 
             {/* Trending Topics Pill Bar */}
             <TrendingTopicsBar currentTag={tag} topics={trendingTopics} />
