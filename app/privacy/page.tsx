@@ -29,6 +29,7 @@ import {
   PasswordStrength,
 } from "@/components/ui";
 import { PrivacyInteractionsCard } from "@/components/features/privacy/PrivacyInteractionsCard";
+import { PrivacyPasswordCard } from "@/components/features/privacy/PrivacyPasswordCard";
 
 export default function PrivacySecurityPage() {
   const [activeTab, setActiveTab] = useState<"privacy" | "security">("privacy");
@@ -151,53 +152,16 @@ export default function PrivacySecurityPage() {
 
             {activeTab === "security" && (
               <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base">
-                      <KeyRound size={18} className="text-blue-400" />
-                      Update Password
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <form onSubmit={handlePasswordSubmit} className="space-y-4">
-                      <Input
-                        label="Current Password"
-                        type="password"
-                        placeholder="••••••••"
-                        value={currentPassword}
-                        onChange={(e) => setCurrentPassword(e.target.value)}
-                        required
-                      />
-
-                      <PasswordStrength
-                        label="New Password"
-                        value={newPassword}
-                        onChange={(e) => setNewPassword(e.target.value)}
-                      />
-
-                      <Input
-                        label="Confirm New Password"
-                        type="password"
-                        placeholder="••••••••"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        required
-                      />
-
-                      <div className="flex items-center justify-between pt-2">
-                        {passwordSaved && (
-                          <div className="flex items-center gap-2 text-green-400 text-xs font-bold">
-                            <Check size={16} />
-                            <span>Password updated successfully!</span>
-                          </div>
-                        )}
-                        <Button variant="primary" type="submit">
-                          Save Password
-                        </Button>
-                      </div>
-                    </form>
-                  </CardContent>
-                </Card>
+                <PrivacyPasswordCard
+                  currentPassword={currentPassword}
+                  onCurrentPasswordChange={setCurrentPassword}
+                  newPassword={newPassword}
+                  onNewPasswordChange={setNewPassword}
+                  confirmPassword={confirmPassword}
+                  onConfirmPasswordChange={setConfirmPassword}
+                  passwordSaved={passwordSaved}
+                  onSubmit={handlePasswordSubmit}
+                />
 
                 <Card>
                   <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
