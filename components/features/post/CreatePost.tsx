@@ -17,6 +17,7 @@ import { CreatePostQuickChips } from "./CreatePostQuickChips";
 import { CreatePostVideoField } from "./CreatePostVideoField";
 import { CreatePostFeelingBadge } from "./CreatePostFeelingBadge";
 import { CreatePostTypeTabs } from "./CreatePostTypeTabs";
+import { CreatePostSubmitArea } from "./CreatePostSubmitArea";
 
 export default function CreatePost() {
   const { createPost } = usePostStore();
@@ -262,21 +263,11 @@ export default function CreatePost() {
             onSelectFeeling={setFeeling}
           />
 
-          <div className="flex items-center gap-3">
-            {content.trim().length > 0 && (
-              <span className="text-[11px] font-mono text-slate-400 bg-[#0f172a] px-2.5 py-1 rounded-full border border-[#1f2937]/70">
-                {content.length} chars • {content.trim().split(/\s+/).filter(Boolean).length} words
-              </span>
-            )}
-            <button
-              onClick={handlePost}
-              disabled={submitting}
-              className="flex items-center gap-1.5 bg-blue-600 text-white font-semibold text-xs px-6 py-2.5 rounded-full hover:bg-blue-700 transition shadow-lg shadow-blue-600/10 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {submitting && <Loader2 size={13} className="animate-spin" />}
-              <span>{submitting ? "Posting..." : "Post"}</span>
-            </button>
-          </div>
+          <CreatePostSubmitArea
+            content={content}
+            submitting={submitting}
+            onPost={handlePost}
+          />
         </div>
       </div>
 
