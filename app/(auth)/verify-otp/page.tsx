@@ -7,6 +7,7 @@ import { ArrowLeft, ShieldCheck, Loader2 } from "lucide-react";
 import { verifyOtpAction } from "./actions";
 import { VerifyOtpHeroPanel } from "@/components/features/auth/VerifyOtpHeroPanel";
 import { VerifyOtpAlerts } from "@/components/features/auth/VerifyOtpAlerts";
+import { VerifyOtpDigitInputs } from "@/components/features/auth/VerifyOtpDigitInputs";
 
 function VerifyOtpContent() {
   const router = useRouter();
@@ -167,39 +168,14 @@ function VerifyOtpContent() {
           {!tokenFromUrl && (
             <form onSubmit={handleSubmit}>
               {/* OTP Inputs */}
-              <div className="mt-10 flex justify-between gap-3">
-                {otp.map((digit, index) => (
-                  <input
-                    key={index}
-                    type="text"
-                    maxLength={1}
-                    value={digit}
-                    onChange={(e) => handleChange(e.target, index)}
-                    onKeyDown={(e) => handleKeyDown(e, index)}
-                    onPaste={handlePaste}
-                    ref={(el) => {
-                      inputRefs.current[index] = el;
-                    }}
-                    disabled={loading}
-                    className="
-                      h-14
-                      w-14
-                      rounded-xl
-                      border
-                      border-[#1f2937]
-                      bg-[#111827]
-                      text-center
-                      text-xl
-                      font-semibold
-                      text-white
-                      outline-none
-                      transition
-                      focus:border-blue-500
-                      disabled:opacity-50
-                    "
-                  />
-                ))}
-              </div>
+              <VerifyOtpDigitInputs
+                otp={otp}
+                loading={loading}
+                inputRefs={inputRefs}
+                onChange={handleChange}
+                onKeyDown={handleKeyDown}
+                onPaste={handlePaste}
+              />
 
               {/* Timer */}
               <div className="mt-6 text-center">
