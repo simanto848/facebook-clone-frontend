@@ -28,6 +28,7 @@ import {
   Input,
   PasswordStrength,
 } from "@/components/ui";
+import { PrivacyInteractionsCard } from "@/components/features/privacy/PrivacyInteractionsCard";
 
 export default function PrivacySecurityPage() {
   const [activeTab, setActiveTab] = useState<"privacy" | "security">("privacy");
@@ -144,26 +145,7 @@ export default function PrivacySecurityPage() {
                   </CardContent>
                 </Card>
 
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-base">Sharing & Interactions</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <Select
-                      label="Who can comment on your public posts?"
-                      defaultValue="everyone"
-                      options={[
-                        { label: "Everyone", value: "everyone" },
-                        { label: "Connections Only", value: "friends" },
-                        { label: "Only Me", value: "private" },
-                      ]}
-                    />
-                    <Switch
-                      label="Allow Story Resharing"
-                      description="Permit other developers to reshare your public stories to their timeline."
-                    />
-                  </CardContent>
-                </Card>
+                <PrivacyInteractionsCard />
               </div>
             )}
 
